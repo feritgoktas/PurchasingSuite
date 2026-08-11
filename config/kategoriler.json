@@ -1,0 +1,50 @@
+[
+  {
+    "kod": "SBZ",
+    "ad": {
+      "tr": "Sebze",
+      "en": "Vegetables"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "MYV",
+    "ad": {
+      "tr": "Meyve",
+      "en": "Fruit"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "ET",
+    "ad": {
+      "tr": "Et",
+      "en": "Meat"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "BLK",
+    "ad": {
+      "tr": "Balık",
+      "en": "Fish"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "NF-TEK",
+    "ad": {
+      "tr": "Tekstil",
+      "en": "Textile"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "NF-TMZ",
+    "ad": {
+      "tr": "Temizlik",
+      "en": "Cleaning"
+    },
+    "aktif": true
+  }
+]

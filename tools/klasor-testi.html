@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Klasör erişim testi — Purchasing Suite</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #16202E; --muted: #6C7686; --paper: #F7F7F4; --surface: #FFFFFF;
+    --rule: #DCDFE4; --accent: #2F5D62; --iyi: #3B6B4C; --kotu: #A24030;
+    --f-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --f-num: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  }
+  body {
+    margin: 0; padding: 32px 24px; background: var(--paper); color: var(--ink);
+    font-family: var(--f-ui); line-height: 1.5;
+  }
+  main { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; color: var(--muted); font-size: 14px; }
+  .kart {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  }
+  button {
+    font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 3px;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+    cursor: pointer; align-self: flex-start;
+  }
+  button:hover { filter: brightness(1.1); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #sonuc { display: flex; flex-direction: column; gap: 0; margin: 0; }
+  .satir {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px solid #EDEFF2; font-size: 14px;
+  }
+  .satir:last-child { border-bottom: 0; }
+  .satir dt { flex: 1; margin: 0; }
+  .satir dd { margin: 0; font-family: var(--f-num); font-size: 13px; text-align: right; }
+  .iyi { color: var(--iyi); font-weight: 600; }
+  .kotu { color: var(--kotu); font-weight: 600; }
+  .karar {
+    padding: 16px; border-radius: 3px; font-size: 14px;
+    border-left: 3px solid var(--rule); background: #F7F7F4;
+  }
+  .karar.evet { border-left-color: var(--iyi); background: #E7F0E9; }
+  .karar.hayir { border-left-color: var(--kotu); background: #F7E9E6; }
+  .karar strong { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Klasör erişim testi</h1>
+    <p>
+      Bu dosya tek bir soruyu yanıtlar: tarayıcın, OneDrive ya da otel
+      paylaşımındaki bir klasöre JSON <em>yazabiliyor</em> mu? Uygulamanın
+      sunucusuz çalışıp çalışamayacağı buna bağlı.
+    </p>
+  </div>
+
+  <div class="kart">
+    <button id="calistir">Klasörü seç ve test et</button>
+    <p id="ipucu">
+      Düğmeye bas, OneDrive klasörünü göster ve tarayıcı izin isterse
+      <strong>Değişikliklere izin ver</strong> de. Klasöre <code>_test.json</code>
+      adında bir dosya yazılır, okunur ve hemen silinir.
+    </p>
+    <dl id="sonuc"></dl>
+    <div class="karar" id="karar" hidden></div>
+  </div>
+</main>
+
+<script>
+const sonuc = document.getElementById("sonuc");
+const karar = document.getElementById("karar");
+
+function yaz(etiket, deger, durum) {
+  const dt = document.createElement("dt");
+  dt.textContent = etiket;
+  const dd = document.createElement("dd");
+  dd.textContent = deger;
+  if (durum) dd.className = durum;
+  const satir = document.createElement("div");
+  satir.className = "satir";
+  satir.append(dt, dd);
+  sonuc.append(satir);
+}
+
+function sonuclandir(olur, baslik, aciklama) {
+  karar.hidden = false;
+  karar.className = "karar " + (olur ? "evet" : "hayir");
+  const s = document.createElement("strong");
+  s.textContent = baslik;
+  karar.append(s, document.createTextNode(aciklama));
+}
+
+document.getElementById("calistir").addEventListener("click", async () => {
+  sonuc.replaceChildren();
+  karar.replaceChildren();
+  karar.hidden = true;
+
+  yaz("Adres türü", location.protocol);
+  yaz("Güvenli bağlam", String(window.isSecureContext), window.isSecureContext ? "iyi" : "kotu");
+
+  const varMi = typeof window.showDirectoryPicker === "function";
+  yaz("Klasör erişim API'si", varMi ? "var" : "yok", varMi ? "iyi" : "kotu");
+
+  if (!varMi) {
+    sonuclandir(false, "Bu tarayıcı desteklemiyor.",
+      "Chrome veya Edge ile dene. Firefox ve Safari bu API'yi hiç desteklemiyor.");
+    return;
+  }
+
+  let klasor;
+  try {
+    klasor = await window.showDirectoryPicker({ mode: "readwrite" });
+    yaz("Klasör seçimi", "açıldı", "iyi");
+  } catch (e) {
+    yaz("Klasör seçimi", e.name, "kotu");
+    sonuclandir(false, "Klasör seçilemedi.",
+      e.name === "AbortError"
+        ? " Pencereyi kapattın ya da tarayıcı engelledi. Tekrar denemek istersen düğmeye bas."
+        : ` Tarayıcı şunu bildirdi: ${e.message}`);
+    return;
+  }
+
+  try {
+    const izin = await klasor.requestPermission({ mode: "readwrite" });
+    yaz("Yazma izni", izin, izin === "granted" ? "iyi" : "kotu");
+    if (izin !== "granted") {
+      sonuclandir(false, "Yazma izni verilmedi.",
+        " Testi tekrarlayıp izin penceresinde “Değişikliklere izin ver” seçeneğini onayla.");
+      return;
+    }
+
+    const ornek = JSON.stringify({ sema: 1, damga: new Date().toISOString() });
+    const dosya = await klasor.getFileHandle("_test.json", { create: true });
+    const akis = await dosya.createWritable();
+    await akis.write(ornek);
+    await akis.close();
+    yaz("JSON yazma", "başarılı", "iyi");
+
+    const geri = await (await dosya.getFile()).text();
+    const ayni = geri === ornek;
+    yaz("Geri okuma", ayni ? "aynı içerik" : "içerik farklı", ayni ? "iyi" : "kotu");
+
+    await klasor.removeEntry("_test.json");
+    yaz("Test dosyası", "silindi");
+
+    if (ayni) {
+      sonuclandir(true, "Çalışıyor — sunucusuz kurulum mümkün.",
+        " Bu tarayıcı seçtiğin klasöre JSON yazıp geri okuyabiliyor. " +
+        "Sonucu Claude'a ilet; storage.js'e bu klasörü kullanan adaptörü yazabilirim.");
+    } else {
+      sonuclandir(false, "Yazma oldu ama okuma tutmadı.",
+        " Klasör büyük ihtimalle bir senkron istemcisinin arkasında. Sonucu Claude'a ilet.");
+    }
+  } catch (e) {
+    yaz("Hata", e.name, "kotu");
+    sonuclandir(false, "Yazma sırasında engellendi.",
+      ` Tarayıcı şunu bildirdi: ${e.message} — bu sonucu Claude'a ilet.`);
+  }
+});
+</script>
+</body>
+</html>
