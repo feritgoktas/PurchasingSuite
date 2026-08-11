@@ -5,10 +5,13 @@
  * buradan geçer. Bu dosyanın dışa açtığı fonksiyon imzaları SÖZLEŞMEDİR ve
  * açık talimat olmadan değiştirilmez (CLAUDE.md bölüm 2 ve 8).
  *
- * İki adaptör vardır:
+ * Üç adaptör vardır:
  *   sunucu — server.js çalışıyorsa. Veri data/ altındaki JSON dosyalarıdır,
  *            kalıcıdır, üç kullanıcı aynı klasörü paylaşır.
- *   bellek — sunucu yoksa. data/ornek.json belleğe yüklenir; uygulama boş
+ *   klasor — sunucu yoksa ama kullanıcı bir klasör seçtiyse. Veri doğrudan
+ *            o klasöre JSON olarak yazılır (OneDrive / otel paylaşımı).
+ *            Kalıcıdır; senkron istemcisi dosyaları kendisi dağıtır.
+ *   bellek — ikisi de yoksa. data/ornek.json belleğe yüklenir; uygulama boş
  *            açılmaz ama yazılanlar sekme kapanınca kaybolur.
  *
  * Fiziksel saklama yeri değiştiğinde (ör. Firebase) yalnızca adaptör
@@ -97,6 +100,127 @@ function bellekAdapterKur(baslangic) {
 }
 
 /* ------------------------------------------------------------------ *
+ * Adaptör: klasör
+ *
+ * Tarayıcının File System Access API'si ile seçilen klasöre doğrudan yazar.
+ * Klasör OneDrive ya da otel paylaşımı olabilir; senkronu istemci yapar.
+ *
+ * Tutamaç IndexedDB'de saklanır, böylece klasör bir kez seçilir. Ancak
+ * tarayıcı sayfa her yüklendiğinde izni tazelemek için kullanıcı hareketi
+ * ister; bu yüzden açılışta sessizce yalnızca izin zaten duruyorsa bağlanır,
+ * durmuyorsa arayüz tek tıklık "bağlan" düğmesi gösterir.
+ * ------------------------------------------------------------------ */
+
+const TUTAMAC_DB = "purchasing-suite";
+const TUTAMAC_MAGAZA = "tutamaclar";
+const TUTAMAC_ANAHTAR = "veriKlasoru";
+
+let klasorTutamaci = null;
+let klasorBekliyorMu = false;
+
+function idbSonuc(istek) {
+  return new Promise((coz, red) => {
+    istek.onsuccess = () => coz(istek.result);
+    istek.onerror = () => red(istek.error);
+  });
+}
+
+function idbMagaza(kip) {
+  return new Promise((coz, red) => {
+    const istek = indexedDB.open(TUTAMAC_DB, 1);
+    istek.onupgradeneeded = () => istek.result.createObjectStore(TUTAMAC_MAGAZA);
+    istek.onerror = () => red(istek.error);
+    istek.onsuccess = () =>
+      coz(istek.result.transaction(TUTAMAC_MAGAZA, kip).objectStore(TUTAMAC_MAGAZA));
+  });
+}
+
+/* Depolama yoksa (gizli sekme, eski tarayıcı) uygulama çalışmaya devam
+   etmeli — bu yüzden tutamaç işlemlerinin hatası yutulur. */
+async function tutamacOku() {
+  try {
+    return (await idbSonuc((await idbMagaza("readonly")).get(TUTAMAC_ANAHTAR))) || null;
+  } catch {
+    return null;
+  }
+}
+
+async function tutamacYaz(tutamac) {
+  try {
+    await idbSonuc((await idbMagaza("readwrite")).put(tutamac, TUTAMAC_ANAHTAR));
+  } catch {
+    /* saklanamadı — klasör bu oturumda çalışır, sonrakinde yeniden seçilir */
+  }
+}
+
+async function tutamacSil() {
+  try {
+    await idbSonuc((await idbMagaza("readwrite")).delete(TUTAMAC_ANAHTAR));
+  } catch {
+    /* yok sayılır */
+  }
+}
+
+/**
+ * Seçilen klasörü veri kökü kabul eder. server.js gibi "data/" öneki
+ * düşürülür: kullanıcının seçtiği klasörün kendisi data kökü olur.
+ */
+function klasorAdapterKur(kok) {
+  async function klasorInin(parcalar, olustur) {
+    let h = kok;
+    for (const parca of parcalar) {
+      try {
+        h = await h.getDirectoryHandle(parca, { create: olustur });
+      } catch {
+        return null;
+      }
+    }
+    return h;
+  }
+
+  function ayir(yol) {
+    const parcalar = yol.replace(/^data\//, "").split("/").filter(Boolean);
+    return { dosyaAdi: parcalar.pop(), klasorlar: parcalar };
+  }
+
+  return {
+    async oku(yol) {
+      const { dosyaAdi, klasorlar } = ayir(yol);
+      const klasor = await klasorInin(klasorlar, false);
+      if (!klasor) return null;
+      try {
+        const dosya = await (await klasor.getFileHandle(dosyaAdi)).getFile();
+        const metin = await dosya.text();
+        return metin.trim() ? JSON.parse(metin) : null;
+      } catch {
+        return null;
+      }
+    },
+
+    async yaz(yol, icerik) {
+      const { dosyaAdi, klasorlar } = ayir(yol);
+      const klasor = await klasorInin(klasorlar, true);
+      if (!klasor) throw new Error(`Klasör açılamadı: ${yol}`);
+      const tutamac = await klasor.getFileHandle(dosyaAdi, { create: true });
+      const akis = await tutamac.createWritable();
+      await akis.write(JSON.stringify(icerik, null, 1));
+      await akis.close();
+    },
+
+    async listele(klasorYolu) {
+      const parcalar = klasorYolu.replace(/^data\//, "").split("/").filter(Boolean);
+      const klasor = await klasorInin(parcalar, false);
+      if (!klasor) return [];
+      const adlar = [];
+      for await (const [ad, giris] of klasor.entries()) {
+        if (giris.kind === "file") adlar.push(ad);
+      }
+      return adlar;
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ *
  * Başlatma
  * ------------------------------------------------------------------ */
 
@@ -114,7 +238,27 @@ export async function storageBaslat() {
       return adapterKod;
     }
   } catch {
-    /* sunucu yok — bellek kipine düşülür */
+    /* sunucu yok — klasör, o da yoksa bellek denenir */
+  }
+
+  /* Daha önce klasör seçilmişse ve izin hâlâ duruyorsa sessizce bağlan.
+     İzin tazelenmek istiyorsa kullanıcı hareketi gerekir; bu durumda
+     bellek kipiyle açılır ve arayüz "bağlan" düğmesi gösterir. */
+  const saklanan = await tutamacOku();
+  if (saklanan) {
+    try {
+      if ((await saklanan.queryPermission({ mode: "readwrite" })) === "granted") {
+        klasorTutamaci = saklanan;
+        adapter = klasorAdapterKur(saklanan);
+        adapterKod = "klasor";
+        kalici = true;
+        klasorBekliyorMu = false;
+        return adapterKod;
+      }
+      klasorBekliyorMu = true;
+    } catch {
+      klasorBekliyorMu = false;
+    }
   }
 
   let tohum = {};
@@ -137,6 +281,68 @@ export function kaliciMi() {
 
 export function adapterAdi() {
   return adapterKod;
+}
+
+/* ------------------------------------------------------------------ *
+ * Klasör kipi denetimi
+ *
+ * Bu fonksiyonlar yalnızca arayüz içindir; modüller kullanmaz. Mevcut
+ * okuma/yazma imzaları değişmediği için sözleşme korunur (CLAUDE.md 8.3).
+ * ------------------------------------------------------------------ */
+
+/** Tarayıcı klasör seçmeyi destekliyor mu? Chrome ve Edge destekler. */
+export function klasorDestekleniyorMu() {
+  return typeof window.showDirectoryPicker === "function";
+}
+
+/** Klasör daha önce seçilmiş ama izin tazelenmeyi bekliyor mu? */
+export function klasorBekliyor() {
+  return klasorBekliyorMu;
+}
+
+/** Bağlı klasörün adı, yoksa null. */
+export function klasorAdi() {
+  return klasorTutamaci ? klasorTutamaci.name : null;
+}
+
+/**
+ * Klasör seçtirir ve veri kökü yapar. Kullanıcı hareketinden çağrılmalıdır.
+ * @returns {Promise<boolean>} seçim tamamlandıysa true
+ */
+export async function klasorSec() {
+  const tutamac = await window.showDirectoryPicker({ mode: "readwrite" });
+  if ((await tutamac.requestPermission({ mode: "readwrite" })) !== "granted") return false;
+  await tutamacYaz(tutamac);
+  klasorTutamaci = tutamac;
+  adapter = klasorAdapterKur(tutamac);
+  adapterKod = "klasor";
+  kalici = true;
+  klasorBekliyorMu = false;
+  return true;
+}
+
+/**
+ * Daha önce seçilen klasöre yeniden bağlanır. Tarayıcı izni tazelemek için
+ * kullanıcı hareketi istediğinden bu da bir tıklamadan çağrılmalıdır.
+ * @returns {Promise<boolean>} bağlandıysa true
+ */
+export async function klasorBagla() {
+  const saklanan = await tutamacOku();
+  if (!saklanan) return false;
+  if ((await saklanan.requestPermission({ mode: "readwrite" })) !== "granted") return false;
+  klasorTutamaci = saklanan;
+  adapter = klasorAdapterKur(saklanan);
+  adapterKod = "klasor";
+  kalici = true;
+  klasorBekliyorMu = false;
+  return true;
+}
+
+/** Klasör bağını unutur. Çağıran arayüzü yeniden çizmelidir. */
+export async function klasorCoz() {
+  await tutamacSil();
+  klasorTutamaci = null;
+  klasorBekliyorMu = false;
 }
 
 function hazirMi() {

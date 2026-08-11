@@ -31,8 +31,8 @@ async function baslat() {
   try {
     await A.authBaslat();
     await i18nBaslat(A.tercihDil());
-    const kip = await S.storageBaslat();
-    depoSatiri.textContent = t(kip === "bellek" ? "app.modeDemo" : "app.modeSaved");
+    await S.storageBaslat();
+    depoSatiriCiz();
     await arayuzCiz();
     await sayfaAc(aktifSayfa);
   } catch (e) {
@@ -44,6 +44,17 @@ async function baslat() {
       ])
     );
   }
+}
+
+/** Sol alttaki kip satırı. Klasör bağlanıp çözüldükçe yeniden çağrılır. */
+const KIP_SATIRI = {
+  sunucu: "app.modeSaved",
+  klasor: "app.modeFolder",
+  bellek: "app.modeDemo",
+};
+
+function depoSatiriCiz() {
+  depoSatiri.textContent = t(KIP_SATIRI[S.adapterAdi()]);
 }
 
 async function arayuzCiz() {
@@ -155,15 +166,32 @@ async function ayarlarCiz() {
     ])
   );
 
+  const kip = S.adapterAdi();
+  const DEPO_ACIKLAMA = {
+    sunucu: "settings.storageServer",
+    klasor: "settings.storageFolder",
+    bellek: "settings.storageMemory",
+  };
+  const DEPO_ROZETI = {
+    sunucu: "storage.server",
+    klasor: "storage.folder",
+    bellek: "storage.memory",
+  };
+
   kap.append(
     el("div", { class: "settings__row" }, [
       el("div", {}, [
         el("strong", { text: t("settings.storage") }),
-        el("span", { text: t(S.kaliciMi() ? "settings.storageServer" : "settings.storageMemory") }),
+        el("span", { text: t(DEPO_ACIKLAMA[kip]) }),
       ]),
-      el("span", { class: `tag ${S.kaliciMi() ? "tag--fall" : "tag--warn"}`, text: S.adapterAdi() }),
+      el("span", {
+        class: `tag ${S.kaliciMi() ? "tag--fall" : "tag--warn"}`,
+        text: t(DEPO_ROZETI[kip]),
+      }),
     ])
   );
+
+  kap.append(klasorSatiri());
 
   kap.append(
     el("div", { class: "settings__row" }, [
@@ -176,4 +204,75 @@ async function ayarlarCiz() {
   );
 
   return kap;
+}
+
+/**
+ * Ayarlar: veri klasörü satırı.
+ *
+ * Yalnızca arayüzdür — okuma ve yazma storage.js'te kalır (CLAUDE.md 2.1).
+ * Klasör seçimi ve izin tazeleme tarayıcı tarafından kullanıcı hareketine
+ * bağlandığı için her iki eylem de düğmeden tetiklenir.
+ */
+function klasorSatiri() {
+  const aciklama = el("div", {}, [
+    el("strong", { text: t("settings.folder") }),
+    el("span", { text: t("settings.folderHint") }),
+  ]);
+
+  if (!S.klasorDestekleniyorMu()) {
+    return el("div", { class: "settings__row" }, [
+      aciklama,
+      el("span", { class: "tag tag--warn", text: t("settings.folderUnsupported") }),
+    ]);
+  }
+
+  /* Klasör değişince kip satırı ve ayarlar ekranı birlikte tazelenir. */
+  async function sec(anahtar) {
+    try {
+      if (!(await S[anahtar]())) return;
+    } catch {
+      return; /* kullanıcı vazgeçti ya da izin vermedi */
+    }
+    bildir(t("settings.folderConnected"));
+    depoSatiriCiz();
+    await sayfaAc("settings");
+  }
+
+  const cocuklar = [];
+
+  if (S.adapterAdi() === "klasor") {
+    cocuklar.push(
+      el("div", { class: "cell-strong", text: S.klasorAdi() }),
+      el("button", { class: "btn", text: t("settings.folderChange"), onclick: () => sec("klasorSec") }),
+      el("button", {
+        class: "btn btn--ghost",
+        text: t("settings.folderForget"),
+        onclick: async () => {
+          await S.klasorCoz();
+          location.reload(); /* adaptörü bırakmanın tek temiz yolu */
+        },
+      })
+    );
+  } else if (S.klasorBekliyor()) {
+    cocuklar.push(
+      el("button", {
+        class: "btn btn--primary",
+        text: t("settings.folderReconnect"),
+        onclick: () => sec("klasorBagla"),
+      })
+    );
+  } else {
+    cocuklar.push(
+      el("button", {
+        class: "btn btn--primary",
+        text: t("settings.folderChoose"),
+        onclick: () => sec("klasorSec"),
+      })
+    );
+  }
+
+  return el("div", { class: "settings__row" }, [
+    aciklama,
+    el("div", { class: "aksiyon" }, cocuklar),
+  ]);
 }

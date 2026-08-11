@@ -239,6 +239,7 @@ table.grid .sub td { background: #FBFBF9; border-bottom: 1px solid var(--rule); 
 .settings { max-width: 480px; display: flex; flex-direction: column; gap: var(--s-4); }
 .settings__row { display: flex; align-items: center; gap: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px solid var(--rule-soft); }
 .settings__row > div:first-child { flex: 1; }
+.settings__row .aksiyon { display: flex; align-items: center; gap: var(--s-3); flex: none; }
 .settings__row strong { display: block; font-weight: 600; }
 .settings__row span { color: var(--muted); font-size: 12px; }
 
