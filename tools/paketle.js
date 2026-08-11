@@ -40,6 +40,7 @@ const MODULLER = [
 /* fetch vekilinin karşılayacağı dosyalar. Yeni bir master eklenirse buraya. */
 const GOMULU = [
   "config/oteller.json",
+  "config/kategoriler.json",
   "config/urunler.json",
   "config/tedarikciler.json",
   "config/kullanicilar.json",

@@ -8,7 +8,7 @@
 import { i18nBaslat, dilAyarla, dil, t, ad as cevirAd, dilListesi } from "./i18n.js";
 import * as A from "./auth.js";
 import * as S from "./storage.js";
-import { el, temizle, bildir } from "./ui.js";
+import { el, temizle, bildir, cekmece } from "./ui.js";
 
 const MODULLER = [
   { kod: "ledger", yukle: () => import("../modules/ledger.js") },
@@ -162,7 +162,11 @@ async function ayarlarCiz() {
         el("strong", { text: t("settings.defaultHotel") }),
         el("span", { text: t("settings.defaultHotelHint") }),
       ]),
-      el("div", { class: "cell-strong", text: cevirAd(oteller.find((o) => o.kod === A.anaOtel())?.ad) }),
+      /* Ana otel listeden kaldırılmışsa ad yerine kod gösterilir — satır boş kalmaz. */
+      el("div", {
+        class: "cell-strong",
+        text: cevirAd(oteller.find((o) => o.kod === A.anaOtel())?.ad) || A.anaOtel(),
+      }),
     ])
   );
 
@@ -192,6 +196,7 @@ async function ayarlarCiz() {
   );
 
   kap.append(klasorSatiri());
+  kap.append(await masterSatiri("oteller"), await masterSatiri("kategoriler"));
 
   kap.append(
     el("div", { class: "settings__row" }, [
@@ -275,4 +280,112 @@ function klasorSatiri() {
     aciklama,
     el("div", { class: "aksiyon" }, cocuklar),
   ]);
+}
+
+/* ------------------------------------------------------------------ *
+ * Ayarlar: düzenlenebilir master listeler
+ * ------------------------------------------------------------------ */
+
+const MASTER_BASLIK = { oteller: "settings.hotels", kategoriler: "settings.categories" };
+const MASTER_IPUCU = { oteller: "settings.hotelsHint", kategoriler: "settings.categoriesHint" };
+const SLOT_SAYISI = { oteller: 3, kategoriler: 10 };
+
+/** Ayarlar satırı: kaç tanesi aktif, ve admin ise düzenleme düğmesi. */
+async function masterSatiri(ad) {
+  const liste = await S.master(ad);
+  const aktifSayi = liste.filter((k) => k.aktif !== false).length;
+  const cocuklar = [
+    el("div", {
+      class: "cell-strong",
+      text: aktifSayi === liste.length ? String(liste.length) : `${aktifSayi} / ${liste.length}`,
+    }),
+  ];
+
+  /* Master düzenleme yalnızca admin (CLAUDE.md 5). Bu arayüz seviyesindedir,
+     güvenlik sınırı değildir — veriye erişen herkes dosyayı değiştirebilir. */
+  if (A.adminMi()) {
+    cocuklar.push(
+      el("button", { class: "btn", text: t("common.edit"), onclick: () => masterDuzenle(ad) })
+    );
+  }
+
+  return el("div", { class: "settings__row" }, [
+    el("div", {}, [
+      el("strong", { text: t(MASTER_BASLIK[ad]) }),
+      el("span", { text: t(MASTER_IPUCU[ad]) }),
+    ]),
+    el("div", { class: "aksiyon" }, cocuklar),
+  ]);
+}
+
+/**
+ * Otel ve kategori listelerini düzenler.
+ *
+ * Ad alanı yalnızca seçili dilin karşılığını değiştirir; öbür dil korunur.
+ * Otel kodu düzenlenemez — veri yolları ve ID'ler onu taşır (7.4). Kategori
+ * kodu yalnızca boş slotta girilebilir; dolu bir kodun değişmesi ürünlerin
+ * kategori bağını koparırdı.
+ *
+ * Boş bırakılan slot listeye girmez; böylece bir satır silinmiş olur. Kayıt
+ * silme kuralı (2.3) veri kayıtları içindir, tanım listeleri için değil.
+ */
+async function masterDuzenle(ad) {
+  const mevcut = await S.master(ad);
+  const otelMi = ad === "oteller";
+  const alanlar = [];
+
+  for (let i = 0; i < SLOT_SAYISI[ad]; i++) {
+    const k = mevcut[i];
+    const no = `${i + 1}.`;
+
+    if (otelMi) {
+      alanlar.push({
+        ad: `isim${i}`,
+        etiket: `${no} ${t("settings.rowName")} — ${k ? k.kod : ""}`,
+        deger: k ? cevirAd(k.ad) : "",
+      });
+      alanlar.push({
+        ad: `aktif${i}`,
+        etiket: `${no} ${t("settings.rowActive")}`,
+        tip: "select",
+        deger: k && k.aktif === false ? "0" : "1",
+        secenekler: [
+          { deger: "1", etiket: t("settings.rowOn") },
+          { deger: "0", etiket: t("settings.rowOff") },
+        ],
+      });
+    } else {
+      alanlar.push({ ad: `kod${i}`, etiket: `${no} ${t("settings.rowCode")}`, deger: k ? k.kod : "" });
+      alanlar.push({
+        ad: `isim${i}`,
+        etiket: `${no} ${t("settings.rowName")}`,
+        deger: k ? cevirAd(k.ad) : "",
+      });
+    }
+  }
+
+  cekmece(t(MASTER_BASLIK[ad]), alanlar, async (degerler) => {
+    const yeni = [];
+    for (let i = 0; i < SLOT_SAYISI[ad]; i++) {
+      const onceki = otelMi ? mevcut[i] : null;
+      const kod = otelMi
+        ? onceki && onceki.kod
+        : String(degerler[`kod${i}`] || "").trim().toUpperCase();
+      if (!kod) continue;
+
+      const eski = onceki || mevcut.find((m) => m.kod === kod);
+      const isim = String(degerler[`isim${i}`] || "").trim();
+
+      yeni.push({
+        kod,
+        ad: { ...(eski && eski.ad), [dil()]: isim || kod },
+        aktif: otelMi ? degerler[`aktif${i}`] === "1" : !eski || eski.aktif !== false,
+      });
+    }
+
+    await S.masterYaz(ad, yeni);
+    bildir(t("settings.saved"));
+    await arayuzCiz();
+    await sayfaAc("settings");
+  });
 }

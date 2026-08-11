@@ -58,7 +58,8 @@ core/
   i18n.js               Dil motoru, t() ve ad() fonksiyonları
   ui.js                 Ortak bileşenler (tablo, çekmece, biçimleme, CSV)
 config/
-  oteller.json          Otel master
+  oteller.json          Otel master — ilk açılış varsayılanı
+  kategoriler.json      Kategori master — ilk açılış varsayılanı
   urunler.json          Ürün master (ortak)
   tedarikciler.json     Tedarikçi master (ortak)
   kullanicilar.json     Kullanıcı ve rol tanımları
@@ -72,23 +73,33 @@ tools/
   kontrol.py            Sözleşme ve çeviri denetimi — her değişiklikten sonra çalıştır
   i18n_uret.py          Koddaki t() anahtarlarını sözlüklerle karşılaştırır
   ornek_uret.py         Gösterim verisi üretir
+  paketle.js            Tek dosyalık bağımsız HTML üretir
+  klasor-testi.html     Tarayıcı klasöre yazabiliyor mu — tanı sayfası
 data/
   ornek.json            Sunucusuz açılışta yüklenen gösterim verisi
+  kurulum.json          Arayüzden düzenlenen otel ve kategori listeleri
   <modul>/<otelKodu>/<donem>/<kullanici>.json
+dagitim/                paketle.js çıktısı — sürüm kontrolüne girmez
 ```
 
 ---
 
 ## 4. Otel Modeli
 
-- İki otel: `HTL-01`, `HTL-02`. Otel listesi `config/oteller.json` içindedir.
-- **Master dosyalar ortaktır.** Ürün ve tedarikçi listesi iki otel için tektir;
-  otele göre çoğaltılmaz.
+- Üç otel yuvası: `BOSPHORUS`, `ISTANBUL`, `RESERVE`. Sonuncusu yedektir ve
+  `aktif: false` gelir; Ayarlar'dan açılana kadar kayıt ekranlarında çıkmaz.
+- **Otel kodu değişmez.** Veri yolları ve kayıt ID'leri kodu taşır (bölüm 7.4).
+  Ayarlar'dan yalnızca görünen ad ve aktiflik değiştirilir.
+- **Liste düzenlenebilir.** `config/oteller.json` ilk açılış varsayılanıdır.
+  Admin Ayarlar'dan değiştirirse liste `data/kurulum.json` içine yazılır ve
+  bundan sonra o kazanır (bölüm 7.7).
+- **Master dosyalar ortaktır.** Ürün, tedarikçi ve kategori listesi tüm oteller
+  için tektir; otele göre çoğaltılmaz.
 - **Veri otele göre ayrışır.** Her kayıt `otelKodu` taşır ve dosya yolu otel
   kodunu içerir.
-- **Görünürlük ortaktır.** Her kullanıcı iki otelin de verisini okuyabilir.
+- **Görünürlük ortaktır.** Her kullanıcı tüm otellerin verisini okuyabilir.
   Panellerde otel filtresi bulunur; varsayılan kullanıcının ana otelidir.
-- Karşılaştırma panelleri aynı ürün için iki otelin fiyatını yan yana
+- Karşılaştırma panelleri aynı ürün için otellerin fiyatını yan yana
   gösterebilmelidir.
 
 ---
@@ -133,9 +144,9 @@ Tüm modüllerde aynıdır. Yalnızca `kayitlar` içeriği modüle göre değiş
 
 ```json
 {
-  "sema": 1,
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "cihan",
   "guncelleme": "2026-08-04T10:22:00+03:00",
@@ -147,9 +158,9 @@ Tüm modüllerde aynıdır. Yalnızca `kayitlar` içeriği modüle göre değiş
 
 ```json
 {
-  "id": "LDG-HTL01-20260804-0001",
+  "id": "LDG-BOSPHORUS-20260804-0001",
   "tarih": "2026-08-04",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "urunKodu": "SBZ-0012",
   "tedarikciKodu": "TED-004",
   "birim": "kg",
@@ -164,10 +175,10 @@ Tüm modüllerde aynıdır. Yalnızca `kayitlar` içeriği modüle göre değiş
 
 ```json
 {
-  "id": "RFQ-HTL01-20260804-0001",
+  "id": "RFQ-BOSPHORUS-20260804-0001",
   "talepNo": "RFQ-2026-0042",
   "tarih": "2026-08-04",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "kalemKodu": "NF-0231",
   "tedarikciKodu": "TED-011",
   "teklifFiyat": 1850.00,
@@ -195,6 +206,39 @@ Tüm modüllerde aynıdır. Yalnızca `kayitlar` içeriği modüle göre değiş
 `sema` numarası artırılır ve `core/storage.js` içine eski sürümü okuyup yeni
 sürüme çeviren bir dönüştürücü eklenir. Eski veri dosyaları elle düzenlenmez.
 
+**sema 1 → 2.** Otel kodları `HTL-01` / `HTL-02` yerine `BOSPHORUS` /
+`ISTANBUL` oldu. `semaYukselt()` eski zarfı okurken kodu bellekte çevirir;
+dosya, kullanıcı o dönemi bir daha kaydettiğinde yeni kodla yazılmış olur.
+`oku()` ayrıca eski kod klasörlerini de yoklar, böylece göç öncesi kayıtlar
+görünmez olmaz. Kayıt ID'leri eski kodu taşımaya devam eder — ID değişmez.
+
+### 7.7 Kurulum kaydı
+
+Arayüzden düzenlenen otel ve kategori listeleri buraya yazılır. `config/`
+altındaki eş adlı dosyalar yalnızca ilk açılış varsayılanıdır; bu kayıt varsa
+o kazanır.
+
+```json
+{
+  "sema": 2,
+  "modul": "kurulum",
+  "guncelleme": "2026-08-11T10:22:00+03:00",
+  "oteller": [
+    { "kod": "BOSPHORUS", "ad": { "tr": "Bosphorus", "en": "Bosphorus" }, "aktif": true }
+  ],
+  "kategoriler": [
+    { "kod": "SBZ", "ad": { "tr": "Sebze", "en": "Vegetables" }, "aktif": true }
+  ]
+}
+```
+
+Yolu `data/kurulum.json`. Dönem ve otel taşımaz; tüm oteller için tektir.
+
+Bu kayıt bölüm 2.2'deki **"kullanıcı kendi dosyasına yazar"** kuralının
+dışındadır. O kural veri kayıtları içindir; burası bir master tanımıdır ve
+bölüm 5'e tabidir — yazma yalnızca `rol: "admin"`. Ayrım şudur: veri dosyası
+kullanıcı adıyla açılır, master tanımı ortaktır.
+
 ---
 
 ## 8. AI ile Çalışma Kuralları
@@ -215,6 +259,7 @@ sürüme çeviren bir dönüştürücü eklenir. Eski veri dosyaları elle düze
 ```bash
 node server.js              # http://localhost:8080
 python3 tools/kontrol.py    # sözleşme + çeviri denetimi
+node tools/paketle.js       # dagitim/purchasing-suite.html — sunucusuz tek dosya
 ```
 
 `server.js` yalnızca `data/` altına yazar, dış bağımlılığı yoktur ve kimlik
@@ -235,7 +280,16 @@ arasında anahtar farkı, bozuk JSON.
 
 - [ ] Closing Cockpit'in kapsamı: hangi modüllerden hangi veriyi tüketecek,
       çıktısı ne olacak?
-- [ ] Veri dosyalarının fiziksel konumu: paylaşılan ağ klasörü mü, sunucu mu?
-      (`core/storage.js` adaptörü bu karara göre doldurulacak.)
+- [x] **Veri dosyalarının fiziksel konumu — karar verildi.** OneDrive ya da
+      otel paylaşımındaki ortak bir klasör. `core/storage.js` içindeki
+      `klasor` adaptörü tarayıcının File System Access API'sini kullanır;
+      kullanıcı klasörü bir kez seçer, tutamaç IndexedDB'de saklanır.
+      Kısıtlar: yalnızca Chrome ve Edge; sayfa `https://` üzerinden
+      sunulmuyorsa izin her açılışta tek tıkla tazelenir; `file://` üzerinden
+      açılan sayfa komşu dosyaları okuyamadığı için uygulama ya tek dosyalık
+      pakete gömülü olmalı ya da bir adresten sunulmalıdır.
+- [ ] Klasör kipinde senkron gecikmesi konsolidasyonu nasıl etkileyecek?
+      Herkes kendi dosyasına yazdığı için çakışma beklenmiyor, ama Closing
+      Cockpit toplarken bir kullanıcının dosyası henüz inmemiş olabilir.
 - [ ] Ledger ile Fcount arasında ürün master senkronizasyonu nasıl yapılacak?
 - [ ] Fiyat geçmişinde tedarikçi pasifleştiğinde raporlarda nasıl gösterilecek?

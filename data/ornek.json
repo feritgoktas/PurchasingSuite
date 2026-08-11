@@ -1,15 +1,15 @@
 {
- "data/ledger/HTL-01/2026-06/cihan.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-06/cihan.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-06",
   "kullanici": "cihan",
   "guncelleme": "2026-06-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -21,7 +21,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -33,7 +33,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -45,7 +45,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -57,7 +57,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -69,7 +69,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -81,7 +81,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -93,7 +93,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -105,7 +105,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -117,7 +117,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -129,7 +129,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -141,7 +141,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -153,7 +153,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -165,7 +165,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -177,17 +177,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-06/fatih.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-06/fatih.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-06",
   "kullanici": "fatih",
   "guncelleme": "2026-06-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -199,7 +199,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -211,7 +211,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -223,7 +223,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -235,7 +235,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -247,7 +247,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -259,7 +259,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -271,7 +271,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -283,7 +283,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -295,7 +295,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -307,7 +307,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -319,7 +319,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -331,7 +331,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -343,7 +343,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -355,7 +355,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -367,7 +367,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -379,7 +379,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -391,7 +391,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -403,7 +403,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -415,17 +415,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-06/ferit.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-06/ferit.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-06",
   "kullanici": "ferit",
   "guncelleme": "2026-06-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -437,7 +437,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -449,7 +449,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -461,7 +461,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -473,7 +473,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -485,7 +485,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -497,7 +497,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -509,7 +509,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -521,7 +521,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -533,7 +533,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -545,7 +545,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -557,7 +557,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -569,7 +569,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -581,17 +581,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-06/fatih.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-06/fatih.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-06",
   "kullanici": "fatih",
   "guncelleme": "2026-06-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -603,7 +603,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -615,7 +615,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -627,7 +627,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -639,7 +639,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -651,7 +651,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -663,7 +663,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -675,7 +675,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -687,7 +687,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -699,17 +699,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-06/cihan.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-06/cihan.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-06",
   "kullanici": "cihan",
   "guncelleme": "2026-06-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -721,7 +721,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -733,7 +733,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -745,7 +745,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -757,7 +757,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -769,7 +769,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -781,7 +781,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -793,7 +793,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -805,7 +805,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -817,7 +817,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -829,7 +829,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -841,7 +841,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -853,7 +853,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -865,7 +865,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -877,7 +877,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -889,7 +889,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -901,7 +901,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -913,7 +913,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -925,7 +925,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -937,7 +937,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -949,7 +949,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -961,7 +961,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -973,17 +973,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-06/ferit.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-06/ferit.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-06",
   "kullanici": "ferit",
   "guncelleme": "2026-06-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -995,7 +995,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1007,7 +1007,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1019,7 +1019,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1031,7 +1031,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1043,7 +1043,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1055,7 +1055,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1067,7 +1067,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1079,7 +1079,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1091,7 +1091,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1103,7 +1103,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -1115,7 +1115,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1127,7 +1127,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -1139,7 +1139,7 @@
    },
    {
     "tarih": "2026-06-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1151,7 +1151,7 @@
    },
    {
     "tarih": "2026-06-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1163,17 +1163,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-07/ferit.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-07/ferit.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-07",
   "kullanici": "ferit",
   "guncelleme": "2026-07-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1185,7 +1185,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1197,7 +1197,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1209,7 +1209,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1221,7 +1221,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1233,7 +1233,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1245,7 +1245,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1257,7 +1257,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1269,7 +1269,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1281,7 +1281,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1293,7 +1293,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -1305,7 +1305,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -1317,7 +1317,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -1329,7 +1329,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1341,17 +1341,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-07/cihan.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-07/cihan.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-07",
   "kullanici": "cihan",
   "guncelleme": "2026-07-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1363,7 +1363,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1375,7 +1375,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1387,7 +1387,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1399,7 +1399,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1411,7 +1411,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1423,7 +1423,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1435,7 +1435,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1447,7 +1447,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1459,7 +1459,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -1471,7 +1471,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -1483,7 +1483,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -1495,7 +1495,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -1507,7 +1507,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1519,7 +1519,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -1531,7 +1531,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1543,7 +1543,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -1555,17 +1555,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-07/fatih.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-07/fatih.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-07",
   "kullanici": "fatih",
   "guncelleme": "2026-07-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1577,7 +1577,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1589,7 +1589,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1601,7 +1601,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1613,7 +1613,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1625,7 +1625,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1637,7 +1637,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1649,7 +1649,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1661,7 +1661,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1673,7 +1673,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1685,7 +1685,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1697,7 +1697,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -1709,7 +1709,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -1721,7 +1721,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -1733,7 +1733,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1745,17 +1745,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-07/cihan.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-07/cihan.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-07",
   "kullanici": "cihan",
   "guncelleme": "2026-07-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1767,7 +1767,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1779,7 +1779,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1791,7 +1791,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1803,7 +1803,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1815,7 +1815,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1827,7 +1827,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1839,7 +1839,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1851,7 +1851,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1863,7 +1863,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1875,7 +1875,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -1887,7 +1887,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1899,7 +1899,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1911,7 +1911,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1923,7 +1923,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -1935,7 +1935,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -1947,7 +1947,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -1959,7 +1959,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -1971,7 +1971,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -1983,7 +1983,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -1995,7 +1995,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2007,7 +2007,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2019,7 +2019,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2031,17 +2031,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-07/fatih.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-07/fatih.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-07",
   "kullanici": "fatih",
   "guncelleme": "2026-07-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2053,7 +2053,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2065,7 +2065,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2077,7 +2077,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2089,7 +2089,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2101,7 +2101,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2113,7 +2113,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2125,7 +2125,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2137,7 +2137,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2149,7 +2149,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2161,7 +2161,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2173,7 +2173,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2185,7 +2185,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2197,7 +2197,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2209,7 +2209,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2221,17 +2221,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-07/ferit.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-07/ferit.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-07",
   "kullanici": "ferit",
   "guncelleme": "2026-07-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2243,7 +2243,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2255,7 +2255,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2267,7 +2267,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2279,7 +2279,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2291,7 +2291,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2303,7 +2303,7 @@
    },
    {
     "tarih": "2026-07-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2315,7 +2315,7 @@
    },
    {
     "tarih": "2026-07-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2327,17 +2327,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-08/ferit.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-08/ferit.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "ferit",
   "guncelleme": "2026-08-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2349,7 +2349,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2361,7 +2361,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2373,7 +2373,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2385,7 +2385,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2397,7 +2397,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2409,7 +2409,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2421,7 +2421,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2433,7 +2433,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2445,7 +2445,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2457,7 +2457,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2469,7 +2469,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2481,7 +2481,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2493,7 +2493,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2505,7 +2505,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2517,7 +2517,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2529,7 +2529,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2541,7 +2541,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2553,7 +2553,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2565,7 +2565,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2577,7 +2577,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2589,17 +2589,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-08/fatih.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-08/fatih.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "fatih",
   "guncelleme": "2026-08-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2611,7 +2611,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2623,7 +2623,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2635,7 +2635,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2647,7 +2647,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2659,7 +2659,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2671,7 +2671,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2683,7 +2683,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2695,7 +2695,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2707,7 +2707,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2719,7 +2719,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2731,17 +2731,17 @@
    }
   ]
  },
- "data/ledger/HTL-01/2026-08/cihan.json": {
-  "sema": 1,
+ "data/ledger/BOSPHORUS/2026-08/cihan.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "cihan",
   "guncelleme": "2026-08-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2753,7 +2753,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2765,7 +2765,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2777,7 +2777,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2789,7 +2789,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2801,7 +2801,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2813,7 +2813,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2825,7 +2825,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2837,7 +2837,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2849,7 +2849,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -2861,7 +2861,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -2873,7 +2873,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2885,7 +2885,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -2897,7 +2897,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -2909,17 +2909,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-08/cihan.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-08/cihan.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-08",
   "kullanici": "cihan",
   "guncelleme": "2026-08-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2931,7 +2931,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -2943,7 +2943,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2955,7 +2955,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2967,7 +2967,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -2979,7 +2979,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -2991,7 +2991,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3003,7 +3003,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3015,7 +3015,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3027,7 +3027,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3039,7 +3039,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3051,7 +3051,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3063,7 +3063,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3075,7 +3075,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3087,7 +3087,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3099,7 +3099,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3111,7 +3111,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3123,7 +3123,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -3135,7 +3135,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -3147,7 +3147,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -3159,7 +3159,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -3171,7 +3171,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -3183,7 +3183,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -3195,17 +3195,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-08/ferit.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-08/ferit.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-08",
   "kullanici": "ferit",
   "guncelleme": "2026-08-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3217,7 +3217,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3229,7 +3229,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3241,7 +3241,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3253,7 +3253,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3265,7 +3265,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-008",
     "birim": "kg",
@@ -3277,7 +3277,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -3289,7 +3289,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0017",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -3301,7 +3301,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -3313,7 +3313,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0009",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -3325,7 +3325,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-009",
     "birim": "kg",
@@ -3337,7 +3337,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -3349,17 +3349,17 @@
    }
   ]
  },
- "data/ledger/HTL-02/2026-08/fatih.json": {
-  "sema": 1,
+ "data/ledger/ISTANBUL/2026-08/fatih.json": {
+  "sema": 2,
   "modul": "ledger",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-08",
   "kullanici": "fatih",
   "guncelleme": "2026-08-28T09:00:00+03:00",
   "kayitlar": [
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0012",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3371,7 +3371,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3383,7 +3383,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0021",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3395,7 +3395,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "SBZ-0034",
     "tedarikciKodu": "TED-004",
     "birim": "kg",
@@ -3407,7 +3407,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-001",
     "birim": "kg",
@@ -3419,7 +3419,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3431,7 +3431,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0031",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3443,7 +3443,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "MYV-0042",
     "tedarikciKodu": "TED-005",
     "birim": "kg",
@@ -3455,7 +3455,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -3467,7 +3467,7 @@
    },
    {
     "tarih": "2026-08-21",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "ET-0004",
     "tedarikciKodu": "TED-006",
     "birim": "kg",
@@ -3479,7 +3479,7 @@
    },
    {
     "tarih": "2026-08-07",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "urunKodu": "BLK-0022",
     "tedarikciKodu": "TED-010",
     "birim": "kg",
@@ -3491,10 +3491,10 @@
    }
   ]
  },
- "data/rfq/HTL-01/2026-07/ferit.json": {
-  "sema": 1,
+ "data/rfq/BOSPHORUS/2026-07/ferit.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-07",
   "kullanici": "ferit",
   "guncelleme": "2026-07-28T09:00:00+03:00",
@@ -3502,7 +3502,7 @@
    {
     "talepNo": "RFQ-2026-1000",
     "tarih": "2026-07-08",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TEK-0231",
     "tedarikciKodu": "TED-012",
     "teklifFiyat": 193.01,
@@ -3517,7 +3517,7 @@
    {
     "talepNo": "RFQ-2026-1000",
     "tarih": "2026-07-08",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TEK-0231",
     "tedarikciKodu": "TED-011",
     "teklifFiyat": 279.0,
@@ -3532,7 +3532,7 @@
    {
     "talepNo": "RFQ-2026-1002",
     "tarih": "2026-07-10",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TMZ-0102",
     "tedarikciKodu": "TED-014",
     "teklifFiyat": 154.38,
@@ -3547,7 +3547,7 @@
    {
     "talepNo": "RFQ-2026-1002",
     "tarih": "2026-07-10",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TMZ-0102",
     "tedarikciKodu": "TED-013",
     "teklifFiyat": 153.36,
@@ -3561,10 +3561,10 @@
    }
   ]
  },
- "data/rfq/HTL-02/2026-07/fatih.json": {
-  "sema": 1,
+ "data/rfq/ISTANBUL/2026-07/fatih.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-07",
   "kullanici": "fatih",
   "guncelleme": "2026-07-28T09:00:00+03:00",
@@ -3572,7 +3572,7 @@
    {
     "talepNo": "RFQ-2026-1001",
     "tarih": "2026-07-09",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TEK-0244",
     "tedarikciKodu": "TED-012",
     "teklifFiyat": 84.33,
@@ -3586,10 +3586,10 @@
    }
   ]
  },
- "data/rfq/HTL-02/2026-07/cihan.json": {
-  "sema": 1,
+ "data/rfq/ISTANBUL/2026-07/cihan.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-07",
   "kullanici": "cihan",
   "guncelleme": "2026-07-28T09:00:00+03:00",
@@ -3597,7 +3597,7 @@
    {
     "talepNo": "RFQ-2026-1001",
     "tarih": "2026-07-09",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TEK-0244",
     "tedarikciKodu": "TED-011",
     "teklifFiyat": 118.62,
@@ -3612,7 +3612,7 @@
    {
     "talepNo": "RFQ-2026-1003",
     "tarih": "2026-07-11",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TMZ-0115",
     "tedarikciKodu": "TED-013",
     "teklifFiyat": 73.74,
@@ -3626,10 +3626,10 @@
    }
   ]
  },
- "data/rfq/HTL-02/2026-07/ferit.json": {
-  "sema": 1,
+ "data/rfq/ISTANBUL/2026-07/ferit.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-07",
   "kullanici": "ferit",
   "guncelleme": "2026-07-28T09:00:00+03:00",
@@ -3637,7 +3637,7 @@
    {
     "talepNo": "RFQ-2026-1003",
     "tarih": "2026-07-11",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TMZ-0115",
     "tedarikciKodu": "TED-014",
     "teklifFiyat": 82.57,
@@ -3651,10 +3651,10 @@
    }
   ]
  },
- "data/rfq/HTL-01/2026-08/ferit.json": {
-  "sema": 1,
+ "data/rfq/BOSPHORUS/2026-08/ferit.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "ferit",
   "guncelleme": "2026-08-28T09:00:00+03:00",
@@ -3662,7 +3662,7 @@
    {
     "talepNo": "RFQ-2026-1010",
     "tarih": "2026-08-08",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TEK-0231",
     "tedarikciKodu": "TED-011",
     "teklifFiyat": 254.9,
@@ -3676,10 +3676,10 @@
    }
   ]
  },
- "data/rfq/HTL-01/2026-08/fatih.json": {
-  "sema": 1,
+ "data/rfq/BOSPHORUS/2026-08/fatih.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "fatih",
   "guncelleme": "2026-08-28T09:00:00+03:00",
@@ -3687,7 +3687,7 @@
    {
     "talepNo": "RFQ-2026-1010",
     "tarih": "2026-08-08",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TEK-0231",
     "tedarikciKodu": "TED-012",
     "teklifFiyat": 267.64,
@@ -3702,7 +3702,7 @@
    {
     "talepNo": "RFQ-2026-1012",
     "tarih": "2026-08-10",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TMZ-0102",
     "tedarikciKodu": "TED-013",
     "teklifFiyat": 180.87,
@@ -3716,10 +3716,10 @@
    }
   ]
  },
- "data/rfq/HTL-02/2026-08/cihan.json": {
-  "sema": 1,
+ "data/rfq/ISTANBUL/2026-08/cihan.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-08",
   "kullanici": "cihan",
   "guncelleme": "2026-08-28T09:00:00+03:00",
@@ -3727,7 +3727,7 @@
    {
     "talepNo": "RFQ-2026-1011",
     "tarih": "2026-08-09",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TEK-0244",
     "tedarikciKodu": "TED-012",
     "teklifFiyat": 98.11,
@@ -3742,7 +3742,7 @@
    {
     "talepNo": "RFQ-2026-1013",
     "tarih": "2026-08-11",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TMZ-0115",
     "tedarikciKodu": "TED-013",
     "teklifFiyat": 70.39,
@@ -3756,10 +3756,10 @@
    }
   ]
  },
- "data/rfq/HTL-02/2026-08/ferit.json": {
-  "sema": 1,
+ "data/rfq/ISTANBUL/2026-08/ferit.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-08",
   "kullanici": "ferit",
   "guncelleme": "2026-08-28T09:00:00+03:00",
@@ -3767,7 +3767,7 @@
    {
     "talepNo": "RFQ-2026-1011",
     "tarih": "2026-08-09",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TEK-0244",
     "tedarikciKodu": "TED-011",
     "teklifFiyat": 115.94,
@@ -3781,10 +3781,10 @@
    }
   ]
  },
- "data/rfq/HTL-01/2026-08/cihan.json": {
-  "sema": 1,
+ "data/rfq/BOSPHORUS/2026-08/cihan.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-01",
+  "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
   "kullanici": "cihan",
   "guncelleme": "2026-08-28T09:00:00+03:00",
@@ -3792,7 +3792,7 @@
    {
     "talepNo": "RFQ-2026-1012",
     "tarih": "2026-08-10",
-    "otelKodu": "HTL-01",
+    "otelKodu": "BOSPHORUS",
     "kalemKodu": "NF-TMZ-0102",
     "tedarikciKodu": "TED-014",
     "teklifFiyat": 179.53,
@@ -3806,10 +3806,10 @@
    }
   ]
  },
- "data/rfq/HTL-02/2026-08/fatih.json": {
-  "sema": 1,
+ "data/rfq/ISTANBUL/2026-08/fatih.json": {
+  "sema": 2,
   "modul": "rfq",
-  "otelKodu": "HTL-02",
+  "otelKodu": "ISTANBUL",
   "donem": "2026-08",
   "kullanici": "fatih",
   "guncelleme": "2026-08-28T09:00:00+03:00",
@@ -3817,7 +3817,7 @@
    {
     "talepNo": "RFQ-2026-1013",
     "tarih": "2026-08-11",
-    "otelKodu": "HTL-02",
+    "otelKodu": "ISTANBUL",
     "kalemKodu": "NF-TMZ-0115",
     "tedarikciKodu": "TED-014",
     "teklifFiyat": 84.88,

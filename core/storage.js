@@ -20,7 +20,13 @@
 
 import { kullaniciKodu } from "./auth.js";
 
-const SEMA = 1;
+const SEMA = 2;
+
+/* Sema 2'de otel kodları HTL-01/HTL-02 yerine okunur kodlara geçti.
+   Eşleme yalnızca göç içindir: yeni kayıt hiçbir zaman eski kodla yazılmaz.
+   Kayıt ID'leri eski kodu taşımaya devam eder — ID asla değişmez (7.4). */
+const OTEL_KODU_GOC = { "HTL-01": "BOSPHORUS", "HTL-02": "ISTANBUL" };
+const OTEL_ESKI_KLASOR = { BOSPHORUS: "HTL-01", ISTANBUL: "HTL-02" };
 
 let adapter = null;
 let adapterKod = "bellek";
@@ -318,6 +324,7 @@ export async function klasorSec() {
   adapterKod = "klasor";
   kalici = true;
   klasorBekliyorMu = false;
+  onbellekTemizle(); /* kurulum artık yeni klasörden okunmalı */
   return true;
 }
 
@@ -335,6 +342,7 @@ export async function klasorBagla() {
   adapterKod = "klasor";
   kalici = true;
   klasorBekliyorMu = false;
+  onbellekTemizle();
   return true;
 }
 
@@ -355,18 +363,82 @@ function hazirMi() {
 
 const masterOnbellek = new Map();
 
+/* Arayüzden düzenlenebilen master listeler. Değişiklik config/ altına değil
+   veri alanına yazılır: server.js yalnızca data/ altına yazar (bölüm 9) ve
+   tek yazma kapısı korunur (bölüm 2.1). config/*.json ilk açılış
+   varsayılanıdır; kurulum kaydı varsa o kazanır. */
+const KURULUM_YOLU = "data/kurulum.json";
+const KURULABILIR = ["oteller", "kategoriler"];
+
+let kurulumOnbellek = null;
+
+async function kurulumOku() {
+  if (kurulumOnbellek) return kurulumOnbellek;
+  let veri = null;
+  try {
+    if (adapter) veri = await adapter.oku(KURULUM_YOLU);
+  } catch {
+    /* kurulum kaydı yok — varsayılanlar kullanılır */
+  }
+  kurulumOnbellek = veri || {};
+  return kurulumOnbellek;
+}
+
+/** Adaptör değişince (klasör bağlanınca) tüm master önbelleği düşer. */
+function onbellekTemizle() {
+  masterOnbellek.clear();
+  kurulumOnbellek = null;
+}
+
 /**
  * Master listeyi döner. Pasif kayıtlar da gelir — geçmiş verinin
  * etiketleri kaybolmasın diye (CLAUDE.md bölüm 2.3).
- * @param {"urunler"|"tedarikciler"|"oteller"|"kullanicilar"} ad
+ * @param {"urunler"|"tedarikciler"|"oteller"|"kategoriler"|"kullanicilar"} ad
  */
 export async function master(ad) {
   if (masterOnbellek.has(ad)) return masterOnbellek.get(ad);
-  const y = await fetch(`config/${ad}.json`, { cache: "no-store" });
-  if (!y.ok) throw new Error(`Master okunamadı: ${ad}`);
-  const veri = await y.json();
+
+  let veri = null;
+  if (KURULABILIR.includes(ad)) {
+    const kurulum = await kurulumOku();
+    if (Array.isArray(kurulum[ad]) && kurulum[ad].length) veri = kurulum[ad];
+  }
+
+  if (!veri) {
+    const y = await fetch(`config/${ad}.json`, { cache: "no-store" });
+    if (!y.ok) throw new Error(`Master okunamadı: ${ad}`);
+    veri = await y.json();
+  }
+
   masterOnbellek.set(ad, veri);
   return veri;
+}
+
+/** Bu master arayüzden düzenlenebilir mi? */
+export function duzenlenebilirMaster(ad) {
+  return KURULABILIR.includes(ad);
+}
+
+/**
+ * Düzenlenebilir bir master listeyi kaydeder. Yalnızca admin çağırmalıdır
+ * (bölüm 5); yetki denetimi arayüzdedir, güvenlik sınırı değildir.
+ * @param {"oteller"|"kategoriler"} ad
+ * @param {object[]} liste
+ */
+export async function masterYaz(ad, liste) {
+  hazirMi();
+  if (!KURULABILIR.includes(ad)) throw new Error(`Düzenlenemez master: ${ad}`);
+  const mevcut = await kurulumOku();
+  const kayit = {
+    ...mevcut,
+    sema: SEMA,
+    modul: "kurulum",
+    guncelleme: new Date().toISOString(),
+    [ad]: liste,
+  };
+  await adapter.yaz(KURULUM_YOLU, kayit);
+  kurulumOnbellek = kayit;
+  masterOnbellek.delete(ad);
 }
 
 /** Yalnızca aktif kayıtlar. Yeni kayıt ekranlarındaki listeler bunu kullanır. */
@@ -400,25 +472,36 @@ export async function oku(modul, donem, secenek = {}) {
   const tum = [];
 
   for (const otelKodu of oteller) {
-    const klasor = donemKlasoru(modul, otelKodu, donem);
-    let dosyalar = [];
-    try {
-      dosyalar = await adapter.listele(klasor);
-    } catch {
-      continue; // dönem henüz açılmamış
-    }
+    /* Sema 1 klasörleri de yoklanır, yoksa göç öncesi yazılmış kayıtlar
+       görünmez olurdu. Aynı kullanıcı iki klasörde de varsa yeni kod kazanır. */
+    const klasorler = [donemKlasoru(modul, otelKodu, donem)];
+    const eskiKod = OTEL_ESKI_KLASOR[otelKodu];
+    if (eskiKod) klasorler.push(donemKlasoru(modul, eskiKod, donem));
 
-    for (const dosya of dosyalar) {
-      if (!dosya.endsWith(".json")) continue;
+    const gorulen = new Set();
+
+    for (const klasor of klasorler) {
+      let dosyalar = [];
       try {
-        const zarf = semaYukselt(await adapter.oku(`${klasor}/${dosya}`));
-        if (!zarf) continue;
-        for (const kayit of zarf.kayitlar || []) {
-          if (kayit.aktif === false) continue;
-          tum.push({ ...kayit, _kullanici: zarf.kullanici, _otel: zarf.otelKodu });
+        dosyalar = await adapter.listele(klasor);
+      } catch {
+        continue; // dönem bu klasörde açılmamış
+      }
+
+      for (const dosya of dosyalar) {
+        if (!dosya.endsWith(".json")) continue;
+        if (gorulen.has(dosya)) continue;
+        gorulen.add(dosya);
+        try {
+          const zarf = semaYukselt(await adapter.oku(`${klasor}/${dosya}`));
+          if (!zarf) continue;
+          for (const kayit of zarf.kayitlar || []) {
+            if (kayit.aktif === false) continue;
+            tum.push({ ...kayit, _kullanici: zarf.kullanici, _otel: zarf.otelKodu });
+          }
+        } catch (e) {
+          console.warn("Okunamayan dosya atlandı:", dosya, e);
         }
-      } catch (e) {
-        console.warn("Okunamayan dosya atlandı:", dosya, e);
       }
     }
   }
@@ -497,7 +580,18 @@ export async function pasifle(modul, donem, kayit) {
 function semaYukselt(zarf) {
   if (!zarf) return null;
   if (!zarf.sema) zarf.sema = 1;
-  // sema 1 -> 2 dönüşümü buraya eklenecek. Eski dosyalar elle düzenlenmez.
+
+  /* sema 1 -> 2: otel kodları yeniden adlandırıldı. Dönüşüm bellekte yapılır;
+     eski dosya elle düzenlenmez (7.6). Dosya, kullanıcı o dönemi bir daha
+     kaydettiğinde yeni kodla yazılmış olur. */
+  if (zarf.sema < 2) {
+    if (OTEL_KODU_GOC[zarf.otelKodu]) zarf.otelKodu = OTEL_KODU_GOC[zarf.otelKodu];
+    for (const kayit of zarf.kayitlar || []) {
+      if (OTEL_KODU_GOC[kayit.otelKodu]) kayit.otelKodu = OTEL_KODU_GOC[kayit.otelKodu];
+    }
+    zarf.sema = 2;
+  }
+
   if (zarf.sema > SEMA) {
     console.warn(`Dosya bu sürümden yeni (sema ${zarf.sema}); salt okunur sayılmalı.`);
   }

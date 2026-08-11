@@ -67,7 +67,17 @@ async function yenile() {
 async function araclarCiz() {
   const oteller = await S.aktifMaster("oteller");
   const urunler = await S.master("urunler");
-  const kategoriler = [...new Set(urunler.map((u) => u.kategori))].sort();
+
+  /* Kategori etiketi artık master'dan gelir; önceden ham kod ("SBZ") yazardı.
+     Master'da karşılığı olmayan ama üründe geçen kod ham haliyle eklenir,
+     böylece hiçbir ürün filtre dışında kalmaz. */
+  const kategoriler = (await S.aktifMaster("kategoriler")).map((k) => ({
+    deger: k.kod,
+    etiket: cevirAd(k.ad),
+  }));
+  for (const kod of [...new Set(urunler.map((u) => u.kategori))].sort()) {
+    if (!kategoriler.some((s) => s.deger === kod)) kategoriler.push({ deger: kod, etiket: kod });
+  }
 
   const sec = (etiket, deger, secenekler, degisti) =>
     el("div", { class: "field" }, [
@@ -96,7 +106,7 @@ async function araclarCiz() {
       (v) => (durum.otel = v)),
     sec(t("common.category"), durum.kategori,
       [{ deger: "*", etiket: t("common.allCategories") },
-       ...kategoriler.map((k) => ({ deger: k, etiket: k }))],
+       ...kategoriler],
       (v) => (durum.kategori = v)),
     el("div", { class: "seg" }, [
       gorunumDugmesi("haftalik", t("ledger.weekly")),

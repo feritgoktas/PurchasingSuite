@@ -1,4 +1,26 @@
 [
-  { "kod": "HTL-01", "ad": { "tr": "Otel 1", "en": "Hotel 1" }, "aktif": true },
-  { "kod": "HTL-02", "ad": { "tr": "Otel 2", "en": "Hotel 2" }, "aktif": true }
+  {
+    "kod": "BOSPHORUS",
+    "ad": {
+      "tr": "Bosphorus",
+      "en": "Bosphorus"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "ISTANBUL",
+    "ad": {
+      "tr": "Istanbul",
+      "en": "Istanbul"
+    },
+    "aktif": true
+  },
+  {
+    "kod": "RESERVE",
+    "ad": {
+      "tr": "Reserve",
+      "en": "Reserve"
+    },
+    "aktif": false
+  }
 ]
