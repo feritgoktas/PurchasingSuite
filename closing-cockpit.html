@@ -1231,7 +1231,11 @@ function yerelYaz() {
 async function sunucuVarMi() {
   try {
     const y = await fetch("api/ping", { cache: "no-store" });
-    return y.ok;
+    if (!y.ok) return false;
+    /* Gövdeye de bakılır: bilinmeyen yolu index.html ile karşılayan bir
+       barındırıcı sunucu sanılmamalı. */
+    const yanit = await y.json();
+    return !!yanit && yanit.durum === "hazir";
   } catch { return false; }
 }
 
