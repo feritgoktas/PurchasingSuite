@@ -466,9 +466,11 @@ en: {
   "kayit.kaydediliyor": "Saving…",
   "kayit.tamam": "Saved {saat}",
   "kayit.yerel": "Saved on this device only",
+  "kayit.yerelSaat": "Saved {saat} · this device only",
   "kayit.paylasimli": "Shared",
   "kayit.sunucu": "Server",
   "kayit.hata": "Could not save",
+  "kayit.cakisma": "Someone else saved first — the page is refreshing to their version, your entries are kept",
   "kayit.otomatik": "Auto-saves a few seconds after you stop typing.",
   "durum.acik": "Open",
   "durum.inceleme": "In review",
@@ -694,9 +696,11 @@ tr: {
   "kayit.kaydediliyor": "Kaydediliyor…",
   "kayit.tamam": "Kaydedildi {saat}",
   "kayit.yerel": "Yalnızca bu cihaza kaydedildi",
+  "kayit.yerelSaat": "{saat} · yalnızca bu cihaza kaydedildi",
   "kayit.paylasimli": "Paylaşımlı",
   "kayit.sunucu": "Sunucu",
   "kayit.hata": "Kaydedilemedi",
+  "kayit.cakisma": "Başkası önce kaydetti — sayfa onun sürümüne tazeleniyor, sizin girdikleriniz korunuyor",
   "kayit.otomatik": "Yazmayı bıraktıktan birkaç saniye sonra kendiliğinden kaydeder.",
   "durum.acik": "Açık",
   "durum.inceleme": "İncelemede",
@@ -1320,6 +1324,30 @@ function yeniOlan(a, b) {
   return (a.guncelleme || "") >= (b.guncelleme || "") ? a : b;
 }
 
+/**
+ * İki kopyayı birleştirir. Ekipte herkes aynı dosyaya yazdığı için, geç
+ * kaydeden erken kaydedeni silmesin diye dönem kayıtları tek tek
+ * karşılaştırılır: her otel-dönem kutusunun yeni damgalısı kazanır.
+ * Master listeler (kullanıcı, otel, maliyet satırı, şablon) tek parçadır;
+ * onlarda dosya damgası yenisi kazanır.
+ */
+function birlestir(uzak, yerel) {
+  if (!gecerliVeri(uzak)) return yerel;
+  if (!gecerliVeri(yerel)) return uzak;
+
+  const uzakYeni = yeniOlan(uzak, yerel) === uzak;
+  const temel = kopya(uzakYeni ? uzak : yerel);
+  const eski = uzakYeni ? yerel : uzak;
+  temel.donemler = temel.donemler || {};
+
+  for (const [anahtar, kayit] of Object.entries(eski.donemler || {})) {
+    const mevcut = temel.donemler[anahtar];
+    if (!mevcut) { temel.donemler[anahtar] = kopya(kayit); continue; }
+    if ((kayit.guncelleme || "") > (mevcut.guncelleme || "")) temel.donemler[anahtar] = kopya(kayit);
+  }
+  return temel;
+}
+
 function gecerliVeri(x) {
   return !!x && typeof x === "object" && x.modul === "closing" && !!x.donemler && !!x.hatlar;
 }
@@ -1352,7 +1380,7 @@ async function depoBaslat() {
     uzak = await uzaktanOku(ARTIFACT_YOL);
   }
 
-  const secilen = yeniOlan(gecerliVeri(uzak) ? uzak : null, yerelVeri);
+  const secilen = birlestir(gecerliVeri(uzak) ? uzak : null, yerelVeri);
   veri = semaYukselt(secilen ? kopya(secilen) : tohumVeri());
   if (!secilen) yerelYaz();
 
@@ -1412,7 +1440,14 @@ async function kaydet(elle = true) {
     if (elle) bildir(t("kayit.tamam", { saat: sonKayit.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" }) }));
   } catch (e) {
     /* çakışma rutindir: kazanan sürüm görünümü kendisi tazeler */
-    if (e && e.code === "conflict") { kayitDurumu = "tamam"; ciz(); return; }
+    if (e && e.code === "conflict") {
+      /* Başkası önce kaydetti. Görünüm kazanan sürüme tazelenir; bizim
+         kopyamız yerelde durduğu için açılışta dönem bazında birleşir. */
+      kayitDurumu = "bekliyor";
+      bildir(t("kayit.cakisma"), true);
+      ciz();
+      return;
+    }
     if (e && ["capability_disabled", "not_granted", "not_writer", "not_declared", "capability_removed"].includes(e.code)) {
       kip = "yerel";
       kayitDurumu = "tamam";
@@ -1457,6 +1492,16 @@ function donemKaydi(otelKodu, donem, olustur = true) {
 
 function aktifKayit() { return donemKaydi(durum.otel, durum.donem); }
 function kapaliMi(kayit) { return (kayit || aktifKayit()).durum === "kapali"; }
+
+/**
+ * Dönem kaydına değişiklik damgası vurur. Ekip kipinde birleştirme buna
+ * bakar: aynı dosyanın iki kopyası karşılaştığında her dönem kaydının
+ * yenisi kazanır, tümü değil.
+ */
+function damgala(kayit) {
+  if (kayit) kayit.guncelleme = simdi();
+  return kayit;
+}
 
 function girdi(kayit, hatKodu) {
   if (!kayit.degerler[hatKodu]) kayit.degerler[hatKodu] = bosGiris();
@@ -1563,6 +1608,7 @@ function engeller(kayit) {
 }
 
 function gunlukEkle(kayit, tur, degerler) {
+  damgala(kayit);
   kayit.gunluk = kayit.gunluk || [];
   kayit.gunluk.unshift({ zaman: simdi(), kullanici: durum.kullanici, tur, degerler: degerler || null });
 }
@@ -1921,12 +1967,17 @@ function kumandaCiz() {
     temiz: kip === "yerel" ? t("kayit.yerel") : (kip === "sunucu" ? t("kayit.sunucu") : t("kayit.paylasimli")),
     bekliyor: t("kayit.bekliyor"),
     kaydediliyor: t("kayit.kaydediliyor"),
-    tamam: sonKayit ? t("kayit.tamam", { saat: sonKayit.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" }) }) : t("ort.kaydet"),
+    tamam: sonKayit
+      ? t(kip === "yerel" ? "kayit.yerelSaat" : "kayit.tamam",
+          { saat: sonKayit.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" }) })
+      : t("ort.kaydet"),
     hata: t("kayit.hata"),
   }[kayitDurumu];
 
-  const kayitSinif = { temiz: kip === "yerel" ? "kayit--yerel" : "kayit--tamam", bekliyor: "kayit--bekliyor",
-                       kaydediliyor: "kayit--bekliyor", tamam: "kayit--tamam", hata: "kayit--bekliyor" }[kayitDurumu];
+  const kayitSinif = { temiz: "kayit--tamam", bekliyor: "kayit--bekliyor", kaydediliyor: "kayit--bekliyor",
+                       tamam: "kayit--tamam", hata: "kayit--bekliyor" }[kayitDurumu];
+  /* Yalnızca bu cihaza yazıldıysa yeşil değil mavi: paylaşıldı sanılmasın. */
+  const kayitKipSinif = kip === "yerel" && (kayitDurumu === "tamam" || kayitDurumu === "temiz") ? "kayit--yerel" : kayitSinif;
 
   return el("header", { class: "kumanda" }, [
     el("div", { class: "marka" }, [
@@ -1943,7 +1994,7 @@ function kumandaCiz() {
     dilSecici,
     sec(durum.kullanici, veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
       (v) => { durum.kullanici = v; ciz(); }, { "aria-label": t("ort.kullanici") }),
-    el("span", { class: `kayit ${kayitSinif}`, title: t("kayit.otomatik") }, [el("i", { class: "kayit__nokta" }), kayitEtiket]),
+    el("span", { class: `kayit ${kayitKipSinif}`, title: t("kayit.otomatik") }, [el("i", { class: "kayit__nokta" }), kayitEtiket]),
     el("button", { class: "dugme dugme--ana", text: t("ort.kaydet"),
       disabled: kayitDurumu === "kaydediliyor", onclick: () => kaydet(true) }),
   ]);
@@ -2166,6 +2217,7 @@ function kartCiz(baslik, aciklama, govde, aksiyonlar = [], duz = false) {
 const gunlukluHat = new Set(); /* aynı satır için günlüğü bir kez yazar */
 
 function degerYaz(kayit, hatKodu, alan, deger) {
+  damgala(kayit);
   const g = girdi(kayit, hatKodu);
   g[alan] = deger;
   g.guncelleyen = durum.kullanici;
@@ -2332,6 +2384,7 @@ function otelIsiMi(kod) {
 }
 
 function gorevYaz(kayit, gorev, alan, deger, gunlukTur, gunlukDeger) {
+  damgala(kayit);
   gorev[alan] = deger;
   gorev.guncelleyen = durum.kullanici;
   gorev.guncelleme = simdi();
@@ -2528,6 +2581,7 @@ function gorevPenceresi(kayit, gorev) {
 
 /** Şablonu yeniden uygular; aynı kodlu işlerin durumu ve notu korunur. */
 function sablonYenile(kayit) {
+  damgala(kayit);
   const eski = new Map((kayit.gorevler || []).map((g) => [g.kod, g]));
   kayit.gorevler = gorevUret(kayit.donem, kayit.otelKodu, veri.sablon).map((yeni) => {
     const onceki = eski.get(yeni.kod);
