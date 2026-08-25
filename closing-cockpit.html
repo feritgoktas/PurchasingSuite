@@ -293,7 +293,7 @@ table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacit
 .faz__ad { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--murekkep-2); }
 .faz__gun { font-size: 11px; color: var(--murekkep-3); font-family: "IBM Plex Mono", monospace; }
 
-.gorev { display: grid; grid-template-columns: 26px 1fr 150px 128px 118px 74px 30px; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--izgara); }
+.gorev { display: grid; grid-template-columns: 26px 1fr 146px 240px 116px 54px 28px; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--izgara); }
 .gorev:hover { background: var(--yuzey-2); }
 .gorev__kutu { width: 17px; height: 17px; accent-color: var(--vurgu); cursor: pointer; }
 .gorev__ad { font-size: 13px; font-weight: 500; }
@@ -307,6 +307,45 @@ table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacit
   .gorev { grid-template-columns: 26px 1fr; }
   .gorev > *:nth-child(n+3) { grid-column: 2; }
 }
+
+/* ---------- süreç ilerlemesi ---------- */
+
+.ilerleme { display: flex; flex-direction: column; gap: 11px; }
+.ilerleme__ust { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ilerleme__oran { font-family: Archivo, sans-serif; font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.ilerleme__serit { display: flex; gap: 3px; height: 14px; }
+.ilerleme__dilim { position: relative; background: var(--yuzey-3); border-radius: 3px; overflow: hidden; }
+.ilerleme__dolu { position: absolute; left: 0; top: 0; bottom: 0; background: var(--iyi); }
+.ilerleme__dolu--acik { background: var(--vurgu); }
+.ilerleme__fazlar { display: flex; gap: 3px; }
+.ilerleme__faz {
+  min-width: 0; text-align: left; cursor: pointer;
+  border: 1px solid transparent; background: none; border-radius: 6px; padding: 4px 6px;
+  font: inherit; color: var(--murekkep-3);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.ilerleme__faz:hover { background: var(--yuzey-2); color: var(--murekkep); }
+.ilerleme__faz[aria-pressed="true"] { border-color: var(--cizgi-koyu); background: var(--yuzey-2); color: var(--murekkep); }
+.ilerleme__faz b { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ilerleme__faz span { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+
+/* ---------- seçenek barı ---------- */
+
+.secenek-bar { display: inline-flex; background: var(--yuzey-3); border-radius: 7px; padding: 2px; gap: 2px; width: 100%; }
+.secenek-bar button {
+  flex: 1 1 0; min-width: 0; border: 0; background: none; cursor: pointer;
+  padding: 3px 3px; border-radius: 5px; font: inherit; font-size: 11px; font-weight: 500;
+  color: var(--murekkep-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.secenek-bar button:hover:not(:disabled) { color: var(--murekkep); }
+.secenek-bar button:disabled { cursor: not-allowed; }
+.secenek-bar button[aria-pressed="true"] { background: var(--yuzey); font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--kritik { color: var(--kritik-yazi); box-shadow: inset 0 0 0 1px var(--kritik), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--yuksek { color: var(--uyari-yazi); box-shadow: inset 0 0 0 1px var(--ciddi), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--normal { color: var(--vurgu); box-shadow: inset 0 0 0 1px var(--vurgu), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--dusuk  { color: var(--murekkep-2); box-shadow: inset 0 0 0 1px var(--murekkep-3), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar--kucuk button { font-size: 10.5px; padding: 2px 5px; }
 
 /* ---------- ilerleme ---------- */
 
@@ -510,6 +549,10 @@ en: {
   "gorev.suzDurum": "Status",
   "gorev.guncelleyen": "{kisi} · {tarih}",
   "gorev.hicYok": "No task matches the filter.",
+  "gorev.ilerleme": "{tamam} of {toplam} done",
+  "gorev.fazSuz": "Show only this phase",
+  "gorev.fazSuzKapat": "Show every phase",
+  "gorev.otelIsi": "{otel} only",
   "gorev.silSor": "Deactivate this task? It stays in the file as a record.",
   "oncelik.kritik": "Critical",
   "oncelik.yuksek": "High",
@@ -564,6 +607,7 @@ en: {
   "gunluk.kullaniciEklendi": "Added user {ad}",
   "gunluk.hatEklendi": "Added cost line {ad}",
   "gunluk.hatPasif": "Deactivated cost line {ad}",
+  "gunluk.sablonDegisti": "Changed the process template: {ad}",
   "kurulum.kullanicilar": "Users",
   "kurulum.kullanicilarAlt": "Whoever is selected here is the name written on every entry. This is a shared board, not a security boundary.",
   "kurulum.kullaniciEkle": "Add user",
@@ -574,6 +618,12 @@ en: {
   "kurulum.oteller": "Hotels",
   "kurulum.otellerAlt": "The hotel code never changes — data paths and record IDs carry it. Only the display name and the active flag are editable.",
   "kurulum.otelAd": "Display name",
+  "kurulum.sablon": "Process template",
+  "kurulum.sablonAlt": "The list every new period starts from. A task marked for one hotel is only created for that hotel.",
+  "kurulum.sablonEkle": "Add template task",
+  "kurulum.otelKapsami": "Hotels",
+  "kurulum.tumOteller": "Both",
+  "kurulum.sablonNot": "Changing the template leaves periods already started alone. Apply it with Reset from template on the tracker.",
   "kurulum.hatlar": "Cost lines & targets",
   "kurulum.hatlarAlt": "Targets drive the dashboard bands. Set them from your budget, not from the industry default.",
   "kurulum.hatEkle": "Add cost line",
@@ -727,6 +777,10 @@ tr: {
   "gorev.suzDurum": "Durum",
   "gorev.guncelleyen": "{kisi} · {tarih}",
   "gorev.hicYok": "Süzgece uyan iş yok.",
+  "gorev.ilerleme": "{toplam} işten {tamam} tamam",
+  "gorev.fazSuz": "Yalnızca bu aşamayı göster",
+  "gorev.fazSuzKapat": "Bütün aşamaları göster",
+  "gorev.otelIsi": "Yalnızca {otel}",
   "gorev.silSor": "Bu iş pasifleştirilsin mi? Kayıt olarak dosyada kalır.",
   "oncelik.kritik": "Kritik",
   "oncelik.yuksek": "Yüksek",
@@ -781,6 +835,7 @@ tr: {
   "gunluk.kullaniciEklendi": "{ad} kullanıcısını ekledi",
   "gunluk.hatEklendi": "{ad} maliyet satırını ekledi",
   "gunluk.hatPasif": "{ad} maliyet satırını pasifleştirdi",
+  "gunluk.sablonDegisti": "Süreç şablonunu değiştirdi: {ad}",
   "kurulum.kullanicilar": "Kullanıcılar",
   "kurulum.kullanicilarAlt": "Burada seçili olan kişi, her girişe yazılan addır. Bu ortak bir pano, güvenlik sınırı değil.",
   "kurulum.kullaniciEkle": "Kullanıcı ekle",
@@ -791,6 +846,12 @@ tr: {
   "kurulum.oteller": "Oteller",
   "kurulum.otellerAlt": "Otel kodu değişmez — veri yolları ve kayıt numaraları onu taşır. Yalnızca görünen ad ve aktiflik düzenlenir.",
   "kurulum.otelAd": "Görünen ad",
+  "kurulum.sablon": "Süreç şablonu",
+  "kurulum.sablonAlt": "Her yeni dönemin başlayacağı liste. Bir otele işaretlenen iş yalnızca o otelde açılır.",
+  "kurulum.sablonEkle": "Şablona iş ekle",
+  "kurulum.otelKapsami": "Oteller",
+  "kurulum.tumOteller": "İkisi",
+  "kurulum.sablonNot": "Şablonu değiştirmek başlamış dönemlere dokunmaz. Takip ekranındaki Şablondan yenile ile uygulanır.",
   "kurulum.hatlar": "Maliyet satırları ve hedefler",
   "kurulum.hatlarAlt": "Hedefler panodaki bantları belirler. Sektör ortalamasından değil, kendi bütçenizden girin.",
   "kurulum.hatEkle": "Maliyet satırı ekle",
@@ -850,7 +911,7 @@ function ad(cokDilli) {
  * 2. Varsayılan tanımlar — maliyet satırları, iş şablonu, kullanıcılar
  * ================================================================== */
 
-const SEMA = 3;
+const SEMA = 4;
 const PARA = "TRY";
 
 const OTELLER = [
@@ -1078,8 +1139,13 @@ function bosGiris() {
            trCikis: null, kapanisEnv: null, kredi: null, deger: null, butce: null, not: "" };
 }
 
+/** Şablonun bu otele açılacak maddeleri. Kapsamı boş olan iş her oteldedir. */
+function sablonSuz(sablon, otelKodu) {
+  return sablon.filter((s) => s.aktif !== false && (!s.oteller || !s.oteller.length || s.oteller.includes(otelKodu)));
+}
+
 function gorevUret(donem, otelKodu, sablon) {
-  return sablon.map((s, i) => ({
+  return sablonSuz(sablon, otelKodu).map((s, i) => ({
     id: `CLS-${otelKodu}-${donem.replace("-", "")}-${String(i + 1).padStart(4, "0")}`,
     kod: s.kod, ad: kopya(s.ad), faz: s.faz, oncelik: s.oncelik, gun: s.gun,
     sorumlu: s.sorumlu, durum: "bekliyor", not: "", aktif: true,
@@ -1214,7 +1280,7 @@ const durum = {
   donem: oncekiDonem(buDonem()),
   kullanici: "ferit",
   trendHat: "FOOD",
-  suzgec: { sorumlu: "*", oncelik: "*", durum: "*" },
+  suzgec: { sorumlu: "*", oncelik: "*", durum: "*", faz: "*" },
 };
 
 function yerelOku() {
@@ -1263,6 +1329,10 @@ function semaYukselt(x) {
   if (!x) return x;
   if (!x.sema) x.sema = SEMA;
   if (!x.sablon) x.sablon = kopya(SABLON);
+  /* sema 3 -> 4: şablon işleri otel kapsamı taşıyabiliyor. Alanı olmayan
+     kayıt bütün otellere açılır, bu yüzden veri dönüştürmek gerekmez. */
+  for (const madde of x.sablon) if (madde.aktif === undefined) madde.aktif = true;
+  x.sema = SEMA;
   for (const kayit of Object.values(x.donemler || {})) {
     kayit.gunluk = kayit.gunluk || [];
     kayit.kapanis = kayit.kapanis || {};
@@ -1508,7 +1578,11 @@ function gunlukMetin(satir) {
 function el(etiket, ozellik = {}, cocuklar = []) {
   const d = document.createElement(etiket);
   for (const [k, v] of Object.entries(ozellik)) {
-    if (v == null || v === false) continue;
+    if (v == null) continue;
+    /* aria-* her zaman yazılır: "true"/"false" değeri anlam taşır, boş dize
+       taşımaz — seçili sekme ve seçili düğme buna bakar. */
+    if (k.startsWith("aria-")) { d.setAttribute(k, String(v)); continue; }
+    if (v === false) continue;
     if (k === "class") d.className = v;
     else if (k === "text") d.textContent = v;
     else if (k === "deger") d.value = v;
@@ -1540,6 +1614,21 @@ function sec(deger, secenekler, degisti, ozellik = {}) {
   const d = el("select", { ...ozellik, onchange: (e) => degisti(e.target.value) },
     secenekler.map((o) => el("option", { value: o.deger, text: o.etiket, selected: String(o.deger) === String(deger) })));
   return d;
+}
+
+/** Seçenek barı: açılır liste yerine yan yana duran, tek tıkla değişen düğmeler. */
+function secenekBar(deger, secenekler, degisti, secenek = {}) {
+  return el("div", { class: `secenek-bar${secenek.kucuk ? " secenek-bar--kucuk" : ""}`,
+    role: "group", "aria-label": secenek.etiket },
+    secenekler.map((o) => el("button", {
+      type: "button",
+      class: `secenek--${o.deger}`,
+      "aria-pressed": String(o.deger) === String(deger),
+      disabled: secenek.kilit,
+      title: o.ipucu || o.etiket,
+      text: o.etiket,
+      onclick: () => { if (String(o.deger) !== String(deger)) degisti(o.deger); },
+    })));
 }
 
 function sayiKutusu(deger, degisti, kilit, adim = "1") {
@@ -2236,6 +2325,12 @@ function olcutKarti() {
  * 12. Süreç takibi
  * ================================================================== */
 
+/** Bu iş şablonda tek otele işaretlenmiş mi? */
+function otelIsiMi(kod) {
+  const madde = (veri.sablon || []).find((s) => s.kod === kod);
+  return !!(madde && madde.oteller && madde.oteller.length && madde.oteller.length < veri.oteller.length);
+}
+
 function gorevYaz(kayit, gorev, alan, deger, gunlukTur, gunlukDeger) {
   gorev[alan] = deger;
   gorev.guncelleyen = durum.kullanici;
@@ -2250,6 +2345,7 @@ function gorevCiz() {
   const suz = durum.suzgec;
 
   const gorevler = aktifGorevler(kayit).filter((g) =>
+    (suz.faz === "*" || g.faz === suz.faz) &&
     (suz.sorumlu === "*" || g.sorumlu === suz.sorumlu) &&
     (suz.oncelik === "*" || g.oncelik === suz.oncelik) &&
     (suz.durum === "*" || g.durum === suz.durum));
@@ -2298,15 +2394,19 @@ function gorevCiz() {
             "gorevDurum", { ad: ad(gorev.ad), deger: t(e.target.checked ? "gorevDurum.tamam" : "gorevDurum.bekliyor") }) }),
         el("div", { class: "gorev__ad" }, [
           el("span", { class: "gorev__baslik", text: ad(gorev.ad) }),
+          otelIsiMi(gorev.kod)
+            ? el("span", { class: "rozet rozet--sessiz", style: "margin-left:7px;font-size:10.5px;padding:1px 7px",
+                text: t("gorev.otelIsi", { otel: ad(otelTanim(kayit.otelKodu).ad) }) })
+            : null,
           gorev.not ? el("small", { text: gorev.not }) : null,
           gorev.guncelleme ? el("small", { text: t("gorev.guncelleyen", { kisi: kullaniciAdi(gorev.guncelleyen), tarih: zamanYaz(gorev.guncelleme) }) }) : null,
         ]),
         sec(gorev.sorumlu, veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
           (v) => gorevYaz(kayit, gorev, "sorumlu", v, "gorevAtandi", { ad: ad(gorev.ad), kisi: kullaniciAdi(v) }),
           { disabled: kilit, "aria-label": t("gorev.sorumlu") }),
-        sec(gorev.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
+        secenekBar(gorev.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
           (v) => gorevYaz(kayit, gorev, "oncelik", v, "oncelikDegisti", { ad: ad(gorev.ad), deger: t(`oncelik.${v}`) }),
-          { disabled: kilit, "aria-label": t("gorev.oncelik"), class: `oncelik--${gorev.oncelik}` }),
+          { kilit, etiket: t("gorev.oncelik") }),
         sec(gorev.durum, GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) })),
           (v) => gorevYaz(kayit, gorev, "durum", v, "gorevDurum", { ad: ad(gorev.ad), deger: t(`gorevDurum.${v}`) }),
           { disabled: kilit, "aria-label": t("gorev.durum") }),
@@ -2332,11 +2432,56 @@ function gorevCiz() {
       el("button", { class: "dugme dugme--ana", text: t("gorev.ekle"), disabled: kilit,
         onclick: () => gorevPenceresi(kayit, null) }),
     ]),
+    el("div", { class: "kart__gov" }, [ilerlemeCiz(kayit)]),
     el("div", { class: "kart__gov" }, [suzgecler]),
     el("div", { class: "kart__gov kart__gov--duz" }, [govde]),
   ]);
 
   return el("div", { class: "govde" }, [kart, disaAktarSeridi()]);
+}
+
+/**
+ * Süreç ilerlemesi: tek şerit, aşamalara işlerin sayısınca bölünmüş.
+ * Aşama düğmesi listeyi o aşamaya süzer, ikinci tık süzgeci kaldırır.
+ */
+function ilerlemeCiz(kayit) {
+  const liste = aktifGorevler(kayit);
+  const ozet = gorevOzeti(kayit);
+  const serit = el("div", { class: "ilerleme__serit" });
+  const dugmeler = el("div", { class: "ilerleme__fazlar" });
+
+  for (const faz of FAZLAR) {
+    const fazIsleri = liste.filter((g) => g.faz === faz);
+    if (!fazIsleri.length) continue;
+    const tamam = fazIsleri.filter((g) => g.durum === "tamam").length;
+    const oran = (tamam / fazIsleri.length) * 100;
+    const secili = durum.suzgec.faz === faz;
+
+    serit.append(el("div", { class: "ilerleme__dilim", style: `flex:${fazIsleri.length}`,
+      title: `${t(`faz.${faz}`)} — ${tamam}/${fazIsleri.length}` }, [
+      el("span", { class: `ilerleme__dolu${oran < 100 ? " ilerleme__dolu--acik" : ""}`, style: `width:${oran}%` }),
+    ]));
+
+    dugmeler.append(el("button", { class: "ilerleme__faz", style: `flex:${fazIsleri.length}`, "aria-pressed": secili,
+      title: secili ? t("gorev.fazSuzKapat") : t("gorev.fazSuz"),
+      onclick: () => { durum.suzgec.faz = secili ? "*" : faz; ciz(); } }, [
+      el("b", { text: t(`faz.${faz}`) }),
+      el("span", { text: `${tamam}/${fazIsleri.length}` }),
+    ]));
+  }
+
+  return el("div", { class: "ilerleme" }, [
+    el("div", { class: "ilerleme__ust" }, [
+      el("span", { class: "ilerleme__oran", text: `${Math.round(ozet.oran)}%` }),
+      el("span", { text: t("gorev.ilerleme", { tamam: ozet.tamam, toplam: ozet.toplam }) }),
+      el("div", { style: "flex:1" }),
+      ozet.kritikAcik ? el("span", { class: "rozet rozet--kritik", text: t("pano.acikKritik", { n: ozet.kritikAcik }) }) : null,
+      ozet.gecikmis ? el("span", { class: "rozet rozet--inceleme", text: t("pano.gecikmis", { n: ozet.gecikmis }) }) : null,
+      ozet.engelli ? el("span", { class: "rozet rozet--sessiz", text: `${t("gorevDurum.engelli")} ${ozet.engelli}` }) : null,
+    ]),
+    serit,
+    dugmeler,
+  ]);
 }
 
 function gorevPenceresi(kayit, gorev) {
@@ -2389,7 +2534,13 @@ function sablonYenile(kayit) {
     return onceki ? { ...yeni, durum: onceki.durum, not: onceki.not, sorumlu: onceki.sorumlu,
                       oncelik: onceki.oncelik, guncelleyen: onceki.guncelleyen, guncelleme: onceki.guncelleme } : yeni;
   });
-  for (const [kod, g] of eski) if (!veri.sablon.some((x) => x.kod === kod)) kayit.gorevler.push(g);
+  /* Listeden düşen iş silinmez: şablonda kalmadıysa ya da bu otelin kapsamı
+     dışına çıktıysa pasifleşir, kendi eklediğimiz işler olduğu gibi kalır. */
+  const yeniKodlar = new Set(kayit.gorevler.map((g) => g.kod));
+  for (const [kod, g] of eski) {
+    if (yeniKodlar.has(kod)) continue;
+    kayit.gorevler.push(veri.sablon.some((x) => x.kod === kod) ? { ...g, aktif: false } : g);
+  }
   gunlukEkle(kayit, "sablonSifir");
   degisti();
 }
@@ -2616,6 +2767,79 @@ function kurulumCiz() {
     }) }),
   ], true);
 
+  /* --- süreç şablonu --- */
+  const otelSecenekleri = [{ deger: "*", etiket: t("kurulum.tumOteller") },
+    ...veri.oteller.filter((o) => o.aktif !== false).map((o) => ({ deger: o.kod, etiket: ad(o.ad) }))];
+
+  const kapsamOku = (madde) => (madde.oteller && madde.oteller.length === 1 ? madde.oteller[0] : "*");
+  const kapsamYaz = (madde, deger) => {
+    if (deger === "*") delete madde.oteller;
+    else madde.oteller = [deger];
+    gunlukEkle(aktifKayit(), "sablonDegisti", { ad: ad(madde.ad) });
+    degisti();
+  };
+
+  const sablonTablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [
+    el("thead", {}, [el("tr", {}, [
+      el("th", { text: t("gorev.faz") }), el("th", { style: "min-width:300px", text: t("gorev.ad") }),
+      el("th", { text: t("gorev.sorumlu") }), el("th", { style: "min-width:190px", text: t("gorev.oncelik") }),
+      el("th", { class: "num", text: t("gorev.gun") }),
+      el("th", { style: "min-width:190px", text: t("kurulum.otelKapsami") }),
+      el("th", { text: t("kurulum.aktif") }),
+    ])]),
+    el("tbody", {}, veri.sablon.map((madde) => el("tr", {}, [
+      el("td", {}, [sec(madde.faz, FAZLAR.map((f) => ({ deger: f, etiket: t(`faz.${f}`) })),
+        (v) => { madde.faz = v; degisti(); })]),
+      el("td", { class: "ad" }, [
+        el("input", { class: "genis", deger: ad(madde.ad),
+          onchange: (e) => { madde.ad[aktifDil] = e.target.value; degisti(); } }),
+      ]),
+      el("td", {}, [sec(madde.sorumlu, veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
+        (v) => { madde.sorumlu = v; degisti(); })]),
+      el("td", {}, [secenekBar(madde.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
+        (v) => { madde.oncelik = v; degisti(); }, { kucuk: true, etiket: t("gorev.oncelik") })]),
+      el("td", { class: "num" }, [sayiKutusu(madde.gun, (v) => { madde.gun = v ?? 0; degisti(); }, false)]),
+      el("td", {}, [secenekBar(kapsamOku(madde), otelSecenekleri, (v) => kapsamYaz(madde, v),
+        { kucuk: true, etiket: t("kurulum.otelKapsami") })]),
+      el("td", {}, [el("input", { type: "checkbox", checked: madde.aktif !== false,
+        onchange: (e) => {
+          madde.aktif = e.target.checked;   /* silme yok: pasifleşir, kayıt kalır */
+          gunlukEkle(aktifKayit(), "sablonDegisti", { ad: ad(madde.ad) });
+          degisti();
+        } })]),
+    ]))),
+  ])]);
+
+  const sablonKarti = el("section", { class: "kart" }, [
+    el("div", { class: "kart__bas" }, [
+      el("h2", { text: t("kurulum.sablon") }),
+      el("p", { text: t("kurulum.sablonAlt") }),
+      el("div", { style: "flex:1" }),
+      el("button", { class: "dugme", text: t("kurulum.sablonEkle"), onclick: () => pencere(t("kurulum.sablonEkle"), [
+        { ad: "en", etiket: t("gorev.adiEn"), zorunlu: true },
+        { ad: "tr", etiket: t("gorev.adiTr") },
+        { ad: "faz", etiket: t("gorev.faz"), tip: "select", deger: "sayim",
+          secenekler: FAZLAR.map((f) => ({ deger: f, etiket: t(`faz.${f}`) })) },
+        { ad: "sorumlu", etiket: t("gorev.sorumlu"), tip: "select", deger: durum.kullanici,
+          secenekler: veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })) },
+        { ad: "oncelik", etiket: t("gorev.oncelik"), tip: "select", deger: "normal",
+          secenekler: ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })) },
+        { ad: "gun", etiket: t("gorev.gun"), tip: "number", deger: 3, ipucu: t("gorev.gunIpucu") },
+        { ad: "otel", etiket: t("kurulum.otelKapsami"), tip: "select", deger: "*", secenekler: otelSecenekleri },
+      ], (c) => {
+        const kod = `T${veri.sablon.length + 1}`;
+        const madde = { kod, ad: { en: c.en, tr: c.tr || c.en }, faz: c.faz, oncelik: c.oncelik,
+          gun: Number(c.gun) || 0, sorumlu: c.sorumlu, aktif: true };
+        if (c.otel !== "*") madde.oteller = [c.otel];
+        veri.sablon.push(madde);
+        gunlukEkle(aktifKayit(), "sablonDegisti", { ad: c.en });
+        degisti();
+      }) }),
+    ]),
+    el("div", { class: "kart__gov kart__gov--duz" }, [sablonTablo]),
+    el("div", { class: "kart__ayak" }, [el("span", { class: "ipucu", text: t("kurulum.sablonNot") })]),
+  ]);
+
   /* --- veri dosyası --- */
   const dosyaGirisi = el("input", { type: "file", accept: "application/json,.json", style: "display:none",
     onchange: (e) => {
@@ -2656,6 +2880,7 @@ function kurulumCiz() {
       kartCiz(t("kurulum.oteller"), t("kurulum.otellerAlt"), otelTablo, [], true),
       veriKarti,
     ]),
+    sablonKarti,
     hatKarti,
     olcutKarti(),
   ]);

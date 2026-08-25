@@ -131,8 +131,15 @@ sürüklenerek açılır.
   açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler.
   Sonuç gelire oranlanır (gıda, içecek, minibar, spa) ya da kuver/oda
   başına düşer (personel yemeği, misafir ve temizlik malzemesi).
-- **Süreç takibi:** beş aşamada yirmi yedi iş; sorumlu, öncelik, durum ve
-  termin satır üstünde değiştirilir, her değişiklik günlüğe yazılır.
+- **Süreç takibi:** beş aşamada yirmi yedi iş. Üstte tek bir ilerleme çubuğu
+  durur; çubuk aşamalara iş sayısınca bölünür, aşama başlığına basmak listeyi
+  o aşamaya süzer. Sorumlu, öncelik (seçenek barı), durum ve termin satır
+  üstünde değiştirilir, her değişiklik günlüğe yazılır.
+- **Otele özel işler:** Kurulum'daki süreç şablonunda bir iş "İkisi",
+  "Bosphorus" ya da "Sultanahmet" olarak işaretlenir. Yalnızca kapsamındaki
+  otelde açılır; kapsam dışında kalan iş silinmez, pasifleşir. Şablon
+  değişikliği başlamış dönemlere dokunmaz, takip ekranındaki **Şablondan
+  yenile** ile uygulanır.
 - **Ay kontrolü:** kapatma engelleri listelenir, yönetici gerekçe yazarak
   yine de kapatabilir; yeniden açmak neden ister ve kayda geçer.
 - **Dışa aktarma:** PDF paketi, Excel çalışma kitabı, CSV ve JSON.
