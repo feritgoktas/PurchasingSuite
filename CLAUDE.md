@@ -15,6 +15,7 @@ Otel satınalma ekibi için web tabanlı, JSON veri saklayan çok modüllü uygu
 | Ledger | `modules/ledger.js` | Gıda ürünleri fiyat karşılaştırma (haftalık/aylık/çeyreklik) | Yazıldı |
 | RFQ-Ist | `modules/rfq.js` | Non-food fiyat teklifleri | Yazıldı |
 | Closing Cockpit (FSH-P) | `modules/closing.js` | Dönem kapanışı / konsolidasyon | Taslak — kapsam onay bekliyor |
+| Closing Cockpit — aylık | `closing-cockpit.html` | Aylık kapanış: maliyet satırları, süreç takibi, kapat / yeniden aç, dışa aktarma | Yazıldı (tek dosya) |
 | Receive Check | ayrı uygulama (Firebase) | Mal kabul kalite kontrol | Bu depo dışında |
 
 **Not:** Fcount (Android sayım) ve Receive Check bu depoda değildir, ancak
@@ -48,6 +49,7 @@ Aşağıdaki maddeler açık talimat olmadan değiştirilemez. Bir istek bu kura
 
 ```
 index.html              Uygulama iskeleti
+closing-cockpit.html    Aylık kapanış kokpiti — tek dosya, bağımsız çalışır
 app.css                 Tüm görsel katman (tek dosya)
 server.js               Bağımlılıksız yerel sunucu — node server.js
 CLAUDE.md               Bu dosya
@@ -278,8 +280,16 @@ arasında anahtar farkı, bozuk JSON.
 
 ## 10. Açık Konular
 
-- [ ] Closing Cockpit'in kapsamı: hangi modüllerden hangi veriyi tüketecek,
-      çıktısı ne olacak?
+- [x] **Aylık kapanış kokpitinin kapsamı — karar verildi.** `closing-cockpit.html`
+      kendi verisini tutar: on altı maliyet satırı (gıda, bira, şarap, yüksek
+      alkol, alkolsüz, minibar, misafir ve temizlik malzemesi, personel yemeği,
+      spa perakende, altı satınalma göstergesi), yirmi yedi maddelik süreç
+      listesi, dönem kapatma / yeniden açma ve işlem günlüğü. Maliyet
+      formülü USALI ile aynıdır: açılış + alım + transfer giriş − transfer
+      çıkış − kapanış − krediler.
+- [ ] Kokpit ile Ledger/RFQ arasındaki bağ: kapanış satırlarının alım tutarı
+      şimdilik elle giriliyor; `modules/closing.js` üzerinden Ledger'dan
+      türetilmesi ayrı bir iştir.
 - [x] **Veri dosyalarının fiziksel konumu — karar verildi.** OneDrive ya da
       otel paylaşımındaki ortak bir klasör. `core/storage.js` içindeki
       `klasor` adaptörü tarayıcının File System Access API'sini kullanır;

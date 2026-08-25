@@ -116,3 +116,28 @@ AI'dan değişiklik isterken tek dosyayı adlandırın:
 - **Fcount ve Receive Check bu depoda değildir.** Ancak `urunKodu` ve
   `tedarikciKodu` alanlarını buradaki master dosyalarla aynı kullanmaları
   gerekir; üç uygulamanın verisinin birleşebilmesi buna bağlıdır.
+
+---
+
+## Aylık kapanış kokpiti
+
+`closing-cockpit.html` tek dosyalık bağımsız bir ekrandır: sunucu ile birlikte
+(`http://localhost:8080/closing-cockpit.html`) ya da doğrudan tarayıcıya
+sürüklenerek açılır.
+
+- **İki otel:** Bosphorus ve Sultanahmet. Otel kodları değişmedi
+  (`BOSPHORUS`, `ISTANBUL`); Sultanahmet ikinci yuvanın görünen adıdır.
+- **Kapanış değerleri:** her maliyet satırı sayım föyünden kurulur —
+  açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler.
+  Sonuç gelire oranlanır (gıda, içecek, minibar, spa) ya da kuver/oda
+  başına düşer (personel yemeği, misafir ve temizlik malzemesi).
+- **Süreç takibi:** beş aşamada yirmi yedi iş; sorumlu, öncelik, durum ve
+  termin satır üstünde değiştirilir, her değişiklik günlüğe yazılır.
+- **Ay kontrolü:** kapatma engelleri listelenir, yönetici gerekçe yazarak
+  yine de kapatabilir; yeniden açmak neden ister ve kayda geçer.
+- **Dışa aktarma:** PDF paketi, Excel çalışma kitabı, CSV ve JSON.
+- **Dil:** İngilizce açılır, sağ üstteki EN/TR kutusundan anında değişir.
+
+Veri tek bir JSON kaydıdır. Sunucu çalışıyorsa `data/closing/kokpit.json`
+dosyasına yazılır; sunucu yoksa tarayıcıda saklanır ve JSON olarak dışa
+aktarılabilir.
