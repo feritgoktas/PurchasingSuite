@@ -293,7 +293,7 @@ table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacit
 .faz__ad { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--murekkep-2); }
 .faz__gun { font-size: 11px; color: var(--murekkep-3); font-family: "IBM Plex Mono", monospace; }
 
-.gorev { display: grid; grid-template-columns: 26px 1fr 146px 240px 116px 54px 28px; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--izgara); }
+.gorev { display: grid; grid-template-columns: 1fr 142px 232px 236px 50px 28px; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--izgara); }
 .gorev:hover { background: var(--yuzey-2); }
 .gorev__kutu { width: 17px; height: 17px; accent-color: var(--vurgu); cursor: pointer; }
 .gorev__ad { font-size: 13px; font-weight: 500; }
@@ -304,8 +304,7 @@ table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacit
 .gorev--gecikmis { box-shadow: inset 3px 0 0 var(--ciddi); }
 .gorev select { width: 100%; }
 @media (max-width: 900px) {
-  .gorev { grid-template-columns: 26px 1fr; }
-  .gorev > *:nth-child(n+3) { grid-column: 2; }
+  .gorev { grid-template-columns: 1fr; }
 }
 
 /* ---------- süreç ilerlemesi ---------- */
@@ -345,6 +344,11 @@ table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacit
 .secenek-bar button[aria-pressed="true"].secenek--yuksek { color: var(--uyari-yazi); box-shadow: inset 0 0 0 1px var(--ciddi), 0 1px 2px rgba(16,24,35,.14); }
 .secenek-bar button[aria-pressed="true"].secenek--normal { color: var(--vurgu); box-shadow: inset 0 0 0 1px var(--vurgu), 0 1px 2px rgba(16,24,35,.14); }
 .secenek-bar button[aria-pressed="true"].secenek--dusuk  { color: var(--murekkep-2); box-shadow: inset 0 0 0 1px var(--murekkep-3), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--bekliyor { color: var(--murekkep-2); box-shadow: inset 0 0 0 1px var(--murekkep-3), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--devam { color: var(--vurgu); box-shadow: inset 0 0 0 1px var(--vurgu), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--tamam { color: var(--iyi-yazi); background: color-mix(in srgb, var(--iyi) 12%, var(--yuzey)); box-shadow: inset 0 0 0 1px var(--iyi), 0 1px 2px rgba(16,24,35,.14); }
+.gorev__rating { color: var(--murekkep-3); font-weight: 400; }
+.gorev__engel { border: 0; font: inherit; font-size: 10.5px; padding: 1px 7px; margin-left: 7px; cursor: pointer; }
 .secenek-bar--kucuk button { font-size: 10.5px; padding: 2px 5px; }
 
 /* ---------- ilerleme ---------- */
@@ -555,6 +559,10 @@ en: {
   "gorev.fazSuz": "Show only this phase",
   "gorev.fazSuzKapat": "Show every phase",
   "gorev.otelIsi": "{otel} only",
+  "gorev.engelliIsaret": "Blocked — click to clear",
+  "gorev.engelliAlan": "Blocked (waiting on someone else)",
+  "gorev.suzEngelli": "Blocked",
+  "gorev.otelSorumlusu": "Hotel owner",
   "gorev.silSor": "Deactivate this task? It stays in the file as a record.",
   "oncelik.kritik": "Critical",
   "oncelik.yuksek": "High",
@@ -610,6 +618,8 @@ en: {
   "gunluk.hatEklendi": "Added cost line {ad}",
   "gunluk.hatPasif": "Deactivated cost line {ad}",
   "gunluk.sablonDegisti": "Changed the process template: {ad}",
+  "gunluk.engellendi": "Marked {ad} blocked",
+  "gunluk.engelKalkti": "Cleared the blocked flag on {ad}",
   "kurulum.kullanicilar": "Users",
   "kurulum.kullanicilarAlt": "Whoever is selected here is the name written on every entry. This is a shared board, not a security boundary.",
   "kurulum.kullaniciEkle": "Add user",
@@ -620,6 +630,7 @@ en: {
   "kurulum.oteller": "Hotels",
   "kurulum.otellerAlt": "The hotel code never changes — data paths and record IDs carry it. Only the display name and the active flag are editable.",
   "kurulum.otelAd": "Display name",
+  "kurulum.otelSorumlusu": "Default owner",
   "kurulum.sablon": "Process template",
   "kurulum.sablonAlt": "The list every new period starts from. A task marked for one hotel is only created for that hotel.",
   "kurulum.sablonEkle": "Add template task",
@@ -785,6 +796,10 @@ tr: {
   "gorev.fazSuz": "Yalnızca bu aşamayı göster",
   "gorev.fazSuzKapat": "Bütün aşamaları göster",
   "gorev.otelIsi": "Yalnızca {otel}",
+  "gorev.engelliIsaret": "Engelli — kaldırmak için tıklayın",
+  "gorev.engelliAlan": "Engelli (başkasını bekliyor)",
+  "gorev.suzEngelli": "Engelli",
+  "gorev.otelSorumlusu": "Otel sorumlusu",
   "gorev.silSor": "Bu iş pasifleştirilsin mi? Kayıt olarak dosyada kalır.",
   "oncelik.kritik": "Kritik",
   "oncelik.yuksek": "Yüksek",
@@ -840,6 +855,8 @@ tr: {
   "gunluk.hatEklendi": "{ad} maliyet satırını ekledi",
   "gunluk.hatPasif": "{ad} maliyet satırını pasifleştirdi",
   "gunluk.sablonDegisti": "Süreç şablonunu değiştirdi: {ad}",
+  "gunluk.engellendi": "{ad} işini engelli işaretledi",
+  "gunluk.engelKalkti": "{ad} işinin engelini kaldırdı",
   "kurulum.kullanicilar": "Kullanıcılar",
   "kurulum.kullanicilarAlt": "Burada seçili olan kişi, her girişe yazılan addır. Bu ortak bir pano, güvenlik sınırı değil.",
   "kurulum.kullaniciEkle": "Kullanıcı ekle",
@@ -850,6 +867,7 @@ tr: {
   "kurulum.oteller": "Oteller",
   "kurulum.otellerAlt": "Otel kodu değişmez — veri yolları ve kayıt numaraları onu taşır. Yalnızca görünen ad ve aktiflik düzenlenir.",
   "kurulum.otelAd": "Görünen ad",
+  "kurulum.otelSorumlusu": "Varsayılan sorumlu",
   "kurulum.sablon": "Süreç şablonu",
   "kurulum.sablonAlt": "Her yeni dönemin başlayacağı liste. Bir otele işaretlenen iş yalnızca o otelde açılır.",
   "kurulum.sablonEkle": "Şablona iş ekle",
@@ -915,12 +933,14 @@ function ad(cokDilli) {
  * 2. Varsayılan tanımlar — maliyet satırları, iş şablonu, kullanıcılar
  * ================================================================== */
 
-const SEMA = 4;
+const SEMA = 5;
 const PARA = "TRY";
 
+/* sorumlu: o oteldeki işlerin varsayılan sahibi. Şablonda kişi sabitlenmemiş
+   her iş bu kişiye açılır; Kurulum'dan değiştirilir. */
 const OTELLER = [
-  { kod: "BOSPHORUS", ad: { en: "Bosphorus", tr: "Bosphorus" }, aktif: true },
-  { kod: "ISTANBUL",  ad: { en: "Sultanahmet", tr: "Sultanahmet" }, aktif: true },
+  { kod: "BOSPHORUS", ad: { en: "Bosphorus", tr: "Bosphorus" }, sorumlu: "cihan", aktif: true },
+  { kod: "ISTANBUL",  ad: { en: "Sultanahmet", tr: "Sultanahmet" }, sorumlu: "fatih", aktif: true },
 ];
 
 const KULLANICILAR = [
@@ -979,62 +999,62 @@ const GRUPLAR = [
 
 const FAZLAR = ["kesim", "sayim", "mutabakat", "analiz", "onay"];
 const ONCELIKLER = ["kritik", "yuksek", "normal", "dusuk"];
-const GOREV_DURUMLARI = ["bekliyor", "devam", "engelli", "tamam"];
+const GOREV_DURUMLARI = ["bekliyor", "devam", "tamam"];
 
 const SABLON = [
-  { kod: "K1", faz: "kesim", oncelik: "yuksek", gun: 0, sorumlu: "cihan",
+  { kod: "K1", faz: "kesim", oncelik: "yuksek", gun: 0,
     ad: { en: "Notify suppliers of the delivery cut-off", tr: "Tedarikçilere teslim kesim tarihini bildir" } },
-  { kod: "K2", faz: "kesim", oncelik: "kritik", gun: 1, sorumlu: "cihan",
+  { kod: "K2", faz: "kesim", oncelik: "kritik", gun: 1,
     ad: { en: "Enter every goods receipt note for the month", tr: "Ayın tüm mal kabul fişlerini sisteme gir" } },
-  { kod: "K3", faz: "kesim", oncelik: "kritik", gun: 1, sorumlu: "ferit",
+  { kod: "K3", faz: "kesim", oncelik: "kritik", gun: 1,
     ad: { en: "Close the period for new purchase orders", tr: "Yeni satınalma siparişlerine dönemi kapat" } },
-  { kod: "K4", faz: "kesim", oncelik: "normal", gun: 1, sorumlu: "deniz",
+  { kod: "K4", faz: "kesim", oncelik: "normal", gun: 1,
     ad: { en: "Check no delivery is booked into the wrong month", tr: "Yanlış aya kaydedilmiş teslimat var mı bak" } },
-  { kod: "S1", faz: "sayim", oncelik: "kritik", gun: 2, sorumlu: "deniz",
+  { kod: "S1", faz: "sayim", oncelik: "kritik", gun: 2,
     ad: { en: "Count main food store and kitchens", tr: "Ana gıda deposu ve mutfak sayımı" } },
-  { kod: "S2", faz: "sayim", oncelik: "kritik", gun: 2, sorumlu: "fatih",
+  { kod: "S2", faz: "sayim", oncelik: "kritik", gun: 2,
     ad: { en: "Count bars: beer, wine, liquor", tr: "Bar sayımı: bira, şarap, yüksek alkol" } },
-  { kod: "S3", faz: "sayim", oncelik: "yuksek", gun: 2, sorumlu: "fatih",
+  { kod: "S3", faz: "sayim", oncelik: "yuksek", gun: 2,
     ad: { en: "Count minibars", tr: "Minibar sayımı" } },
-  { kod: "S4", faz: "sayim", oncelik: "normal", gun: 3, sorumlu: "fatih",
+  { kod: "S4", faz: "sayim", oncelik: "normal", gun: 3,
     ad: { en: "Count the spa retail shelf", tr: "Spa perakende rafı sayımı" } },
-  { kod: "S5", faz: "sayim", oncelik: "yuksek", gun: 3, sorumlu: "deniz",
+  { kod: "S5", faz: "sayim", oncelik: "yuksek", gun: 3,
     ad: { en: "Collect staff dining covers from HR", tr: "Personel yemeği kuver sayısını İK'dan al" } },
-  { kod: "S6", faz: "sayim", oncelik: "yuksek", gun: 3, sorumlu: "cihan",
+  { kod: "S6", faz: "sayim", oncelik: "yuksek", gun: 3,
     ad: { en: "Collect signed inter-outlet transfer forms", tr: "İmzalı üniteler arası transfer föylerini topla" } },
-  { kod: "S7", faz: "sayim", oncelik: "normal", gun: 3, sorumlu: "deniz",
+  { kod: "S7", faz: "sayim", oncelik: "normal", gun: 3,
     ad: { en: "Record spoilage, breakage and complimentary", tr: "Fire, kırılma ve ikramları kaydet" } },
-  { kod: "S8", faz: "sayim", oncelik: "yuksek", gun: 3, sorumlu: "deniz",
+  { kod: "S8", faz: "sayim", oncelik: "yuksek", gun: 3,
     ad: { en: "Get count sheets signed by the outlet manager", tr: "Sayım föylerini ünite müdürüne imzalat" } },
-  { kod: "M1", faz: "mutabakat", oncelik: "kritik", gun: 4, sorumlu: "cihan",
+  { kod: "M1", faz: "mutabakat", oncelik: "kritik", gun: 4,
     ad: { en: "Three-way match: order, goods receipt, invoice", tr: "Üçlü eşleştirme: sipariş, mal kabul, fatura" } },
-  { kod: "M2", faz: "mutabakat", oncelik: "kritik", gun: 4, sorumlu: "deniz",
+  { kod: "M2", faz: "mutabakat", oncelik: "kritik", gun: 4,
     ad: { en: "List goods received not invoiced for accrual", tr: "Faturalanmamış mal girişlerini tahakkuk için listele" } },
-  { kod: "M3", faz: "mutabakat", oncelik: "yuksek", gun: 4, sorumlu: "ferit",
+  { kod: "M3", faz: "mutabakat", oncelik: "yuksek", gun: 4,
     ad: { en: "Review purchase price variance against contract price", tr: "Alım fiyat sapmasını sözleşme fiyatıyla karşılaştır" } },
-  { kod: "M4", faz: "mutabakat", oncelik: "yuksek", gun: 5, sorumlu: "cihan",
+  { kod: "M4", faz: "mutabakat", oncelik: "yuksek", gun: 5,
     ad: { en: "Reconcile supplier statements", tr: "Tedarikçi ekstrelerini mutabık kıl" } },
-  { kod: "M5", faz: "mutabakat", oncelik: "normal", gun: 5, sorumlu: "fatih",
+  { kod: "M5", faz: "mutabakat", oncelik: "normal", gun: 5,
     ad: { en: "Chase missing credit notes", tr: "Eksik iade faturalarını takip et" } },
-  { kod: "M6", faz: "mutabakat", oncelik: "normal", gun: 5, sorumlu: "cihan",
+  { kod: "M6", faz: "mutabakat", oncelik: "normal", gun: 5,
     ad: { en: "Review open purchase orders and carry them over", tr: "Açık siparişleri gözden geçir ve devret" } },
-  { kod: "A1", faz: "analiz", oncelik: "kritik", gun: 5, sorumlu: "ferit",
+  { kod: "A1", faz: "analiz", oncelik: "kritik", gun: 5,
     ad: { en: "Compare cost ratios with budget and prior month", tr: "Maliyet oranlarını bütçe ve önceki ayla karşılaştır" } },
-  { kod: "A2", faz: "analiz", oncelik: "yuksek", gun: 6, sorumlu: "ferit",
+  { kod: "A2", faz: "analiz", oncelik: "yuksek", gun: 6,
     ad: { en: "Explain every line outside its target band", tr: "Hedef bandı dışındaki her satırı gerekçelendir" } },
-  { kod: "A3", faz: "analiz", oncelik: "normal", gun: 6, sorumlu: "deniz",
+  { kod: "A3", faz: "analiz", oncelik: "normal", gun: 6,
     ad: { en: "Flag slow-moving and obsolete stock", tr: "Ağır hareket eden ve ölü stoğu işaretle" } },
-  { kod: "A4", faz: "analiz", oncelik: "normal", gun: 6, sorumlu: "cihan",
+  { kod: "A4", faz: "analiz", oncelik: "normal", gun: 6,
     ad: { en: "List contracts expiring within 60 days", tr: "60 gün içinde biten sözleşmeleri listele" } },
-  { kod: "A5", faz: "analiz", oncelik: "dusuk", gun: 6, sorumlu: "fatih",
+  { kod: "A5", faz: "analiz", oncelik: "dusuk", gun: 6,
     ad: { en: "Update the savings log", tr: "Tasarruf kaydını güncelle" } },
-  { kod: "O1", faz: "onay", oncelik: "kritik", gun: 6, sorumlu: "deniz",
+  { kod: "O1", faz: "onay", oncelik: "kritik", gun: 6,
     ad: { en: "Cost controller review", tr: "Maliyet kontrol incelemesi" } },
-  { kod: "O2", faz: "onay", oncelik: "kritik", gun: 7, sorumlu: "ferit",
+  { kod: "O2", faz: "onay", oncelik: "kritik", gun: 7,
     ad: { en: "F&B manager sign-off", tr: "Y&İ müdürü onayı" } },
-  { kod: "O3", faz: "onay", oncelik: "kritik", gun: 7, sorumlu: "ferit",
+  { kod: "O3", faz: "onay", oncelik: "kritik", gun: 7,
     ad: { en: "Purchasing manager sign-off", tr: "Satınalma müdürü onayı" } },
-  { kod: "O4", faz: "onay", oncelik: "yuksek", gun: 7, sorumlu: "cihan",
+  { kod: "O4", faz: "onay", oncelik: "yuksek", gun: 7,
     ad: { en: "Export the closing pack and file it", tr: "Kapanış paketini dışa aktar ve dosyala" } },
 ];
 
@@ -1148,11 +1168,21 @@ function sablonSuz(sablon, otelKodu) {
   return sablon.filter((s) => s.aktif !== false && (!s.oteller || !s.oteller.length || s.oteller.includes(otelKodu)));
 }
 
-function gorevUret(donem, otelKodu, sablon) {
+/** Otelin varsayılan sorumlusu; tanımsızsa ilk aktif kullanıcı. */
+function otelSorumlusu(otelKodu, kaynak) {
+  const kutu = kaynak || veri;
+  const otel = (kutu.oteller || []).find((o) => o.kod === otelKodu);
+  const kisiler = (kutu.kullanicilar || []).filter((k) => k.aktif !== false);
+  if (otel && otel.sorumlu && kisiler.some((k) => k.kod === otel.sorumlu)) return otel.sorumlu;
+  return kisiler.length ? kisiler[0].kod : null;
+}
+
+function gorevUret(donem, otelKodu, sablon, kaynak) {
+  const varsayilan = otelSorumlusu(otelKodu, kaynak);
   return sablonSuz(sablon, otelKodu).map((s, i) => ({
     id: `CLS-${otelKodu}-${donem.replace("-", "")}-${String(i + 1).padStart(4, "0")}`,
     kod: s.kod, ad: kopya(s.ad), faz: s.faz, oncelik: s.oncelik, gun: s.gun,
-    sorumlu: s.sorumlu, durum: "bekliyor", not: "", aktif: true,
+    sorumlu: s.sorumlu || varsayilan, durum: "bekliyor", not: "", aktif: true, engelli: false,
     guncelleyen: null, guncelleme: null,
   }));
 }
@@ -1170,7 +1200,7 @@ function ornekDonemler() {
       const k = olcek[otel.kod] || 1;
       const kayit = {
         otelKodu: otel.kod, donem, durum: i === 0 ? "acik" : "kapali",
-        degerler: {}, gorevler: gorevUret(donem, otel.kod, SABLON),
+        degerler: {}, gorevler: gorevUret(donem, otel.kod, SABLON, { oteller: OTELLER, kullanicilar: KULLANICILAR }),
         kapanis: {}, gunluk: [],
       };
 
@@ -1217,7 +1247,7 @@ function ornekDonemler() {
           if (gorev.faz === "kesim") gorev.durum = "tamam";
           else if (gorev.faz === "sayim") gorev.durum = r() > 0.25 ? "tamam" : "devam";
           else if (gorev.faz === "mutabakat") gorev.durum = r() > 0.6 ? "devam" : "bekliyor";
-          if (gorev.kod === "M5") gorev.durum = "engelli";
+          if (gorev.kod === "M5") { gorev.durum = "devam"; gorev.engelli = true; }
           if (gorev.durum !== "bekliyor") { gorev.guncelleyen = gorev.sorumlu; gorev.guncelleme = simdi(); }
         }
         if (kayit.gorevler.some((x) => x.kod === "M5")) {
@@ -1360,6 +1390,25 @@ function semaYukselt(x) {
   /* sema 3 -> 4: şablon işleri otel kapsamı taşıyabiliyor. Alanı olmayan
      kayıt bütün otellere açılır, bu yüzden veri dönüştürmek gerekmez. */
   for (const madde of x.sablon) if (madde.aktif === undefined) madde.aktif = true;
+
+  /* sema 4 -> 5: iş durumu üçe indi (başlamadı / sürüyor / tamam);
+     engellilik ayrı bir bayrak oldu ve otel varsayılan sorumlu taşıyor. */
+  if (x.sema < 5) {
+    for (const kayit of Object.values(x.donemler || {})) {
+      for (const gorev of kayit.gorevler || []) {
+        if (gorev.durum === "engelli") { gorev.durum = "devam"; gorev.engelli = true; }
+        if (gorev.engelli === undefined) gorev.engelli = false;
+      }
+    }
+    const ilkVarsayilan = { BOSPHORUS: "cihan", ISTANBUL: "fatih" };
+    for (const otel of x.oteller || []) {
+      if (otel.sorumlu) continue;
+      const aday = ilkVarsayilan[otel.kod];
+      otel.sorumlu = (x.kullanicilar || []).some((k) => k.kod === aday && k.aktif !== false)
+        ? aday
+        : ((x.kullanicilar || []).find((k) => k.aktif !== false) || {}).kod || null;
+    }
+  }
   x.sema = SEMA;
   for (const kayit of Object.values(x.donemler || {})) {
     kayit.gunluk = kayit.gunluk || [];
@@ -1587,7 +1636,7 @@ function gorevOzeti(kayit) {
   const liste = aktifGorevler(kayit);
   const tamam = liste.filter((g) => g.durum === "tamam").length;
   const kritikAcik = liste.filter((g) => g.oncelik === "kritik" && g.durum !== "tamam").length;
-  const engelli = liste.filter((g) => g.durum === "engelli").length;
+  const engelli = liste.filter((g) => g.engelli && g.durum !== "tamam").length;
   const gecikmis = liste.filter((g) => g.durum !== "tamam" && terminTarihi(kayit.donem, g.gun) < bugun()).length;
   return { toplam: liste.length, tamam, kritikAcik, engelli, gecikmis,
            oran: liste.length ? (tamam / liste.length) * 100 : 0 };
@@ -2115,7 +2164,7 @@ function panoCiz() {
     }
   }
   for (const gorev of aktifGorevler(kayit)) {
-    if (gorev.durum === "engelli") uyarilar.push({ tur: "engel", metin: `${ad(gorev.ad)} — ${kullaniciAdi(gorev.sorumlu)}` });
+    if (gorev.engelli && gorev.durum !== "tamam") uyarilar.push({ tur: "engel", metin: `${ad(gorev.ad)} — ${kullaniciAdi(gorev.sorumlu)}` });
     else if (gorev.durum !== "tamam" && terminTarihi(kayit.donem, gorev.gun) < bugun())
       uyarilar.push({ tur: "gecikme", metin: `${ad(gorev.ad)} — ${tarihYaz(terminTarihi(kayit.donem, gorev.gun))}` });
   }
@@ -2401,7 +2450,7 @@ function gorevCiz() {
     (suz.faz === "*" || g.faz === suz.faz) &&
     (suz.sorumlu === "*" || g.sorumlu === suz.sorumlu) &&
     (suz.oncelik === "*" || g.oncelik === suz.oncelik) &&
-    (suz.durum === "*" || g.durum === suz.durum));
+    (suz.durum === "*" ? true : suz.durum === "engelli" ? !!g.engelli : g.durum === suz.durum));
 
   const suzgecler = el("div", { class: "satir", style: "gap:10px" }, [
     sec(suz.sorumlu, [{ deger: "*", etiket: `${t("gorev.suzSorumlu")}: ${t("gorev.suzHepsi")}` },
@@ -2411,7 +2460,8 @@ function gorevCiz() {
       ...ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) }))],
       (v) => { suz.oncelik = v; ciz(); }),
     sec(suz.durum, [{ deger: "*", etiket: `${t("gorev.suzDurum")}: ${t("gorev.suzHepsi")}` },
-      ...GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) }))],
+      ...GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) })),
+      { deger: "engelli", etiket: t("gorev.suzEngelli") }],
       (v) => { suz.durum = v; ciz(); }),
   ]);
 
@@ -2438,18 +2488,23 @@ function gorevCiz() {
       const gecikmis = gorev.durum !== "tamam" && termin < bugun();
       const sinif = ["gorev",
         gorev.durum === "tamam" ? "gorev--tamam" : "",
-        gorev.durum === "engelli" ? "gorev--engelli" : gecikmis ? "gorev--gecikmis" : ""].filter(Boolean).join(" ");
+        gorev.engelli && gorev.durum !== "tamam" ? "gorev--engelli" : gecikmis ? "gorev--gecikmis" : ""].filter(Boolean).join(" ");
 
       blok.append(el("div", { class: sinif }, [
-        el("input", { type: "checkbox", class: "gorev__kutu", checked: gorev.durum === "tamam", disabled: kilit,
-          "aria-label": ad(gorev.ad),
-          onchange: (e) => gorevYaz(kayit, gorev, "durum", e.target.checked ? "tamam" : "bekliyor",
-            "gorevDurum", { ad: ad(gorev.ad), deger: t(e.target.checked ? "gorevDurum.tamam" : "gorevDurum.bekliyor") }) }),
         el("div", { class: "gorev__ad" }, [
-          el("span", { class: "gorev__baslik", text: ad(gorev.ad) }),
+          el("span", { class: "gorev__baslik" }, [
+            ad(gorev.ad),
+            /* iş adının yanında parantez içinde önceliği: basılı listede de okunur */
+            el("span", { class: "gorev__rating", text: ` (${t(`oncelik.${gorev.oncelik}`)})` }),
+          ]),
           otelIsiMi(gorev.kod)
             ? el("span", { class: "rozet rozet--sessiz", style: "margin-left:7px;font-size:10.5px;padding:1px 7px",
                 text: t("gorev.otelIsi", { otel: ad(otelTanim(kayit.otelKodu).ad) }) })
+            : null,
+          gorev.engelli
+            ? el("button", { class: "rozet rozet--kritik gorev__engel", title: t("gorev.engelliIsaret"),
+                text: t("gorevDurum.engelli"), disabled: kilit,
+                onclick: () => gorevYaz(kayit, gorev, "engelli", false, "engelKalkti", { ad: ad(gorev.ad) }) })
             : null,
           gorev.not ? el("small", { text: gorev.not }) : null,
           gorev.guncelleme ? el("small", { text: t("gorev.guncelleyen", { kisi: kullaniciAdi(gorev.guncelleyen), tarih: zamanYaz(gorev.guncelleme) }) }) : null,
@@ -2460,9 +2515,9 @@ function gorevCiz() {
         secenekBar(gorev.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
           (v) => gorevYaz(kayit, gorev, "oncelik", v, "oncelikDegisti", { ad: ad(gorev.ad), deger: t(`oncelik.${v}`) }),
           { kilit, etiket: t("gorev.oncelik") }),
-        sec(gorev.durum, GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) })),
+        secenekBar(gorev.durum, GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) })),
           (v) => gorevYaz(kayit, gorev, "durum", v, "gorevDurum", { ad: ad(gorev.ad), deger: t(`gorevDurum.${v}`) }),
-          { disabled: kilit, "aria-label": t("gorev.durum") }),
+          { kilit, etiket: t("gorev.durum") }),
         el("span", { class: "faz__gun", title: `${t("gorev.gunIpucu")} ${tarihYaz(termin)}`,
           style: gecikmis ? "color:var(--kritik-yazi);font-weight:600" : "",
           text: t("gorev.gunKisa", { n: gorev.gun }) }),
@@ -2550,6 +2605,7 @@ function gorevPenceresi(kayit, gorev) {
       secenekler: ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })) },
     { ad: "gun", etiket: t("gorev.gun"), tip: "number", deger: gorev ? gorev.gun : 3, ipucu: t("gorev.gunIpucu") },
     { ad: "not", etiket: t("gorev.notu"), tip: "textarea", deger: gorev ? gorev.not : "" },
+    { ad: "engelli", etiket: t("gorev.engelliAlan"), tip: "checkbox", deger: gorev ? !!gorev.engelli : false },
   ], (c) => {
     const etiket = { en: c.en, tr: c.tr || c.en };
     if (yeni) {
@@ -2557,13 +2613,17 @@ function gorevPenceresi(kayit, gorev) {
       kayit.gorevler.push({
         id: `CLS-${kayit.otelKodu}-${kayit.donem.replace("-", "")}-${String(sira).padStart(4, "0")}`,
         kod: `X${sira}`, ad: etiket, faz: c.faz, oncelik: c.oncelik, gun: Number(c.gun) || 0,
-        sorumlu: c.sorumlu, durum: "bekliyor", not: c.not, aktif: true,
+        sorumlu: c.sorumlu, durum: "bekliyor", not: c.not, aktif: true, engelli: !!c.engelli,
         guncelleyen: durum.kullanici, guncelleme: simdi(),
       });
       gunlukEkle(kayit, "gorevEklendi", { ad: c.en });
     } else {
+      if (!!c.engelli !== !!gorev.engelli) {
+        gunlukEkle(kayit, c.engelli ? "engellendi" : "engelKalkti", { ad: ad(gorev.ad) });
+      }
       Object.assign(gorev, { ad: etiket, faz: c.faz, oncelik: c.oncelik, gun: Number(c.gun) || 0,
-        sorumlu: c.sorumlu, not: c.not, guncelleyen: durum.kullanici, guncelleme: simdi() });
+        sorumlu: c.sorumlu, not: c.not, engelli: !!c.engelli,
+        guncelleyen: durum.kullanici, guncelleme: simdi() });
     }
     degisti();
   }, {
@@ -2765,12 +2825,15 @@ function kurulumCiz() {
   const otelTablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [
     el("thead", {}, [el("tr", {}, [
       el("th", { text: t("kurulum.kod") }), el("th", { text: `${t("kurulum.otelAd")} (EN)` }),
-      el("th", { text: `${t("kurulum.otelAd")} (TR)` }), el("th", { text: t("kurulum.aktif") }),
+      el("th", { text: `${t("kurulum.otelAd")} (TR)` }), el("th", { text: t("kurulum.otelSorumlusu") }),
+      el("th", { text: t("kurulum.aktif") }),
     ])]),
     el("tbody", {}, veri.oteller.map((o) => el("tr", {}, [
       el("td", { class: "mono", text: o.kod }),
       el("td", {}, [el("input", { class: "genis", deger: o.ad.en, onchange: (e) => { o.ad.en = e.target.value; degisti(); } })]),
       el("td", {}, [el("input", { class: "genis", deger: o.ad.tr, onchange: (e) => { o.ad.tr = e.target.value; degisti(); } })]),
+      el("td", {}, [sec(o.sorumlu || "", veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
+        (v) => { o.sorumlu = v; degisti(); })]),
       el("td", {}, [el("input", { type: "checkbox", checked: o.aktif !== false,
         onchange: (e) => { o.aktif = e.target.checked; degisti(); } })]),
     ]))),
@@ -2848,8 +2911,9 @@ function kurulumCiz() {
         el("input", { class: "genis", deger: ad(madde.ad),
           onchange: (e) => { madde.ad[aktifDil] = e.target.value; degisti(); } }),
       ]),
-      el("td", {}, [sec(madde.sorumlu, veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
-        (v) => { madde.sorumlu = v; degisti(); })]),
+      el("td", {}, [sec(madde.sorumlu || "", [{ deger: "", etiket: t("gorev.otelSorumlusu") },
+        ...veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad }))],
+        (v) => { madde.sorumlu = v || null; degisti(); })]),
       el("td", {}, [secenekBar(madde.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
         (v) => { madde.oncelik = v; degisti(); }, { kucuk: true, etiket: t("gorev.oncelik") })]),
       el("td", { class: "num" }, [sayiKutusu(madde.gun, (v) => { madde.gun = v ?? 0; degisti(); }, false)]),
@@ -2874,8 +2938,9 @@ function kurulumCiz() {
         { ad: "tr", etiket: t("gorev.adiTr") },
         { ad: "faz", etiket: t("gorev.faz"), tip: "select", deger: "sayim",
           secenekler: FAZLAR.map((f) => ({ deger: f, etiket: t(`faz.${f}`) })) },
-        { ad: "sorumlu", etiket: t("gorev.sorumlu"), tip: "select", deger: durum.kullanici,
-          secenekler: veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })) },
+        { ad: "sorumlu", etiket: t("gorev.sorumlu"), tip: "select", deger: "",
+          secenekler: [{ deger: "", etiket: t("gorev.otelSorumlusu") },
+            ...veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad }))] },
         { ad: "oncelik", etiket: t("gorev.oncelik"), tip: "select", deger: "normal",
           secenekler: ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })) },
         { ad: "gun", etiket: t("gorev.gun"), tip: "number", deger: 3, ipucu: t("gorev.gunIpucu") },
@@ -2883,7 +2948,7 @@ function kurulumCiz() {
       ], (c) => {
         const kod = `T${veri.sablon.length + 1}`;
         const madde = { kod, ad: { en: c.en, tr: c.tr || c.en }, faz: c.faz, oncelik: c.oncelik,
-          gun: Number(c.gun) || 0, sorumlu: c.sorumlu, aktif: true };
+          gun: Number(c.gun) || 0, sorumlu: c.sorumlu || null, aktif: true };
         if (c.otel !== "*") madde.oteller = [c.otel];
         veri.sablon.push(madde);
         gunlukEkle(aktifKayit(), "sablonDegisti", { ad: c.en });
@@ -3036,8 +3101,10 @@ function disaSatirlari() {
   const gorevSatirlar = aktifGorevler(kayit)
     .slice()
     .sort((a, b) => FAZLAR.indexOf(a.faz) - FAZLAR.indexOf(b.faz) || a.gun - b.gun)
-    .map((g) => [t(`faz.${g.faz}`), ad(g.ad), kullaniciAdi(g.sorumlu), t(`oncelik.${g.oncelik}`),
-      t(`gorevDurum.${g.durum}`), tarihYaz(terminTarihi(kayit.donem, g.gun)), g.not || ""]);
+    .map((g) => [t(`faz.${g.faz}`), `${ad(g.ad)} (${t(`oncelik.${g.oncelik}`)})`, kullaniciAdi(g.sorumlu),
+      t(`oncelik.${g.oncelik}`),
+      g.engelli && g.durum !== "tamam" ? `${t(`gorevDurum.${g.durum}`)} · ${t("gorevDurum.engelli")}` : t(`gorevDurum.${g.durum}`),
+      tarihYaz(terminTarihi(kayit.donem, g.gun)), g.not || ""]);
 
   const donemler = [];
   for (let i = 5; i >= 0; i--) donemler.push(donemKaydir(kayit.donem, -i));

@@ -133,8 +133,14 @@ sürüklenerek açılır.
   başına düşer (personel yemeği, misafir ve temizlik malzemesi).
 - **Süreç takibi:** beş aşamada yirmi yedi iş. Üstte tek bir ilerleme çubuğu
   durur; çubuk aşamalara iş sayısınca bölünür, aşama başlığına basmak listeyi
-  o aşamaya süzer. Sorumlu, öncelik (seçenek barı), durum ve termin satır
-  üstünde değiştirilir, her değişiklik günlüğe yazılır.
+  o aşamaya süzer. İşin adının yanında önceliği parantez içinde yazar. Durum
+  üç konumlu bir anahtardır: **Başlamadı · Sürüyor · Tamam**. Bir iş
+  başkasını bekliyorsa ⋯ menüsünden *engelli* işaretlenir; satırda kırmızı
+  şerit ve rozet çıkar, rozete basmak engeli kaldırır. Sorumlu, öncelik,
+  durum ve termin satır üstünde değişir, her değişiklik günlüğe yazılır.
+- **Sorumlu otele göre:** her otelin bir varsayılan sorumlusu vardır
+  (Bosphorus → Cihan, Sultanahmet → Fatih; Kurulum'dan değişir). Şablonda
+  kişi sabitlenmemiş her iş, açıldığı otelin sorumlusuna düşer.
 - **Otele özel işler:** Kurulum'daki süreç şablonunda bir iş "İkisi",
   "Bosphorus" ya da "Sultanahmet" olarak işaretlenir. Yalnızca kapsamındaki
   otelde açılır; kapsam dışında kalan iş silinmez, pasifleşir. Şablon
