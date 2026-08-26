@@ -131,6 +131,15 @@ sürüklenerek açılır.
   açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler.
   Sonuç gelire oranlanır (gıda, içecek, minibar, spa) ya da kuver/oda
   başına düşer (personel yemeği, misafir ve temizlik malzemesi).
+- **Rakamlar okunur yazılır:** kutular binlik ayraçlı görünür
+  (`5.250.000,75` / `5,250,000.75`), odaklanınca düz sayıya döner.
+  Hangi işaretin ondalık olduğuna seçili dile bakılarak karar verilir;
+  dosyaya her zaman nokta ondalıklı düz sayı yazılır.
+- **Stok devri:** bir ayın kapanış stoğu, ertesi ayın açılış stoğudur.
+  Kapanış rakamı değişince ertesi ayın açılışı da değişir; dönem
+  kapatılırken bütün satırlar devredilir ve günlüğe yazılır. Açılış
+  hücresinin yanındaki **⇄** devrin geldiğini, **≠** açılışın önceki
+  kapanışla uyuşmadığını gösterir.
 - **Süreç takibi:** beş aşamada yirmi yedi iş. Üstte tek bir ilerleme çubuğu
   durur; çubuk aşamalara iş sayısınca bölünür, aşama başlığına basmak listeyi
   o aşamaya süzer. İşin adının yanında önceliği parantez içinde yazar. Durum

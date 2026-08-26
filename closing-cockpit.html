@@ -184,7 +184,7 @@ select, input, textarea {
   border-radius: var(--r-kucuk); padding: 5px 8px; max-width: 100%;
 }
 select:hover, input:hover { border-color: var(--murekkep-3); }
-input[type="number"] { font-family: "IBM Plex Mono", monospace; text-align: right; font-variant-numeric: tabular-nums; }
+input[type="number"], input.sayi-kutu { font-family: "IBM Plex Mono", monospace; text-align: right; font-variant-numeric: tabular-nums; }
 textarea { width: 100%; resize: vertical; font-size: 13px; }
 label.alan { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--murekkep-3); font-weight: 600; }
 label.alan > select, label.alan > input, label.alan > textarea { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--murekkep); }
@@ -276,11 +276,15 @@ table.veri .ad { font-weight: 500; }
 table.veri .sonuc { font-weight: 600; }
 table.veri tr.grup td { background: var(--yuzey-3); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--murekkep-2); font-weight: 600; }
 table.veri tr.toplam td { background: var(--yuzey-2); font-weight: 600; border-top: 1px solid var(--cizgi-koyu); }
-table.veri td input[type="number"] { width: 78px; padding: 4px 6px; }
+table.veri td input[type="number"], table.veri td input.sayi-kutu { width: 104px; padding: 4px 6px; }
 table.veri td.ad, table.veri th:first-child { min-width: 168px; }
 table.veri td.ad .ipucu { white-space: nowrap; font-size: 10.5px; }
 table.veri td input.genis { width: 100%; text-align: left; font-family: inherit; }
 table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacity: .62; }
+
+.devir { margin-left: 5px; font-size: 11px; color: var(--murekkep-3); cursor: help; user-select: none; }
+.devir--fark { color: var(--uyari-yazi); font-weight: 700; }
+.devir--yok { opacity: .45; }
 
 .bos { padding: 26px 16px; text-align: center; color: var(--murekkep-3); font-size: 13px; }
 .bos strong { display: block; color: var(--murekkep-2); font-size: 14px; margin-bottom: 3px; }
@@ -518,6 +522,9 @@ en: {
   "deger.kapanisEnv": "Closing",
   "deger.kredi": "Credits",
   "deger.krediIpucu": "Employee meals, complimentary, spoilage — taken out of cost of sales.",
+  "deger.acilisBagli": "Carried over from the {donem} closing stock",
+  "deger.acilisFark": "Does not match the {donem} closing stock ({deger})",
+  "deger.acilisIlk": "First period on this board — type the opening stock in by hand.",
   "deger.maliyet": "Cost of sales",
   "deger.sonuc": "Result",
   "deger.grupFB": "Food & beverage",
@@ -620,6 +627,8 @@ en: {
   "gunluk.sablonDegisti": "Changed the process template: {ad}",
   "gunluk.engellendi": "Marked {ad} blocked",
   "gunluk.engelKalkti": "Cleared the blocked flag on {ad}",
+  "gunluk.acilisTasindi": "Carried {ad} closing stock into the {donem} opening",
+  "gunluk.acilisTasindiHepsi": "Carried {n} closing stock figure(s) into the {donem} opening",
   "kurulum.kullanicilar": "Users",
   "kurulum.kullanicilarAlt": "Whoever is selected here is the name written on every entry. This is a shared board, not a security boundary.",
   "kurulum.kullaniciEkle": "Add user",
@@ -755,6 +764,9 @@ tr: {
   "deger.kapanisEnv": "Kapanış",
   "deger.kredi": "Krediler",
   "deger.krediIpucu": "Personel yemeği, ikram, fire — maliyetten düşülür.",
+  "deger.acilisBagli": "{donem} kapanış stoğundan geldi",
+  "deger.acilisFark": "{donem} kapanış stoğuyla uyuşmuyor ({deger})",
+  "deger.acilisIlk": "Panodaki ilk dönem — açılış stoğunu elle yazın.",
   "deger.maliyet": "Satılan malın maliyeti",
   "deger.sonuc": "Sonuç",
   "deger.grupFB": "Yiyecek ve içecek",
@@ -857,6 +869,8 @@ tr: {
   "gunluk.sablonDegisti": "Süreç şablonunu değiştirdi: {ad}",
   "gunluk.engellendi": "{ad} işini engelli işaretledi",
   "gunluk.engelKalkti": "{ad} işinin engelini kaldırdı",
+  "gunluk.acilisTasindi": "{ad} kapanış stoğunu {donem} açılışına taşıdı",
+  "gunluk.acilisTasindiHepsi": "{n} kapanış stoğunu {donem} açılışına taşıdı",
   "kurulum.kullanicilar": "Kullanıcılar",
   "kurulum.kullanicilarAlt": "Burada seçili olan kişi, her girişe yazılan addır. Bu ortak bir pano, güvenlik sınırı değil.",
   "kurulum.kullaniciEkle": "Kullanıcı ekle",
@@ -1531,12 +1545,43 @@ function donemKaydi(otelKodu, donem, olustur = true) {
   if (!veri.donemler[anahtar] && olustur) {
     veri.donemler[anahtar] = {
       otelKodu, donem, durum: "acik",
-      degerler: Object.fromEntries(veri.hatlar.map((h) => [h.kod, bosGiris()])),
+      /* Açılış stoğu önceki dönemin kapanışıdır; dönem ilk kez açılırken
+         oradan gelir, sonradan değişirse acilisiTasi() günceller. */
+      degerler: Object.fromEntries(veri.hatlar.map((h) => {
+        const g = bosGiris();
+        const devir = oncekiKapanis(otelKodu, donem, h.kod);
+        if (devir != null) g.acilis = devir;
+        return [h.kod, g];
+      })),
       gorevler: gorevUret(donem, otelKodu, veri.sablon),
       kapanis: {}, gunluk: [],
     };
   }
   return veri.donemler[anahtar] || null;
+}
+
+/** Önceki dönemin kapanış stoğu; o dönem hiç açılmadıysa null. */
+function oncekiKapanis(otelKodu, donem, hatKodu) {
+  const onceki = veri.donemler[donemAnahtar(otelKodu, oncekiDonem(donem))];
+  if (!onceki) return null;
+  const g = onceki.degerler[hatKodu];
+  return g && Number.isFinite(g.kapanisEnv) ? g.kapanisEnv : null;
+}
+
+/**
+ * Bir dönemin kapanış stoğunu ertesi dönemin açılışına yazar. Ertesi dönem
+ * henüz açılmadıysa iş yoktur: o kayıt kurulurken açılışını buradan alır.
+ * @returns {boolean} değer gerçekten değiştiyse true
+ */
+function acilisiTasi(otelKodu, donem, hatKodu, deger) {
+  const sonraki = veri.donemler[donemAnahtar(otelKodu, donemKaydir(donem, 1))];
+  if (!sonraki) return false;
+  if (!sonraki.degerler[hatKodu]) sonraki.degerler[hatKodu] = bosGiris();
+  const g = sonraki.degerler[hatKodu];
+  if (g.acilis === deger) return false;
+  g.acilis = deger;
+  damgala(sonraki);
+  return true;
 }
 
 function aktifKayit() { return donemKaydi(durum.otel, durum.donem); }
@@ -1726,12 +1771,66 @@ function secenekBar(deger, secenekler, degisti, secenek = {}) {
     })));
 }
 
-function sayiKutusu(deger, degisti, kilit, adim = "1") {
-  return el("input", {
-    type: "number", step: adim, deger: Number.isFinite(deger) ? deger : "",
-    disabled: kilit, inputmode: "decimal",
-    onchange: (e) => degisti(e.target.value === "" ? null : Number(e.target.value)),
+/**
+ * Yazılan sayıyı çözer. Hem "1.234.567,89" hem "1,234,567.89" hem düz
+ * "1234567.89" kabul edilir; hangi işaretin ondalık olduğuna seçili dile ve
+ * işaretlerin yerine bakarak karar verilir. Veriye her zaman nokta ondalıklı
+ * düz sayı yazılır (CLAUDE.md bölüm 6).
+ */
+function sayiCoz(metin) {
+  if (metin == null) return null;
+  let s = String(metin).replace(/[\s\u00a0]/g, "").replace(/[^\d,.\-]/g, "");
+  if (!s || s === "-") return null;
+
+  const ondalik = aktifDil === "tr" ? "," : ".";
+  const sonNokta = s.lastIndexOf("."), sonVirgul = s.lastIndexOf(",");
+
+  if (sonNokta > -1 && sonVirgul > -1) {
+    /* iki işaret birden varsa sondaki ondalıktır */
+    if (sonVirgul > sonNokta) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+  } else if (sonNokta > -1 || sonVirgul > -1) {
+    const isaret = sonNokta > -1 ? "." : ",";
+    const parca = s.split(isaret);
+    const ondalikMi = isaret === ondalik && parca.length === 2;
+    s = ondalikMi ? parca.join(".") : parca.join("");
+  }
+  const sayi = Number(s);
+  return Number.isFinite(sayi) ? sayi : null;
+}
+
+/** Kutuda görünen biçim: binlik ayraçlı, en çok `basamak` ondalık. */
+function sayiBicimle(deger, basamak = 2) {
+  if (!Number.isFinite(deger)) return "";
+  return deger.toLocaleString(yerel(), { minimumFractionDigits: 0, maximumFractionDigits: basamak });
+}
+
+/**
+ * Sayı kutusu. Okunurluk için binlik ayraçlı görünür; odaklanınca düz sayıya
+ * döner ki yazarken ayraçlarla uğraşılmasın.
+ */
+function sayiKutusu(deger, degisti, kilit, basamak = 2) {
+  const kutu = el("input", {
+    type: "text", class: "sayi-kutu", inputmode: "decimal", autocomplete: "off", spellcheck: "false",
+    deger: sayiBicimle(deger, basamak), disabled: kilit,
+    onfocus: (e) => {
+      e.target.value = Number.isFinite(deger)
+        ? String(deger).replace(".", aktifDil === "tr" ? "," : ".")
+        : "";
+      e.target.select();
+    },
+    onblur: (e) => { e.target.value = sayiBicimle(sayiCoz(e.target.value), basamak); },
+    onchange: (e) => {
+      /* Görünen basamağa yuvarlanır: dosyada ekranda yazmayan bir hane
+         kalmasın, kuruş farkı sonra rapora yansımasın. */
+      const cozulen = sayiCoz(e.target.value);
+      const kat = 10 ** basamak;
+      const sonuc = cozulen == null ? null : Math.round(cozulen * kat) / kat;
+      e.target.value = sayiBicimle(sonuc, basamak);
+      if (sonuc !== deger) degisti(sonuc);
+    },
   });
+  return kutu;
 }
 
 /** Kayan pencere. alanlar: {ad, etiket, tip, secenekler, deger, zorunlu, ipucu} */
@@ -2263,7 +2362,8 @@ function kartCiz(baslik, aciklama, govde, aksiyonlar = [], duz = false) {
  * 11. Kapanış değerleri
  * ================================================================== */
 
-const gunlukluHat = new Set(); /* aynı satır için günlüğü bir kez yazar */
+const gunlukluHat = new Set();     /* aynı satır için günlüğü bir kez yazar */
+const gunlukluDevir = new Set();   /* aynı satırın devrini bir kez yazar */
 
 function degerYaz(kayit, hatKodu, alan, deger) {
   damgala(kayit);
@@ -2275,6 +2375,14 @@ function degerYaz(kayit, hatKodu, alan, deger) {
   if (!gunlukluHat.has(damga)) {
     gunlukluHat.add(damga);
     gunlukEkle(kayit, "degerGirildi", { ad: ad(hatTanim(hatKodu).ad) });
+  }
+
+  /* Ay sonu stoğu ertesi ayın açılışıdır: değişince oraya da yazılır. */
+  if (alan === "kapanisEnv" && acilisiTasi(kayit.otelKodu, kayit.donem, hatKodu, deger) && !gunlukluDevir.has(damga)) {
+    gunlukluDevir.add(damga);
+    gunlukEkle(kayit, "acilisTasindi", {
+      ad: ad(hatTanim(hatKodu).ad), donem: donemAdi(donemKaydir(kayit.donem, 1)),
+    });
   }
   degisti();
 }
@@ -2328,7 +2436,7 @@ function degerCiz() {
         hucreler.push(el("td", { class: "num", colspan: DEGER_SUTUNLARI.length }, [
           el("div", { style: "display:flex;gap:8px;align-items:center;justify-content:flex-end" }, [
             el("span", { class: "kutu__ad", text: t("deger.girdiDeger") }),
-            sayiKutusu(g.deger, (v) => degerYaz(kayit, hat.kod, "deger", v), kilit, "0.1"),
+            sayiKutusu(g.deger, (v) => degerYaz(kayit, hat.kod, "deger", v), kilit, 2),
             el("span", { class: "ipucu", text: hat.birim || "" }),
           ]),
         ]));
@@ -2337,7 +2445,9 @@ function degerCiz() {
         for (const sut of DEGER_SUTUNLARI) {
           const uygun = !sut.tip || sut.tip === hat.tip;
           hucreler.push(el("td", { class: "num" }, [
-            uygun ? sayiKutusu(g[sut.alan], (v) => degerYaz(kayit, hat.kod, sut.alan, v), kilit) : el("span", { class: "ipucu", text: "—" }),
+            uygun ? sayiKutusu(g[sut.alan], (v) => degerYaz(kayit, hat.kod, sut.alan, v), kilit, sut.alan === "adet" ? 0 : 2)
+                  : el("span", { class: "ipucu", text: "—" }),
+            sut.alan === "acilis" && uygun ? devirIsareti(kayit, hat, g) : null,
           ]));
         }
         hucreler.push(el("td", { class: "num sonuc", text: tutar(hesap.maliyet) }));
@@ -2347,7 +2457,7 @@ function degerCiz() {
         el("span", { style: hDurum === "kotu" ? "color:var(--kritik-yazi)" : hDurum === "izle" ? "color:var(--uyari-yazi)" : "",
           text: sonucYaz(hat, hesap.sonuc) }),
       ]));
-      hucreler.push(el("td", { class: "num" }, [sayiKutusu(g.butce, (v) => degerYaz(kayit, hat.kod, "butce", v), kilit, "0.1")]));
+      hucreler.push(el("td", { class: "num" }, [sayiKutusu(g.butce, (v) => degerYaz(kayit, hat.kod, "butce", v), kilit, 2)]));
       hucreler.push(el("td", { class: "num" }, [deltaCiz(degisim, hat.tip === "birim" ? 0 : 1)]));
       hucreler.push(el("td", {}, [
         el("button", { class: "dugme dugme--hayalet dugme--kucuk", title: g.not || t("ort.not"),
@@ -2401,6 +2511,22 @@ function degerCiz() {
   ]);
 
   return el("div", { class: "govde" }, [kart, olcutKarti(), disaAktarSeridi()]);
+}
+
+/** Açılış hücresinin yanındaki devir işareti: nereden geldiğini söyler. */
+function devirIsareti(kayit, hat, g) {
+  const devir = oncekiKapanis(kayit.otelKodu, kayit.donem, hat.kod);
+  const oncekiAd = donemAdi(oncekiDonem(kayit.donem));
+  if (devir == null) {
+    return el("span", { class: "devir devir--yok", title: t("deger.acilisIlk"), text: "○" });
+  }
+  const uyum = Number.isFinite(g.acilis) && Math.abs(g.acilis - devir) < 0.005;
+  return el("span", {
+    class: `devir${uyum ? "" : " devir--fark"}`,
+    title: uyum ? t("deger.acilisBagli", { donem: oncekiAd })
+                : t("deger.acilisFark", { donem: oncekiAd, deger: tutar(devir) }),
+    text: uyum ? "⇄" : "≠",
+  });
 }
 
 function olcutKarti() {
@@ -2682,6 +2808,17 @@ function ayiKapat(kayit) {
     kayit.kapanis = { ...(kayit.kapanis || {}), kapatan: durum.kullanici, zaman: simdi(),
                       notu: c.notu, gerekce: c.gerekce || null, acan: null, acmaZamani: null, acmaNedeni: null };
     gunlukEkle(kayit, "kapandi");
+
+    /* Kapanışta bütün satırların ay sonu stoğu ertesi aya devreder. */
+    let devreden = 0;
+    for (const hat of aktifHatlar()) {
+      const g = kayit.degerler[hat.kod];
+      if (!g || !Number.isFinite(g.kapanisEnv)) continue;
+      if (acilisiTasi(kayit.otelKodu, kayit.donem, hat.kod, g.kapanisEnv)) devreden++;
+    }
+    if (devreden) {
+      gunlukEkle(kayit, "acilisTasindiHepsi", { n: devreden, donem: donemAdi(donemKaydir(kayit.donem, 1)) });
+    }
     degisti();
     bildir(t("kapanis.kapatildi"));
   }, {
@@ -2851,8 +2988,8 @@ function kurulumCiz() {
       el("td", {}, [el("input", { class: "genis", deger: h.ad.en, onchange: (e) => { h.ad.en = e.target.value; degisti(); } })]),
       el("td", {}, [el("input", { class: "genis", deger: h.ad.tr, onchange: (e) => { h.ad.tr = e.target.value; degisti(); } })]),
       el("td", { class: "ipucu", text: t(h.tip === "oran" ? "kurulum.tipOran" : h.tip === "birim" ? "kurulum.tipBirim" : "kurulum.tipGirdi") }),
-      el("td", { class: "num" }, [sayiKutusu(h.hedef, (v) => { h.hedef = v; degisti(); }, false, "0.1")]),
-      el("td", { class: "num" }, [sayiKutusu(h.tolerans, (v) => { h.tolerans = v; degisti(); }, false, "0.1")]),
+      el("td", { class: "num" }, [sayiKutusu(h.hedef, (v) => { h.hedef = v; degisti(); }, false, 2)]),
+      el("td", { class: "num" }, [sayiKutusu(h.tolerans, (v) => { h.tolerans = v; degisti(); }, false, 2)]),
       el("td", {}, [el("input", { type: "checkbox", checked: h.aktif !== false, onchange: (e) => {
         h.aktif = e.target.checked;
         gunlukEkle(aktifKayit(), e.target.checked ? "hatEklendi" : "hatPasif", { ad: ad(h.ad) });
@@ -2916,7 +3053,7 @@ function kurulumCiz() {
         (v) => { madde.sorumlu = v || null; degisti(); })]),
       el("td", {}, [secenekBar(madde.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
         (v) => { madde.oncelik = v; degisti(); }, { kucuk: true, etiket: t("gorev.oncelik") })]),
-      el("td", { class: "num" }, [sayiKutusu(madde.gun, (v) => { madde.gun = v ?? 0; degisti(); }, false)]),
+      el("td", { class: "num" }, [sayiKutusu(madde.gun, (v) => { madde.gun = v ?? 0; degisti(); }, false, 0)]),
       el("td", {}, [secenekBar(kapsamOku(madde), otelSecenekleri, (v) => kapsamYaz(madde, v),
         { kucuk: true, etiket: t("kurulum.otelKapsami") })]),
       el("td", {}, [el("input", { type: "checkbox", checked: madde.aktif !== false,
