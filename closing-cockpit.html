@@ -1779,7 +1779,11 @@ function secenekBar(deger, secenekler, degisti, secenek = {}) {
  */
 function sayiCoz(metin) {
   if (metin == null) return null;
-  let s = String(metin).replace(/[\s\u00a0]/g, "").replace(/[^\d,.\-]/g, "");
+  /* Para birimi yapıştırması ("1.250,00 TL", "₺1.250") kabul edilir; geri
+     kalan harf kalıntısı sayı sayılmaz — "1e3" gibi bir yazım sessizce
+     başka bir sayıya dönüşmesin diye boş bırakılır. */
+  let s = String(metin).replace(/[\s\u00a0]/g, "").replace(/^[₺$€£]|TRY|TL|USD|EUR/gi, "");
+  if (/[^\d,.\-]/.test(s)) return null;
   if (!s || s === "-") return null;
 
   const ondalik = aktifDil === "tr" ? "," : ".";
