@@ -116,3 +116,50 @@ AI'dan değişiklik isterken tek dosyayı adlandırın:
 - **Fcount ve Receive Check bu depoda değildir.** Ancak `urunKodu` ve
   `tedarikciKodu` alanlarını buradaki master dosyalarla aynı kullanmaları
   gerekir; üç uygulamanın verisinin birleşebilmesi buna bağlıdır.
+
+---
+
+## Aylık kapanış kokpiti
+
+`closing-cockpit.html` tek dosyalık bağımsız bir ekrandır: sunucu ile birlikte
+(`http://localhost:8080/closing-cockpit.html`) ya da doğrudan tarayıcıya
+sürüklenerek açılır.
+
+- **İki otel:** Bosphorus ve Sultanahmet. Otel kodları değişmedi
+  (`BOSPHORUS`, `ISTANBUL`); Sultanahmet ikinci yuvanın görünen adıdır.
+- **Kapanış değerleri:** her maliyet satırı sayım föyünden kurulur —
+  açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler.
+  Sonuç gelire oranlanır (gıda, içecek, minibar, spa) ya da kuver/oda
+  başına düşer (personel yemeği, misafir ve temizlik malzemesi).
+- **Rakamlar okunur yazılır:** kutular binlik ayraçlı görünür
+  (`5.250.000,75` / `5,250,000.75`), odaklanınca düz sayıya döner.
+  Hangi işaretin ondalık olduğuna seçili dile bakılarak karar verilir;
+  dosyaya her zaman nokta ondalıklı düz sayı yazılır.
+- **Stok devri:** bir ayın kapanış stoğu, ertesi ayın açılış stoğudur.
+  Kapanış rakamı değişince ertesi ayın açılışı da değişir; dönem
+  kapatılırken bütün satırlar devredilir ve günlüğe yazılır. Açılış
+  hücresinin yanındaki **⇄** devrin geldiğini, **≠** açılışın önceki
+  kapanışla uyuşmadığını gösterir.
+- **Süreç takibi:** beş aşamada yirmi yedi iş. Üstte tek bir ilerleme çubuğu
+  durur; çubuk aşamalara iş sayısınca bölünür, aşama başlığına basmak listeyi
+  o aşamaya süzer. İşin adının yanında önceliği parantez içinde yazar. Durum
+  üç konumlu bir anahtardır: **Başlamadı · Sürüyor · Tamam**. Bir iş
+  başkasını bekliyorsa ⋯ menüsünden *engelli* işaretlenir; satırda kırmızı
+  şerit ve rozet çıkar, rozete basmak engeli kaldırır. Sorumlu, öncelik,
+  durum ve termin satır üstünde değişir, her değişiklik günlüğe yazılır.
+- **Sorumlu otele göre:** her otelin bir varsayılan sorumlusu vardır
+  (Bosphorus → Cihan, Sultanahmet → Fatih; Kurulum'dan değişir). Şablonda
+  kişi sabitlenmemiş her iş, açıldığı otelin sorumlusuna düşer.
+- **Otele özel işler:** Kurulum'daki süreç şablonunda bir iş "İkisi",
+  "Bosphorus" ya da "Sultanahmet" olarak işaretlenir. Yalnızca kapsamındaki
+  otelde açılır; kapsam dışında kalan iş silinmez, pasifleşir. Şablon
+  değişikliği başlamış dönemlere dokunmaz, takip ekranındaki **Şablondan
+  yenile** ile uygulanır.
+- **Ay kontrolü:** kapatma engelleri listelenir, yönetici gerekçe yazarak
+  yine de kapatabilir; yeniden açmak neden ister ve kayda geçer.
+- **Dışa aktarma:** PDF paketi, Excel çalışma kitabı, CSV ve JSON.
+- **Dil:** İngilizce açılır, sağ üstteki EN/TR kutusundan anında değişir.
+
+Veri tek bir JSON kaydıdır. Sunucu çalışıyorsa `data/closing/kokpit.json`
+dosyasına yazılır; sunucu yoksa tarayıcıda saklanır ve JSON olarak dışa
+aktarılabilir.

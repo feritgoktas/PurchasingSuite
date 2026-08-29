@@ -1,0 +1,3685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Closing Cockpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+<style>
+/* ------------------------------------------------------------------ *
+ * Closing Cockpit — tek dosya sürüm
+ * Renk ve tipografi yalnızca burada tanımlanır; gövde hep simge ister.
+ * ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+  --zemin:        #eef1f5;
+  --yuzey:        #ffffff;
+  --yuzey-2:      #f7f9fb;
+  --yuzey-3:      #eef2f7;
+  --cizgi:        #dde3ec;
+  --cizgi-koyu:   #c3ccda;
+  --murekkep:     #101823;
+  --murekkep-2:   #46536a;
+  --murekkep-3:   #7a869a;
+  --vurgu:        #14486b;
+  --vurgu-2:      #0e3552;
+  --vurgu-tint:   #e4edf4;
+  --vurgu-ink:    #ffffff;
+  --iyi:          #0ca30c;
+  --iyi-yazi:     #006300;
+  --uyari:        #fab219;
+  --uyari-yazi:   #8a5b00;
+  --ciddi:        #ec835a;
+  --kritik:       #d03b3b;
+  --kritik-yazi:  #a52323;
+  --seri-1:       #2a78d6;
+  --seri-2:       #eb6834;
+  --izgara:       #e1e5ec;
+  --golge:        0 1px 2px rgba(16,24,35,.06), 0 8px 24px -16px rgba(16,24,35,.28);
+  --r:            10px;
+  --r-kucuk:      6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --zemin:      #0c1016;
+    --yuzey:      #141b24;
+    --yuzey-2:    #1a222d;
+    --yuzey-3:    #212b37;
+    --cizgi:      #253040;
+    --cizgi-koyu: #35435a;
+    --murekkep:   #eef2f8;
+    --murekkep-2: #b0bccd;
+    --murekkep-3: #7f8da1;
+    --vurgu:      #4e9ed3;
+    --vurgu-2:    #7cbde9;
+    --vurgu-tint: #14293a;
+    --vurgu-ink:  #06131d;
+    --iyi:        #0ca30c;
+    --iyi-yazi:   #35c435;
+    --uyari:      #fab219;
+    --uyari-yazi: #f0bd4e;
+    --ciddi:      #ec835a;
+    --kritik:     #d03b3b;
+    --kritik-yazi:#f07575;
+    --seri-1:     #3987e5;
+    --seri-2:     #d95926;
+    --izgara:     #253040;
+    --golge:      0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --zemin:      #0c1016;
+  --yuzey:      #141b24;
+  --yuzey-2:    #1a222d;
+  --yuzey-3:    #212b37;
+  --cizgi:      #253040;
+  --cizgi-koyu: #35435a;
+  --murekkep:   #eef2f8;
+  --murekkep-2: #b0bccd;
+  --murekkep-3: #7f8da1;
+  --vurgu:      #4e9ed3;
+  --vurgu-2:    #7cbde9;
+  --vurgu-tint: #14293a;
+  --vurgu-ink:  #06131d;
+  --iyi-yazi:   #35c435;
+  --uyari-yazi: #f0bd4e;
+  --kritik-yazi:#f07575;
+  --seri-1:     #3987e5;
+  --seri-2:     #d95926;
+  --izgara:     #253040;
+  --golge:      0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--murekkep);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: Archivo, "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: 17px; letter-spacing: .02em; text-transform: uppercase; }
+h2 { font-size: 15px; }
+h3 { font-size: 13px; }
+p  { margin: 0; }
+
+.mono, .sayi { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------- üst kumanda ---------- */
+
+.kumanda {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 20px;
+  background: var(--yuzey);
+  border-bottom: 1px solid var(--cizgi);
+  box-shadow: 0 1px 0 rgba(16,24,35,.03);
+}
+
+.marka { display: flex; align-items: center; gap: 10px; }
+.marka__im {
+  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  background: var(--vurgu); color: var(--vurgu-ink);
+  display: grid; place-items: center;
+  font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .04em;
+}
+.marka__ad { line-height: 1.15; }
+.marka__alt { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--murekkep-3); font-weight: 500; }
+
+.kumanda__bosluk { flex: 1 1 auto; }
+
+/* ---------- kontroller ---------- */
+
+.segment { display: inline-flex; background: var(--yuzey-3); border-radius: 8px; padding: 2px; gap: 2px; }
+.segment button {
+  border: 0; background: none; cursor: pointer;
+  padding: 5px 11px; border-radius: 6px;
+  font: inherit; font-size: 12.5px; font-weight: 500; color: var(--murekkep-2);
+  white-space: nowrap;
+}
+.segment button:hover { color: var(--murekkep); }
+.segment button[aria-pressed="true"] { background: var(--yuzey); color: var(--murekkep); box-shadow: 0 1px 2px rgba(16,24,35,.12); font-weight: 600; }
+
+.donem { display: inline-flex; align-items: center; gap: 2px; background: var(--yuzey-3); border-radius: 8px; padding: 2px; }
+.donem button {
+  border: 0; background: none; cursor: pointer; color: var(--murekkep-2);
+  width: 26px; height: 26px; border-radius: 6px; font-size: 15px; line-height: 1;
+}
+.donem button:hover { background: var(--yuzey); color: var(--murekkep); }
+.donem__ad { min-width: 106px; text-align: center; font-size: 13px; font-weight: 600; padding: 0 4px; }
+
+.dugme {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--cizgi-koyu); background: var(--yuzey); color: var(--murekkep);
+  padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 500; white-space: nowrap;
+}
+.dugme:hover { background: var(--yuzey-2); border-color: var(--murekkep-3); }
+.dugme:disabled { opacity: .45; cursor: not-allowed; }
+.dugme--ana { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-ink); font-weight: 600; }
+.dugme--ana:hover { background: var(--vurgu-2); border-color: var(--vurgu-2); }
+.dugme--hayalet { border-color: transparent; background: none; color: var(--murekkep-2); }
+.dugme--hayalet:hover { background: var(--yuzey-3); color: var(--murekkep); }
+.dugme--kucuk { padding: 3px 8px; font-size: 11.5px; }
+.dugme--tehlike { border-color: var(--kritik); color: var(--kritik-yazi); }
+.dugme--tehlike:hover { background: color-mix(in srgb, var(--kritik) 10%, transparent); }
+
+select, input, textarea {
+  font: inherit; font-size: 12.5px; color: var(--murekkep);
+  background: var(--yuzey); border: 1px solid var(--cizgi-koyu);
+  border-radius: var(--r-kucuk); padding: 5px 8px; max-width: 100%;
+}
+select:hover, input:hover { border-color: var(--murekkep-3); }
+input[type="number"], input.sayi-kutu { font-family: "IBM Plex Mono", monospace; text-align: right; font-variant-numeric: tabular-nums; }
+textarea { width: 100%; resize: vertical; font-size: 13px; }
+label.alan { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--murekkep-3); font-weight: 600; }
+label.alan > select, label.alan > input, label.alan > textarea { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--murekkep); }
+
+/* ---------- durum rozetleri ---------- */
+
+.rozet {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .02em;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.rozet__nokta { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.rozet--acik    { background: var(--vurgu-tint); color: var(--vurgu); border-color: color-mix(in srgb, var(--vurgu) 30%, transparent); }
+.rozet--inceleme{ background: color-mix(in srgb, var(--uyari) 16%, transparent); color: var(--uyari-yazi); border-color: color-mix(in srgb, var(--uyari) 45%, transparent); }
+.rozet--kapali  { background: color-mix(in srgb, var(--iyi) 14%, transparent); color: var(--iyi-yazi); border-color: color-mix(in srgb, var(--iyi) 40%, transparent); }
+.rozet--sessiz  { background: var(--yuzey-3); color: var(--murekkep-2); border-color: var(--cizgi); }
+.rozet--kritik  { background: color-mix(in srgb, var(--kritik) 12%, transparent); color: var(--kritik-yazi); border-color: color-mix(in srgb, var(--kritik) 38%, transparent); }
+
+.oncelik { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; }
+.oncelik__im { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.oncelik--kritik .oncelik__im { background: var(--kritik); }
+.oncelik--yuksek .oncelik__im { background: var(--ciddi); }
+.oncelik--normal .oncelik__im { background: var(--seri-1); }
+.oncelik--dusuk  .oncelik__im { background: var(--murekkep-3); }
+select.oncelik--kritik { color: var(--kritik-yazi); font-weight: 600; }
+select.oncelik--yuksek { color: var(--uyari-yazi); font-weight: 600; }
+
+/* ---------- sekmeler ---------- */
+
+.sekmeler {
+  display: flex; gap: 2px; padding: 0 20px; overflow-x: auto;
+  background: var(--yuzey); border-bottom: 1px solid var(--cizgi);
+  position: sticky; top: 51px; z-index: 30;
+}
+.sekmeler button {
+  border: 0; background: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500;
+  color: var(--murekkep-3); padding: 9px 13px 8px; border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.sekmeler button:hover { color: var(--murekkep); }
+.sekmeler button[aria-selected="true"] { color: var(--murekkep); border-bottom-color: var(--vurgu); font-weight: 600; }
+.sekmeler .sayac { font-size: 10.5px; color: var(--murekkep-3); margin-left: 5px; }
+
+/* ---------- yerleşim ---------- */
+
+.govde { max-width: 1400px; margin: 0 auto; padding: 18px 20px 64px; display: flex; flex-direction: column; gap: 16px; }
+.satir { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.izgara-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.izgara-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(252px, 1fr)); gap: 12px; }
+
+.kart {
+  background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--r);
+  box-shadow: var(--golge); overflow: hidden;
+}
+.kart__bas { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 13px 16px; border-bottom: 1px solid var(--cizgi); }
+.kart__bas p { font-size: 12px; color: var(--murekkep-3); }
+.kart__gov { padding: 14px 16px; }
+.kart__gov--duz { padding: 0; }
+.kart__ayak { padding: 10px 16px; border-top: 1px solid var(--cizgi); background: var(--yuzey-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- gösterge kutuları ---------- */
+
+.kutu { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--golge); }
+.kutu__ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kutu__ad { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--murekkep-3); font-weight: 600; line-height: 1.3; }
+.kutu__deger { font-family: Archivo, sans-serif; font-size: 27px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+.kutu__deger small { font-size: 14px; font-weight: 600; color: var(--murekkep-3); margin-left: 2px; }
+.kutu__alt { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--murekkep-3); flex-wrap: wrap; }
+
+.delta { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 600; font-family: "IBM Plex Mono", monospace; }
+.delta--kotu { color: var(--kritik-yazi); }
+.delta--iyi  { color: var(--iyi-yazi); }
+.delta--duz  { color: var(--murekkep-3); }
+
+/* ---------- tablo ---------- */
+
+.tablo-kap { overflow-x: auto; }
+table.veri { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.veri th {
+  text-align: left; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--murekkep-3); font-weight: 600; padding: 9px 10px;
+  border-bottom: 1px solid var(--cizgi); background: var(--yuzey-2); white-space: nowrap; position: sticky; top: 0;
+}
+table.veri td { padding: 7px 10px; border-bottom: 1px solid var(--izgara); vertical-align: middle; }
+table.veri tr:last-child td { border-bottom: 0; }
+table.veri tbody tr:hover { background: var(--yuzey-2); }
+table.veri .num { text-align: right; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.veri .ad { font-weight: 500; }
+table.veri .sonuc { font-weight: 600; }
+table.veri tr.grup td { background: var(--yuzey-3); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--murekkep-2); font-weight: 600; }
+table.veri tr.toplam td { background: var(--yuzey-2); font-weight: 600; border-top: 1px solid var(--cizgi-koyu); }
+table.veri td input[type="number"], table.veri td input.sayi-kutu { width: 104px; padding: 4px 6px; }
+table.veri td.ad, table.veri th:first-child { min-width: 168px; }
+table.veri td.ad .ipucu { white-space: nowrap; font-size: 10.5px; }
+table.veri td input.genis { width: 100%; text-align: left; font-family: inherit; }
+table.veri .kilit input, table.veri .kilit select { pointer-events: none; opacity: .62; }
+
+.devir { margin-left: 5px; font-size: 11px; color: var(--murekkep-3); cursor: help; user-select: none; }
+.devir--fark { color: var(--uyari-yazi); font-weight: 700; }
+.devir--yok { opacity: .45; }
+
+.bos { padding: 26px 16px; text-align: center; color: var(--murekkep-3); font-size: 13px; }
+.bos strong { display: block; color: var(--murekkep-2); font-size: 14px; margin-bottom: 3px; }
+
+/* ---------- görev satırı ---------- */
+
+.faz { border-bottom: 1px solid var(--cizgi); }
+.faz:last-child { border-bottom: 0; }
+.faz__bas { display: flex; align-items: center; gap: 10px; padding: 9px 16px; background: var(--yuzey-2); }
+.faz__ad { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--murekkep-2); }
+.faz__gun { font-size: 11px; color: var(--murekkep-3); font-family: "IBM Plex Mono", monospace; }
+
+.gorev { display: grid; grid-template-columns: 1fr 142px 232px 236px 50px 28px; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--izgara); }
+.gorev:hover { background: var(--yuzey-2); }
+.gorev__kutu { width: 17px; height: 17px; accent-color: var(--vurgu); cursor: pointer; }
+.gorev__ad { font-size: 13px; font-weight: 500; }
+.gorev__ad small { display: block; font-size: 11.5px; font-weight: 400; color: var(--murekkep-3); margin-top: 1px; }
+.gorev--tamam .gorev__ad { color: var(--murekkep-3); }
+.gorev--tamam .gorev__baslik { text-decoration: line-through; text-decoration-color: var(--cizgi-koyu); }
+.gorev--engelli { box-shadow: inset 3px 0 0 var(--kritik); }
+.gorev--gecikmis { box-shadow: inset 3px 0 0 var(--ciddi); }
+.gorev select { width: 100%; }
+@media (max-width: 900px) {
+  .gorev { grid-template-columns: 1fr; }
+}
+
+/* ---------- süreç ilerlemesi ---------- */
+
+.ilerleme { display: flex; flex-direction: column; gap: 11px; }
+.ilerleme__ust { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ilerleme__oran { font-family: Archivo, sans-serif; font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.ilerleme__serit { display: flex; gap: 3px; height: 14px; }
+.ilerleme__dilim { position: relative; background: var(--yuzey-3); border-radius: 3px; overflow: hidden; }
+.ilerleme__dolu { position: absolute; left: 0; top: 0; bottom: 0; background: var(--iyi); }
+.ilerleme__dolu--acik { background: var(--vurgu); }
+.ilerleme__fazlar { display: flex; gap: 3px; }
+.ilerleme__faz {
+  min-width: 0; text-align: left; cursor: pointer;
+  border: 1px solid transparent; background: none; border-radius: 6px; padding: 4px 6px;
+  font: inherit; color: var(--murekkep-3);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.ilerleme__faz:hover { background: var(--yuzey-2); color: var(--murekkep); }
+.ilerleme__faz[aria-pressed="true"] { border-color: var(--cizgi-koyu); background: var(--yuzey-2); color: var(--murekkep); }
+.ilerleme__faz b { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ilerleme__faz span { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+
+/* ---------- seçenek barı ---------- */
+
+.secenek-bar { display: inline-flex; background: var(--yuzey-3); border-radius: 7px; padding: 2px; gap: 2px; width: 100%; }
+.secenek-bar button {
+  flex: 1 1 0; min-width: 0; border: 0; background: none; cursor: pointer;
+  padding: 3px 3px; border-radius: 5px; font: inherit; font-size: 11px; font-weight: 500;
+  color: var(--murekkep-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.secenek-bar button:hover:not(:disabled) { color: var(--murekkep); }
+.secenek-bar button:disabled { cursor: not-allowed; }
+.secenek-bar button[aria-pressed="true"] { background: var(--yuzey); font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--kritik { color: var(--kritik-yazi); box-shadow: inset 0 0 0 1px var(--kritik), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--yuksek { color: var(--uyari-yazi); box-shadow: inset 0 0 0 1px var(--ciddi), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--normal { color: var(--vurgu); box-shadow: inset 0 0 0 1px var(--vurgu), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--dusuk  { color: var(--murekkep-2); box-shadow: inset 0 0 0 1px var(--murekkep-3), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--bekliyor { color: var(--murekkep-2); box-shadow: inset 0 0 0 1px var(--murekkep-3), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--devam { color: var(--vurgu); box-shadow: inset 0 0 0 1px var(--vurgu), 0 1px 2px rgba(16,24,35,.14); }
+.secenek-bar button[aria-pressed="true"].secenek--tamam { color: var(--iyi-yazi); background: color-mix(in srgb, var(--iyi) 12%, var(--yuzey)); box-shadow: inset 0 0 0 1px var(--iyi), 0 1px 2px rgba(16,24,35,.14); }
+.gorev__rating { color: var(--murekkep-3); font-weight: 400; }
+.gorev__engel { border: 0; font: inherit; font-size: 10.5px; padding: 1px 7px; margin-left: 7px; cursor: pointer; }
+.secenek-bar--kucuk button { font-size: 10.5px; padding: 2px 5px; }
+
+/* ---------- ilerleme ---------- */
+
+.serit { height: 7px; border-radius: 4px; background: var(--yuzey-3); overflow: hidden; display: flex; gap: 2px; }
+.serit span { display: block; height: 100%; }
+
+.halka { display: grid; place-items: center; position: relative; }
+.halka__yazi { position: absolute; font-family: Archivo, sans-serif; font-weight: 600; font-size: 19px; }
+
+/* ---------- grafik ---------- */
+
+.grafik { width: 100%; display: block; overflow: visible; }
+.grafik text { font-family: "IBM Plex Sans", sans-serif; font-size: 10px; fill: var(--murekkep-3); }
+.grafik .izgara { stroke: var(--izgara); stroke-width: 1; }
+.grafik .eksen { stroke: var(--cizgi-koyu); stroke-width: 1; }
+.grafik .hedef { stroke: var(--murekkep-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.gosterge { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--murekkep-2); }
+.gosterge span { display: inline-flex; align-items: center; gap: 5px; }
+.gosterge i { width: 9px; height: 9px; border-radius: 2px; display: block; }
+
+/* ---------- kayan pencere ---------- */
+
+.perde { position: fixed; inset: 0; background: rgba(9,14,20,.5); z-index: 60; display: grid; place-items: center; padding: 20px; }
+.pencere { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 12px; width: min(560px, 100%); max-height: 88vh; overflow: auto; box-shadow: 0 24px 60px -20px rgba(0,0,0,.5); }
+.pencere__bas { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--cizgi); position: sticky; top: 0; background: var(--yuzey); }
+.pencere__gov { padding: 16px 18px; display: flex; flex-direction: column; gap: 13px; }
+.pencere__ayak { padding: 12px 18px; border-top: 1px solid var(--cizgi); display: flex; gap: 8px; justify-content: flex-end; background: var(--yuzey-2); position: sticky; bottom: 0; }
+
+.uyari-kutu { border-left: 3px solid var(--uyari); background: color-mix(in srgb, var(--uyari) 10%, transparent); padding: 10px 12px; border-radius: var(--r-kucuk); font-size: 12.5px; color: var(--murekkep-2); }
+.uyari-kutu ul { margin: 6px 0 0; padding-left: 18px; }
+
+.bildirim { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80;
+  background: var(--murekkep); color: var(--yuzey); padding: 9px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); }
+.bildirim--kotu { background: var(--kritik); color: #fff; }
+
+/* ---------- kaydetme durumu ---------- */
+
+.kayit { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--murekkep-3); }
+.kayit__nokta { width: 7px; height: 7px; border-radius: 50%; background: var(--murekkep-3); }
+.kayit--bekliyor .kayit__nokta { background: var(--uyari); }
+.kayit--tamam .kayit__nokta { background: var(--iyi); }
+.kayit--yerel .kayit__nokta { background: var(--seri-1); }
+
+.gunluk-satir { display: grid; grid-template-columns: 132px 92px 1fr; gap: 10px; padding: 7px 16px; border-top: 1px solid var(--izgara); font-size: 12.5px; }
+.gunluk-satir:first-child { border-top: 0; }
+.gunluk-satir time { font-family: "IBM Plex Mono", monospace; color: var(--murekkep-3); font-size: 11.5px; }
+
+.ipucu { font-size: 12px; color: var(--murekkep-3); }
+.kaynak { font-size: 11.5px; color: var(--murekkep-3); }
+.kaynak a { color: var(--vurgu); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kart, .kutu { transition: box-shadow .18s ease; }
+}
+@media print {
+  .kumanda, .sekmeler, .dugme, .bildirim { display: none !important; }
+  body { background: #fff; }
+  .kart { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="uygulama"></div>
+<script>
+/**
+ * Closing Cockpit — aylık kapanış kokpiti (Bosphorus + Sultanahmet)
+ *
+ * Tek dosyalık sürümdür: index.html iskeletine değil, doğrudan tarayıcıya
+ * ya da bir Artifact sayfasına açılır. Bu yüzden core/ altındaki modülleri
+ * import edemez; i18n, depolama ve arayüz yardımcıları burada küçültülmüş
+ * hâlleriyle yeniden kurulur. Veri şekilleri CLAUDE.md bölüm 7 ile uyumlu
+ * tutulur (sema, otelKodu, donem, ISO tarih, açık para birimi), böylece
+ * üretilen JSON daha sonra suite'e alınabilir.
+ *
+ * Kurallara sadık kalan yanlar: metin koda gömülmez (t()), veri etiketleri
+ * iki dillidir, kayıt silinmez (aktif:false), her fiyat kaydı para birimi
+ * ve KDV taşır, yazma tek kapıdan geçer (asagidaki `depo`).
+ */
+(() => {
+"use strict";
+
+/* ================================================================== *
+ * 1. Sözlük — kullanıcıya görünen her metin buradan gelir
+ * ================================================================== */
+
+const SOZLUK = {
+en: {
+  "app.ad": "Closing Cockpit",
+  "app.alt": "Purchasing · month-end",
+  "nav.pano": "Dashboard",
+  "nav.deger": "Closing values",
+  "nav.gorev": "Process tracker",
+  "nav.kapanis": "Month control",
+  "nav.kurulum": "Setup",
+  "ort.otel": "Hotel",
+  "ort.donem": "Period",
+  "ort.kullanici": "User",
+  "ort.kaydet": "Save",
+  "ort.iptal": "Cancel",
+  "ort.sil": "Deactivate",
+  "ort.duzenle": "Edit",
+  "ort.not": "Note",
+  "ort.hedef": "Target",
+  "ort.butce": "Budget",
+  "ort.sapma": "Variance",
+  "ort.onceki": "Prior month",
+  "ort.degisim": "MoM change",
+  "ort.veriYok": "No data yet",
+  "ort.dil": "Language",
+  "ort.rol": "Role",
+  "ort.admin": "Admin",
+  "ort.uye": "Buyer",
+  "ort.kapali": "Period closed — inputs are locked",
+  "ort.zorunlu": "Fill this field",
+  "ort.para": "TRY",
+  "kayit.bekliyor": "Unsaved changes",
+  "kayit.kaydediliyor": "Saving…",
+  "kayit.tamam": "Saved {saat}",
+  "kayit.yerel": "Saved on this device only",
+  "kayit.yerelSaat": "Saved {saat} · this device only",
+  "kayit.paylasimli": "Shared",
+  "kayit.sunucu": "Server",
+  "kayit.hata": "Could not save",
+  "kayit.cakisma": "Someone else saved first — the page is refreshing to their version, your entries are kept",
+  "kayit.otomatik": "Auto-saves a few seconds after you stop typing.",
+  "durum.acik": "Open",
+  "durum.inceleme": "In review",
+  "durum.kapali": "Closed",
+  "pano.ilerleme": "Closing progress",
+  "pano.gorevTamam": "{tamam} of {toplam} tasks done",
+  "pano.acikKritik": "{n} critical open",
+  "pano.gecikmis": "{n} overdue",
+  "pano.gecikmisEtiket": "Overdue",
+  "pano.fbMaliyet": "Total F&B cost",
+  "pano.gidaMaliyet": "Food cost",
+  "pano.icecekMaliyet": "Beverage cost",
+  "pano.sapmaButce": "vs budget",
+  "pano.hatDurum": "Cost lines against target",
+  "pano.hatDurumAlt": "Distance from each line's own target. Right of the mark is above target.",
+  "pano.bantIyi": "On target",
+  "pano.bantIzle": "Within tolerance",
+  "pano.bantKotu": "Outside tolerance",
+  "pano.trend": "Six-month trend",
+  "pano.trendAlt": "Closed and open periods, same line, both hotels.",
+  "pano.trendSec": "Line",
+  "pano.sorumlu": "Workload by owner",
+  "pano.sorumluAlt": "Open tasks only.",
+  "pano.oncelikDagilim": "Open work by priority",
+  "pano.otelKarsilastir": "Bosphorus vs Sultanahmet",
+  "pano.otelKarsilastirAlt": "Same line, same period, both hotels.",
+  "pano.fark": "Gap",
+  "pano.uyariBaslik": "Needs attention",
+  "pano.uyariAlt": "Lines outside the target band, blocked and overdue tasks.",
+  "pano.hepsiIyi": "Nothing outside tolerance.",
+  "pano.eksikVeri": "{n} cost line(s) still without figures.",
+  "deger.baslik": "Closing values",
+  "deger.alt": "Cost of goods is built from the count sheets: opening + purchases + transfers in − transfers out − closing − credits.",
+  "deger.hat": "Cost line",
+  "deger.gelir": "Revenue",
+  "deger.adet": "Covers / rooms",
+  "deger.acilis": "Opening",
+  "deger.alim": "Purchases",
+  "deger.trGiris": "Transfer in",
+  "deger.trCikis": "Transfer out",
+  "deger.kapanisEnv": "Closing",
+  "deger.kredi": "Credits",
+  "deger.krediIpucu": "Employee meals, complimentary, spoilage — taken out of cost of sales.",
+  "deger.acilisBagli": "Carried over from the {donem} closing stock",
+  "deger.acilisFark": "Does not match the {donem} closing stock ({deger})",
+  "deger.acilisIlk": "First period on this board — type the opening stock in by hand.",
+  "deger.maliyet": "Cost of sales",
+  "deger.sonuc": "Result",
+  "deger.grupFB": "Food & beverage",
+  "deger.grupOda": "Rooms & minibar",
+  "deger.grupDiger": "Other outlets",
+  "deger.grupKpi": "Procurement KPIs",
+  "deger.girdiDeger": "Value",
+  "deger.toplamIcecek": "Beverage total",
+  "deger.toplamFB": "Food & beverage total",
+  "deger.kdvNot": "All figures net of VAT, in TRY.",
+  "deger.hesapNot": "Cost of sales = opening + purchases + transfers in − transfers out − closing − credits",
+  "deger.olcut": "Benchmark",
+  "deger.bant": "Target band {alt}–{ust}",
+  "gorev.baslik": "Process tracker",
+  "gorev.alt": "Who does what, in which order, by when. Change the owner or the priority at any time.",
+  "gorev.ad": "Task",
+  "gorev.sorumlu": "Owner",
+  "gorev.oncelik": "Priority",
+  "gorev.durum": "Status",
+  "gorev.gun": "Due day",
+  "gorev.gunKisa": "D+{n}",
+  "gorev.gunIpucu": "Working day after month end.",
+  "gorev.ekle": "Add task",
+  "gorev.yeni": "New task",
+  "gorev.duzenle": "Edit task",
+  "gorev.adiEn": "Task name (English)",
+  "gorev.adiTr": "Task name (Turkish)",
+  "gorev.faz": "Phase",
+  "gorev.notu": "Note / evidence",
+  "gorev.sifirla": "Reset from template",
+  "gorev.sifirlaSor": "Replace this period's task list with the template? Notes and ticks on the current list are kept for tasks with the same code.",
+  "gorev.suzHepsi": "All",
+  "gorev.suzSorumlu": "Owner",
+  "gorev.suzOncelik": "Priority",
+  "gorev.suzDurum": "Status",
+  "gorev.guncelleyen": "{kisi} · {tarih}",
+  "gorev.hicYok": "No task matches the filter.",
+  "gorev.ilerleme": "{tamam} of {toplam} done",
+  "gorev.fazSuz": "Show only this phase",
+  "gorev.fazSuzKapat": "Show every phase",
+  "gorev.otelIsi": "{otel} only",
+  "gorev.engelliIsaret": "Blocked — click to clear",
+  "gorev.engelliAlan": "Blocked (waiting on someone else)",
+  "gorev.suzEngelli": "Blocked",
+  "gorev.otelSorumlusu": "Hotel owner",
+  "gorev.silSor": "Deactivate this task? It stays in the file as a record.",
+  "oncelik.kritik": "Critical",
+  "oncelik.yuksek": "High",
+  "oncelik.normal": "Normal",
+  "oncelik.dusuk": "Low",
+  "gorevDurum.bekliyor": "Not started",
+  "gorevDurum.devam": "In progress",
+  "gorevDurum.engelli": "Blocked",
+  "gorevDurum.tamam": "Done",
+  "faz.kesim": "Cut-off",
+  "faz.sayim": "Count & valuation",
+  "faz.mutabakat": "Matching & accruals",
+  "faz.analiz": "Analysis",
+  "faz.onay": "Sign-off",
+  "kapanis.alt": "Close the period when the figures and the checklist hold. Reopening is always possible and always recorded.",
+  "kapanis.durum": "Period status",
+  "kapanis.kapat": "Close month",
+  "kapanis.ac": "Reopen month",
+  "kapanis.incelemeyeAl": "Move to review",
+  "kapanis.geriAcik": "Move back to open",
+  "kapanis.kapatanKisi": "Closed by {kisi} on {tarih}",
+  "kapanis.acanKisi": "Reopened by {kisi} on {tarih}",
+  "kapanis.engel": "Before closing",
+  "kapanis.engelYok": "Everything checks out. The period is ready to close.",
+  "kapanis.engelKritik": "{n} critical task(s) not done",
+  "kapanis.engelGorev": "{n} task(s) still open",
+  "kapanis.engelVeri": "{n} cost line(s) without figures",
+  "kapanis.engelSapma": "{n} line(s) outside the target band",
+  "kapanis.notu": "Closing note",
+  "kapanis.notuIpucu": "What the reviewer should know: one-offs, accruals carried, agreed exceptions.",
+  "kapanis.zorla": "Close anyway",
+  "kapanis.zorlaIpucu": "Blockers remain. Write why you are closing regardless — it goes into the log.",
+  "kapanis.acmaNedeni": "Why is this period being reopened?",
+  "kapanis.yetkiYok": "Only an admin can close or reopen a period.",
+  "kapanis.kapatildi": "Period closed",
+  "kapanis.acildi": "Period reopened",
+  "kapanis.gunluk": "Audit log",
+  "kapanis.gunlukAlt": "Every close, reopen and status change, in order.",
+  "kapanis.imza": "Sign-off",
+  "kapanis.imzaAlt": "Recorded against the user who was active at the time.",
+  "gunluk.kapandi": "Closed the period",
+  "gunluk.acildi": "Reopened the period",
+  "gunluk.inceleme": "Moved the period to review",
+  "gunluk.geriAcik": "Moved the period back to open",
+  "gunluk.gorevEklendi": "Added task: {ad}",
+  "gunluk.gorevSilindi": "Deactivated task: {ad}",
+  "gunluk.gorevAtandi": "Reassigned {ad} to {kisi}",
+  "gunluk.oncelikDegisti": "{ad} priority set to {deger}",
+  "gunluk.gorevDurum": "{ad} marked {deger}",
+  "gunluk.degerGirildi": "Updated figures for {ad}",
+  "gunluk.sablonSifir": "Reset the task list from the template",
+  "gunluk.kullaniciEklendi": "Added user {ad}",
+  "gunluk.hatEklendi": "Added cost line {ad}",
+  "gunluk.hatPasif": "Deactivated cost line {ad}",
+  "gunluk.sablonDegisti": "Changed the process template: {ad}",
+  "gunluk.engellendi": "Marked {ad} blocked",
+  "gunluk.engelKalkti": "Cleared the blocked flag on {ad}",
+  "gunluk.acilisTasindi": "Carried {ad} closing stock into the {donem} opening",
+  "gunluk.acilisTasindiHepsi": "Carried {n} closing stock figure(s) into the {donem} opening",
+  "kurulum.kullanicilar": "Users",
+  "kurulum.kullanicilarAlt": "Whoever is selected here is the name written on every entry. This is a shared board, not a security boundary.",
+  "kurulum.kullaniciEkle": "Add user",
+  "kurulum.adSoyad": "Full name",
+  "kurulum.kod": "Short code",
+  "kurulum.anaOtel": "Home hotel",
+  "kurulum.aktif": "Active",
+  "kurulum.oteller": "Hotels",
+  "kurulum.otellerAlt": "The hotel code never changes — data paths and record IDs carry it. Only the display name and the active flag are editable.",
+  "kurulum.otelAd": "Display name",
+  "kurulum.otelSorumlusu": "Default owner",
+  "kurulum.sablon": "Process template",
+  "kurulum.sablonAlt": "The list every new period starts from. A task marked for one hotel is only created for that hotel.",
+  "kurulum.sablonEkle": "Add template task",
+  "kurulum.otelKapsami": "Hotels",
+  "kurulum.tumOteller": "Both",
+  "kurulum.sablonNot": "Changing the template leaves periods already started alone. Apply it with Reset from template on the tracker.",
+  "kurulum.hatlar": "Cost lines & targets",
+  "kurulum.hatlarAlt": "Targets drive the dashboard bands. Set them from your budget, not from the industry default.",
+  "kurulum.hatEkle": "Add cost line",
+  "kurulum.hatTip": "Type",
+  "kurulum.tipOran": "Ratio to revenue (%)",
+  "kurulum.tipBirim": "Cost per unit",
+  "kurulum.tipGirdi": "Entered directly",
+  "kurulum.tolerans": "Tolerance ±",
+  "kurulum.veri": "Data file",
+  "kurulum.veriAlt": "The whole cockpit is one JSON file. Export it as a backup, import it to move it.",
+  "kurulum.disaJson": "Export JSON",
+  "kurulum.iceJson": "Import JSON",
+  "kurulum.iceUyari": "Importing replaces everything on this board. Export a backup first.",
+  "kurulum.iceTamam": "Data imported",
+  "kurulum.iceHata": "That file is not a cockpit file",
+  "kurulum.sifirla": "Reset to sample data",
+  "kurulum.sifirlaSor": "Replace all data with the starting sample? This cannot be undone.",
+  "kurulum.olcutler": "Where the default targets come from",
+  "disa.baslik": "Export",
+  "disa.pdf": "PDF pack",
+  "disa.xlsx": "Excel workbook",
+  "disa.csv": "CSV",
+  "disa.json": "JSON",
+  "disa.pano": "Dashboard",
+  "disa.gorevListesi": "Checklist",
+  "disa.hazir": "File ready",
+  "disa.redd": "Download declined",
+  "disa.csvYedek": "Excel is not allowed here — exported as CSV instead",
+  "disa.hata": "Export failed",
+  "hata.kayit": "Could not save. Your work is still on screen.",
+  "olcut.gida": "Full-service hotels typically run food cost at 28–35% of food revenue.",
+  "olcut.icecek": "Beverage cost usually lands at 18–25%; wine sits higher than spirits.",
+  "olcut.minibar": "Minibar markups of 4–5× put cost near 20–25% of minibar revenue.",
+  "olcut.personel": "Staff dining is watched as cost per cover, not as a ratio.",
+  "olcut.spa": "Spa retail runs 35–55% gross margin, so cost of goods is roughly 45–65% of retail sales.",
+  "olcut.kpi": "Spend under contract, purchase price variance and three-way match rate are the standard procurement measures."
+},
+tr: {
+  "app.ad": "Kapanış Kokpiti",
+  "app.alt": "Satınalma · ay sonu",
+  "nav.pano": "Panorama",
+  "nav.deger": "Kapanış değerleri",
+  "nav.gorev": "Süreç takibi",
+  "nav.kapanis": "Ay kontrolü",
+  "nav.kurulum": "Kurulum",
+  "ort.otel": "Otel",
+  "ort.donem": "Dönem",
+  "ort.kullanici": "Kullanıcı",
+  "ort.kaydet": "Kaydet",
+  "ort.iptal": "Vazgeç",
+  "ort.sil": "Pasifleştir",
+  "ort.duzenle": "Düzenle",
+  "ort.not": "Not",
+  "ort.hedef": "Hedef",
+  "ort.butce": "Bütçe",
+  "ort.sapma": "Sapma",
+  "ort.onceki": "Önceki ay",
+  "ort.degisim": "Aylık değişim",
+  "ort.veriYok": "Henüz veri yok",
+  "ort.dil": "Dil",
+  "ort.rol": "Rol",
+  "ort.admin": "Yönetici",
+  "ort.uye": "Satınalmacı",
+  "ort.kapali": "Dönem kapalı — alanlar kilitli",
+  "ort.zorunlu": "Bu alanı doldurun",
+  "ort.para": "TRY",
+  "kayit.bekliyor": "Kaydedilmemiş değişiklik",
+  "kayit.kaydediliyor": "Kaydediliyor…",
+  "kayit.tamam": "Kaydedildi {saat}",
+  "kayit.yerel": "Yalnızca bu cihaza kaydedildi",
+  "kayit.yerelSaat": "{saat} · yalnızca bu cihaza kaydedildi",
+  "kayit.paylasimli": "Paylaşımlı",
+  "kayit.sunucu": "Sunucu",
+  "kayit.hata": "Kaydedilemedi",
+  "kayit.cakisma": "Başkası önce kaydetti — sayfa onun sürümüne tazeleniyor, sizin girdikleriniz korunuyor",
+  "kayit.otomatik": "Yazmayı bıraktıktan birkaç saniye sonra kendiliğinden kaydeder.",
+  "durum.acik": "Açık",
+  "durum.inceleme": "İncelemede",
+  "durum.kapali": "Kapalı",
+  "pano.ilerleme": "Kapanış ilerlemesi",
+  "pano.gorevTamam": "{toplam} işten {tamam} tamam",
+  "pano.acikKritik": "{n} kritik iş açık",
+  "pano.gecikmis": "{n} iş gecikti",
+  "pano.gecikmisEtiket": "Gecikmiş",
+  "pano.fbMaliyet": "Toplam Y&İ maliyeti",
+  "pano.gidaMaliyet": "Gıda maliyeti",
+  "pano.icecekMaliyet": "İçecek maliyeti",
+  "pano.sapmaButce": "bütçeye göre",
+  "pano.hatDurum": "Maliyet satırları ve hedefler",
+  "pano.hatDurumAlt": "Her satırın kendi hedefinden farkı. Çentiğin sağı hedefin üstüdür.",
+  "pano.bantIyi": "Hedefte",
+  "pano.bantIzle": "Tolerans içinde",
+  "pano.bantKotu": "Tolerans dışında",
+  "pano.trend": "Altı aylık seyir",
+  "pano.trendAlt": "Aynı satır, kapanmış ve açık dönemler, iki otel.",
+  "pano.trendSec": "Satır",
+  "pano.sorumlu": "Kişi başına iş yükü",
+  "pano.sorumluAlt": "Yalnızca açık işler.",
+  "pano.oncelikDagilim": "Açık işlerin önceliği",
+  "pano.otelKarsilastir": "Bosphorus — Sultanahmet",
+  "pano.otelKarsilastirAlt": "Aynı satır, aynı dönem, iki otel.",
+  "pano.fark": "Fark",
+  "pano.uyariBaslik": "Dikkat isteyenler",
+  "pano.uyariAlt": "Hedef bandının dışındaki satırlar, engellenmiş ve gecikmiş işler.",
+  "pano.hepsiIyi": "Tolerans dışında bir şey yok.",
+  "pano.eksikVeri": "{n} maliyet satırının rakamları girilmemiş.",
+  "deger.baslik": "Kapanış değerleri",
+  "deger.alt": "Satılan malın maliyeti sayım föylerinden kurulur: açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler.",
+  "deger.hat": "Maliyet satırı",
+  "deger.gelir": "Gelir",
+  "deger.adet": "Kuver / oda",
+  "deger.acilis": "Açılış",
+  "deger.alim": "Alım",
+  "deger.trGiris": "Transfer giriş",
+  "deger.trCikis": "Transfer çıkış",
+  "deger.kapanisEnv": "Kapanış",
+  "deger.kredi": "Krediler",
+  "deger.krediIpucu": "Personel yemeği, ikram, fire — maliyetten düşülür.",
+  "deger.acilisBagli": "{donem} kapanış stoğundan geldi",
+  "deger.acilisFark": "{donem} kapanış stoğuyla uyuşmuyor ({deger})",
+  "deger.acilisIlk": "Panodaki ilk dönem — açılış stoğunu elle yazın.",
+  "deger.maliyet": "Satılan malın maliyeti",
+  "deger.sonuc": "Sonuç",
+  "deger.grupFB": "Yiyecek ve içecek",
+  "deger.grupOda": "Oda ve minibar",
+  "deger.grupDiger": "Diğer üniteler",
+  "deger.grupKpi": "Satınalma göstergeleri",
+  "deger.girdiDeger": "Değer",
+  "deger.toplamIcecek": "İçecek toplamı",
+  "deger.toplamFB": "Yiyecek ve içecek toplamı",
+  "deger.kdvNot": "Tüm tutarlar KDV hariç ve TRY cinsindendir.",
+  "deger.hesapNot": "Maliyet = açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler",
+  "deger.olcut": "Sektör aralığı",
+  "deger.bant": "Hedef bandı {alt}–{ust}",
+  "gorev.baslik": "Süreç takibi",
+  "gorev.alt": "Kim, hangi sırayla, ne zamana kadar. Sorumlu ve öncelik istendiği an değiştirilir.",
+  "gorev.ad": "İş",
+  "gorev.sorumlu": "Sorumlu",
+  "gorev.oncelik": "Öncelik",
+  "gorev.durum": "Durum",
+  "gorev.gun": "Termin",
+  "gorev.gunKisa": "G+{n}",
+  "gorev.gunIpucu": "Ay bitiminden sonraki iş günü.",
+  "gorev.ekle": "İş ekle",
+  "gorev.yeni": "Yeni iş",
+  "gorev.duzenle": "İşi düzenle",
+  "gorev.adiEn": "İş adı (İngilizce)",
+  "gorev.adiTr": "İş adı (Türkçe)",
+  "gorev.faz": "Aşama",
+  "gorev.notu": "Not / dayanak",
+  "gorev.sifirla": "Şablondan yenile",
+  "gorev.sifirlaSor": "Bu dönemin iş listesi şablonla değiştirilsin mi? Aynı koda sahip işlerin notu ve durumu korunur.",
+  "gorev.suzHepsi": "Hepsi",
+  "gorev.suzSorumlu": "Sorumlu",
+  "gorev.suzOncelik": "Öncelik",
+  "gorev.suzDurum": "Durum",
+  "gorev.guncelleyen": "{kisi} · {tarih}",
+  "gorev.hicYok": "Süzgece uyan iş yok.",
+  "gorev.ilerleme": "{toplam} işten {tamam} tamam",
+  "gorev.fazSuz": "Yalnızca bu aşamayı göster",
+  "gorev.fazSuzKapat": "Bütün aşamaları göster",
+  "gorev.otelIsi": "Yalnızca {otel}",
+  "gorev.engelliIsaret": "Engelli — kaldırmak için tıklayın",
+  "gorev.engelliAlan": "Engelli (başkasını bekliyor)",
+  "gorev.suzEngelli": "Engelli",
+  "gorev.otelSorumlusu": "Otel sorumlusu",
+  "gorev.silSor": "Bu iş pasifleştirilsin mi? Kayıt olarak dosyada kalır.",
+  "oncelik.kritik": "Kritik",
+  "oncelik.yuksek": "Yüksek",
+  "oncelik.normal": "Normal",
+  "oncelik.dusuk": "Düşük",
+  "gorevDurum.bekliyor": "Başlamadı",
+  "gorevDurum.devam": "Sürüyor",
+  "gorevDurum.engelli": "Engelli",
+  "gorevDurum.tamam": "Tamam",
+  "faz.kesim": "Kesim",
+  "faz.sayim": "Sayım ve değerleme",
+  "faz.mutabakat": "Eşleştirme ve tahakkuk",
+  "faz.analiz": "Analiz",
+  "faz.onay": "Onay",
+  "kapanis.alt": "Rakamlar ve liste tuttuğunda dönemi kapatın. Yeniden açmak her zaman mümkündür ve her zaman kayda geçer.",
+  "kapanis.durum": "Dönem durumu",
+  "kapanis.kapat": "Ayı kapat",
+  "kapanis.ac": "Ayı yeniden aç",
+  "kapanis.incelemeyeAl": "İncelemeye al",
+  "kapanis.geriAcik": "Yeniden açığa çek",
+  "kapanis.kapatanKisi": "{tarih} tarihinde {kisi} kapattı",
+  "kapanis.acanKisi": "{tarih} tarihinde {kisi} yeniden açtı",
+  "kapanis.engel": "Kapatmadan önce",
+  "kapanis.engelYok": "Her şey yerinde. Dönem kapatılabilir.",
+  "kapanis.engelKritik": "{n} kritik iş tamamlanmadı",
+  "kapanis.engelGorev": "{n} iş hâlâ açık",
+  "kapanis.engelVeri": "{n} maliyet satırının rakamı yok",
+  "kapanis.engelSapma": "{n} satır hedef bandının dışında",
+  "kapanis.notu": "Kapanış notu",
+  "kapanis.notuIpucu": "İnceleyenin bilmesi gerekenler: tek seferlikler, devreden tahakkuklar, mutabık kalınan istisnalar.",
+  "kapanis.zorla": "Yine de kapat",
+  "kapanis.zorlaIpucu": "Engeller duruyor. Buna rağmen neden kapattığınızı yazın — kayda geçer.",
+  "kapanis.acmaNedeni": "Bu dönem neden yeniden açılıyor?",
+  "kapanis.yetkiYok": "Dönemi yalnızca yönetici kapatabilir ve açabilir.",
+  "kapanis.kapatildi": "Dönem kapatıldı",
+  "kapanis.acildi": "Dönem yeniden açıldı",
+  "kapanis.gunluk": "İşlem günlüğü",
+  "kapanis.gunlukAlt": "Her kapanış, açılış ve durum değişikliği, sırasıyla.",
+  "kapanis.imza": "Onay",
+  "kapanis.imzaAlt": "O anda seçili olan kullanıcının adına yazılır.",
+  "gunluk.kapandi": "Dönemi kapattı",
+  "gunluk.acildi": "Dönemi yeniden açtı",
+  "gunluk.inceleme": "Dönemi incelemeye aldı",
+  "gunluk.geriAcik": "Dönemi yeniden açığa çekti",
+  "gunluk.gorevEklendi": "İş ekledi: {ad}",
+  "gunluk.gorevSilindi": "İşi pasifleştirdi: {ad}",
+  "gunluk.gorevAtandi": "{ad} işini {kisi} kişisine verdi",
+  "gunluk.oncelikDegisti": "{ad} önceliğini {deger} yaptı",
+  "gunluk.gorevDurum": "{ad} işini {deger} işaretledi",
+  "gunluk.degerGirildi": "{ad} rakamlarını güncelledi",
+  "gunluk.sablonSifir": "İş listesini şablondan yeniledi",
+  "gunluk.kullaniciEklendi": "{ad} kullanıcısını ekledi",
+  "gunluk.hatEklendi": "{ad} maliyet satırını ekledi",
+  "gunluk.hatPasif": "{ad} maliyet satırını pasifleştirdi",
+  "gunluk.sablonDegisti": "Süreç şablonunu değiştirdi: {ad}",
+  "gunluk.engellendi": "{ad} işini engelli işaretledi",
+  "gunluk.engelKalkti": "{ad} işinin engelini kaldırdı",
+  "gunluk.acilisTasindi": "{ad} kapanış stoğunu {donem} açılışına taşıdı",
+  "gunluk.acilisTasindiHepsi": "{n} kapanış stoğunu {donem} açılışına taşıdı",
+  "kurulum.kullanicilar": "Kullanıcılar",
+  "kurulum.kullanicilarAlt": "Burada seçili olan kişi, her girişe yazılan addır. Bu ortak bir pano, güvenlik sınırı değil.",
+  "kurulum.kullaniciEkle": "Kullanıcı ekle",
+  "kurulum.adSoyad": "Ad soyad",
+  "kurulum.kod": "Kısa kod",
+  "kurulum.anaOtel": "Ana otel",
+  "kurulum.aktif": "Aktif",
+  "kurulum.oteller": "Oteller",
+  "kurulum.otellerAlt": "Otel kodu değişmez — veri yolları ve kayıt numaraları onu taşır. Yalnızca görünen ad ve aktiflik düzenlenir.",
+  "kurulum.otelAd": "Görünen ad",
+  "kurulum.otelSorumlusu": "Varsayılan sorumlu",
+  "kurulum.sablon": "Süreç şablonu",
+  "kurulum.sablonAlt": "Her yeni dönemin başlayacağı liste. Bir otele işaretlenen iş yalnızca o otelde açılır.",
+  "kurulum.sablonEkle": "Şablona iş ekle",
+  "kurulum.otelKapsami": "Oteller",
+  "kurulum.tumOteller": "İkisi",
+  "kurulum.sablonNot": "Şablonu değiştirmek başlamış dönemlere dokunmaz. Takip ekranındaki Şablondan yenile ile uygulanır.",
+  "kurulum.hatlar": "Maliyet satırları ve hedefler",
+  "kurulum.hatlarAlt": "Hedefler panodaki bantları belirler. Sektör ortalamasından değil, kendi bütçenizden girin.",
+  "kurulum.hatEkle": "Maliyet satırı ekle",
+  "kurulum.hatTip": "Tür",
+  "kurulum.tipOran": "Gelire oran (%)",
+  "kurulum.tipBirim": "Birim maliyet",
+  "kurulum.tipGirdi": "Doğrudan girilir",
+  "kurulum.tolerans": "Tolerans ±",
+  "kurulum.veri": "Veri dosyası",
+  "kurulum.veriAlt": "Kokpitin tamamı tek bir JSON dosyasıdır. Yedek için dışa aktarın, taşımak için içe alın.",
+  "kurulum.disaJson": "JSON dışa aktar",
+  "kurulum.iceJson": "JSON içe al",
+  "kurulum.iceUyari": "İçe alma bu panodaki her şeyin yerine geçer. Önce yedek alın.",
+  "kurulum.iceTamam": "Veri içe alındı",
+  "kurulum.iceHata": "Bu dosya bir kokpit dosyası değil",
+  "kurulum.sifirla": "Örnek veriye dön",
+  "kurulum.sifirlaSor": "Tüm veri başlangıç örneğiyle değiştirilsin mi? Bu geri alınamaz.",
+  "kurulum.olcutler": "Varsayılan hedefler nereden geliyor",
+  "disa.baslik": "Dışa aktarma",
+  "disa.pdf": "PDF paketi",
+  "disa.xlsx": "Excel çalışma kitabı",
+  "disa.csv": "CSV",
+  "disa.json": "JSON",
+  "disa.pano": "Panorama",
+  "disa.gorevListesi": "Kontrol listesi",
+  "disa.hazir": "Dosya hazır",
+  "disa.redd": "İndirme reddedildi",
+  "disa.csvYedek": "Burada Excel'e izin yok — CSV olarak indirildi",
+  "disa.hata": "Dışa aktarılamadı",
+  "hata.kayit": "Kaydedilemedi. Yazdıklarınız ekranda duruyor.",
+  "olcut.gida": "Tam hizmet otellerde gıda maliyeti genelde gıda gelirinin %28–35'i olur.",
+  "olcut.icecek": "İçecek maliyeti çoğunlukla %18–25 arasındadır; şarap, yüksek alkolden yüksek seyreder.",
+  "olcut.minibar": "4–5 kat minibar çarpanı maliyeti minibar gelirinin %20–25'ine oturtur.",
+  "olcut.personel": "Personel yemeği oran olarak değil, kuver başına maliyetle izlenir.",
+  "olcut.spa": "Spa perakendesi %35–55 brüt kârla çalışır; maliyet, perakende satışın kabaca %45–65'idir.",
+  "olcut.kpi": "Sözleşmeli harcama payı, alım fiyat sapması ve üçlü eşleşme oranı satınalmanın standart ölçütleridir."
+}
+};
+
+let aktifDil = "en";
+
+function t(anahtar, degerler) {
+  let metin = SOZLUK[aktifDil][anahtar] ?? SOZLUK.en[anahtar];
+  if (metin === undefined) return anahtar;
+  if (degerler) for (const [k, v] of Object.entries(degerler)) metin = metin.replaceAll(`{${k}}`, String(v));
+  return metin;
+}
+
+/** Veri içindeki iki dilli etiket. Arayüz metni değildir, sözlükte durmaz. */
+function ad(cokDilli) {
+  if (cokDilli == null) return "";
+  if (typeof cokDilli === "string") return cokDilli;
+  return cokDilli[aktifDil] ?? cokDilli.en ?? Object.values(cokDilli)[0] ?? "";
+}
+
+/* ================================================================== *
+ * 2. Varsayılan tanımlar — maliyet satırları, iş şablonu, kullanıcılar
+ * ================================================================== */
+
+const SEMA = 5;
+const PARA = "TRY";
+
+/* sorumlu: o oteldeki işlerin varsayılan sahibi. Şablonda kişi sabitlenmemiş
+   her iş bu kişiye açılır; Kurulum'dan değiştirilir. */
+const OTELLER = [
+  { kod: "BOSPHORUS", ad: { en: "Bosphorus", tr: "Bosphorus" }, sorumlu: "cihan", aktif: true },
+  { kod: "ISTANBUL",  ad: { en: "Sultanahmet", tr: "Sultanahmet" }, sorumlu: "fatih", aktif: true },
+];
+
+const KULLANICILAR = [
+  { kod: "ferit", ad: "Ferit", rol: "admin",     anaOtel: "BOSPHORUS", aktif: true },
+  { kod: "cihan", ad: "Cihan", rol: "kullanici", anaOtel: "BOSPHORUS", aktif: true },
+  { kod: "fatih", ad: "Fatih", rol: "kullanici", anaOtel: "ISTANBUL",  aktif: true },
+  { kod: "deniz", ad: "Deniz", rol: "kullanici", anaOtel: "ISTANBUL",  aktif: true },
+];
+
+/* tip: oran = gelire bölünür · birim = adede bölünür · girdi = elle yazılır
+   yon: dusuk = küçük olan iyidir (maliyet) · yuksek = büyük olan iyidir */
+const HATLAR = [
+  { kod: "FOOD",     grup: "fb",   tip: "oran",  hedef: 32, tolerans: 3, yon: "dusuk", olcut: "olcut.gida",
+    ad: { en: "Food", tr: "Gıda" } },
+  { kod: "BEER",     grup: "fb",   tip: "oran",  hedef: 24, tolerans: 3, yon: "dusuk", olcut: "olcut.icecek",
+    ad: { en: "Beer", tr: "Bira" } },
+  { kod: "WINE",     grup: "fb",   tip: "oran",  hedef: 32, tolerans: 3, yon: "dusuk", olcut: "olcut.icecek",
+    ad: { en: "Wine", tr: "Şarap" } },
+  { kod: "LIQUOR",   grup: "fb",   tip: "oran",  hedef: 18, tolerans: 3, yon: "dusuk", olcut: "olcut.icecek",
+    ad: { en: "Liquor & spirits", tr: "Yüksek alkol" } },
+  { kod: "NAB",      grup: "fb",   tip: "oran",  hedef: 15, tolerans: 3, yon: "dusuk",
+    ad: { en: "Soft drinks & other", tr: "Alkolsüz ve diğer" } },
+  { kod: "MINIBAR",  grup: "oda",  tip: "oran",  hedef: 24, tolerans: 4, yon: "dusuk", olcut: "olcut.minibar",
+    ad: { en: "Minibar", tr: "Minibar" } },
+  { kod: "GUEST",    grup: "oda",  tip: "birim", hedef: 62, tolerans: 8, yon: "dusuk",
+    ad: { en: "Guest supplies", tr: "Misafir malzemeleri" },
+    birimAd: { en: "TRY / occupied room", tr: "TRY / dolu oda" } },
+  { kod: "CLEAN",    grup: "oda",  tip: "birim", hedef: 34, tolerans: 6, yon: "dusuk",
+    ad: { en: "Cleaning supplies", tr: "Temizlik malzemeleri" },
+    birimAd: { en: "TRY / occupied room", tr: "TRY / dolu oda" } },
+  { kod: "STAFF",    grup: "diger", tip: "birim", hedef: 48, tolerans: 6, yon: "dusuk", olcut: "olcut.personel",
+    ad: { en: "Staff dining", tr: "Personel yemeği" },
+    birimAd: { en: "TRY / cover", tr: "TRY / kuver" } },
+  { kod: "SPA",      grup: "diger", tip: "oran",  hedef: 52, tolerans: 6, yon: "dusuk", olcut: "olcut.spa",
+    ad: { en: "Spa retail", tr: "Spa perakende" } },
+  { kod: "SOZLESME", grup: "kpi",  tip: "girdi", hedef: 75, tolerans: 5, yon: "yuksek", birim: "%", olcut: "olcut.kpi",
+    ad: { en: "Spend under contract", tr: "Sözleşmeli harcama" } },
+  { kod: "PPV",      grup: "kpi",  tip: "girdi", hedef: 1.5, tolerans: 1.5, yon: "dusuk", birim: "%", olcut: "olcut.kpi",
+    ad: { en: "Purchase price variance", tr: "Alım fiyat sapması" } },
+  { kod: "ESLESME",  grup: "kpi",  tip: "girdi", hedef: 95, tolerans: 4, yon: "yuksek", birim: "%", olcut: "olcut.kpi",
+    ad: { en: "Three-way match rate", tr: "Üçlü eşleşme oranı" } },
+  { kod: "TERMIN",   grup: "kpi",  tip: "girdi", hedef: 92, tolerans: 5, yon: "yuksek", birim: "%",
+    ad: { en: "On-time delivery", tr: "Zamanında teslim" } },
+  { kod: "TASARRUF", grup: "kpi",  tip: "girdi", hedef: 150000, tolerans: 30000, yon: "yuksek", birim: PARA,
+    ad: { en: "Savings realised", tr: "Gerçekleşen tasarruf" } },
+  { kod: "GRNI",     grup: "kpi",  tip: "girdi", hedef: 250000, tolerans: 100000, yon: "dusuk", birim: PARA,
+    ad: { en: "Goods received not invoiced", tr: "Faturalanmamış mal girişi" } },
+];
+
+const GRUPLAR = [
+  { kod: "fb",    anahtar: "deger.grupFB" },
+  { kod: "oda",   anahtar: "deger.grupOda" },
+  { kod: "diger", anahtar: "deger.grupDiger" },
+  { kod: "kpi",   anahtar: "deger.grupKpi" },
+];
+
+const FAZLAR = ["kesim", "sayim", "mutabakat", "analiz", "onay"];
+const ONCELIKLER = ["kritik", "yuksek", "normal", "dusuk"];
+const GOREV_DURUMLARI = ["bekliyor", "devam", "tamam"];
+
+const SABLON = [
+  { kod: "K1", faz: "kesim", oncelik: "yuksek", gun: 0,
+    ad: { en: "Notify suppliers of the delivery cut-off", tr: "Tedarikçilere teslim kesim tarihini bildir" } },
+  { kod: "K2", faz: "kesim", oncelik: "kritik", gun: 1,
+    ad: { en: "Enter every goods receipt note for the month", tr: "Ayın tüm mal kabul fişlerini sisteme gir" } },
+  { kod: "K3", faz: "kesim", oncelik: "kritik", gun: 1,
+    ad: { en: "Close the period for new purchase orders", tr: "Yeni satınalma siparişlerine dönemi kapat" } },
+  { kod: "K4", faz: "kesim", oncelik: "normal", gun: 1,
+    ad: { en: "Check no delivery is booked into the wrong month", tr: "Yanlış aya kaydedilmiş teslimat var mı bak" } },
+  { kod: "S1", faz: "sayim", oncelik: "kritik", gun: 2,
+    ad: { en: "Count main food store and kitchens", tr: "Ana gıda deposu ve mutfak sayımı" } },
+  { kod: "S2", faz: "sayim", oncelik: "kritik", gun: 2,
+    ad: { en: "Count bars: beer, wine, liquor", tr: "Bar sayımı: bira, şarap, yüksek alkol" } },
+  { kod: "S3", faz: "sayim", oncelik: "yuksek", gun: 2,
+    ad: { en: "Count minibars", tr: "Minibar sayımı" } },
+  { kod: "S4", faz: "sayim", oncelik: "normal", gun: 3,
+    ad: { en: "Count the spa retail shelf", tr: "Spa perakende rafı sayımı" } },
+  { kod: "S5", faz: "sayim", oncelik: "yuksek", gun: 3,
+    ad: { en: "Collect staff dining covers from HR", tr: "Personel yemeği kuver sayısını İK'dan al" } },
+  { kod: "S6", faz: "sayim", oncelik: "yuksek", gun: 3,
+    ad: { en: "Collect signed inter-outlet transfer forms", tr: "İmzalı üniteler arası transfer föylerini topla" } },
+  { kod: "S7", faz: "sayim", oncelik: "normal", gun: 3,
+    ad: { en: "Record spoilage, breakage and complimentary", tr: "Fire, kırılma ve ikramları kaydet" } },
+  { kod: "S8", faz: "sayim", oncelik: "yuksek", gun: 3,
+    ad: { en: "Get count sheets signed by the outlet manager", tr: "Sayım föylerini ünite müdürüne imzalat" } },
+  { kod: "M1", faz: "mutabakat", oncelik: "kritik", gun: 4,
+    ad: { en: "Three-way match: order, goods receipt, invoice", tr: "Üçlü eşleştirme: sipariş, mal kabul, fatura" } },
+  { kod: "M2", faz: "mutabakat", oncelik: "kritik", gun: 4,
+    ad: { en: "List goods received not invoiced for accrual", tr: "Faturalanmamış mal girişlerini tahakkuk için listele" } },
+  { kod: "M3", faz: "mutabakat", oncelik: "yuksek", gun: 4,
+    ad: { en: "Review purchase price variance against contract price", tr: "Alım fiyat sapmasını sözleşme fiyatıyla karşılaştır" } },
+  { kod: "M4", faz: "mutabakat", oncelik: "yuksek", gun: 5,
+    ad: { en: "Reconcile supplier statements", tr: "Tedarikçi ekstrelerini mutabık kıl" } },
+  { kod: "M5", faz: "mutabakat", oncelik: "normal", gun: 5,
+    ad: { en: "Chase missing credit notes", tr: "Eksik iade faturalarını takip et" } },
+  { kod: "M6", faz: "mutabakat", oncelik: "normal", gun: 5,
+    ad: { en: "Review open purchase orders and carry them over", tr: "Açık siparişleri gözden geçir ve devret" } },
+  { kod: "A1", faz: "analiz", oncelik: "kritik", gun: 5,
+    ad: { en: "Compare cost ratios with budget and prior month", tr: "Maliyet oranlarını bütçe ve önceki ayla karşılaştır" } },
+  { kod: "A2", faz: "analiz", oncelik: "yuksek", gun: 6,
+    ad: { en: "Explain every line outside its target band", tr: "Hedef bandı dışındaki her satırı gerekçelendir" } },
+  { kod: "A3", faz: "analiz", oncelik: "normal", gun: 6,
+    ad: { en: "Flag slow-moving and obsolete stock", tr: "Ağır hareket eden ve ölü stoğu işaretle" } },
+  { kod: "A4", faz: "analiz", oncelik: "normal", gun: 6,
+    ad: { en: "List contracts expiring within 60 days", tr: "60 gün içinde biten sözleşmeleri listele" } },
+  { kod: "A5", faz: "analiz", oncelik: "dusuk", gun: 6,
+    ad: { en: "Update the savings log", tr: "Tasarruf kaydını güncelle" } },
+  { kod: "O1", faz: "onay", oncelik: "kritik", gun: 6,
+    ad: { en: "Cost controller review", tr: "Maliyet kontrol incelemesi" } },
+  { kod: "O2", faz: "onay", oncelik: "kritik", gun: 7,
+    ad: { en: "F&B manager sign-off", tr: "Y&İ müdürü onayı" } },
+  { kod: "O3", faz: "onay", oncelik: "kritik", gun: 7,
+    ad: { en: "Purchasing manager sign-off", tr: "Satınalma müdürü onayı" } },
+  { kod: "O4", faz: "onay", oncelik: "yuksek", gun: 7,
+    ad: { en: "Export the closing pack and file it", tr: "Kapanış paketini dışa aktar ve dosyala" } },
+];
+
+const OLCUT_KAYNAK = [
+  { anahtar: "olcut.gida", kaynak: "HotStats / USALI F&B benchmarks",
+    url: "https://www.hotstats.com/hotel-industry-resources/food-beverage-department-and-operating-metrics" },
+  { anahtar: "olcut.spa", kaynak: "CBRE hotel spa department review",
+    url: "https://www.cbre.com/insights/articles/the-role-of-hotel-spa-departments" },
+  { anahtar: "olcut.kpi", kaynak: "CIPS procurement KPI model",
+    url: "https://www.cips.org/intelligence-hub/procurement/kpis/model" },
+];
+
+/* ================================================================== *
+ * 3. Dönem ve sayı yardımcıları
+ * ================================================================== */
+
+function buDonem() { return new Date().toISOString().slice(0, 7); }
+
+function donemKaydir(donem, adim) {
+  const [y, a] = donem.split("-").map(Number);
+  const toplam = y * 12 + (a - 1) + adim;
+  return `${Math.floor(toplam / 12)}-${String((toplam % 12) + 1).padStart(2, "0")}`;
+}
+
+function oncekiDonem(donem) { return donemKaydir(donem, -1); }
+
+function donemAdi(donem) {
+  const [y, a] = donem.split("-").map(Number);
+  const d = new Date(Date.UTC(y, a - 1, 1));
+  return d.toLocaleDateString(yerel(), { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+function donemKisa(donem) {
+  const [y, a] = donem.split("-").map(Number);
+  const d = new Date(Date.UTC(y, a - 1, 1));
+  return d.toLocaleDateString(yerel(), { month: "short", year: "2-digit", timeZone: "UTC" });
+}
+
+/** Ay sonundan n iş günü sonrası — terminler bu tarihe düşer. */
+function terminTarihi(donem, gun) {
+  const [y, a] = donem.split("-").map(Number);
+  const d = new Date(Date.UTC(y, a, 0)); /* ayın son günü */
+  let kalan = gun;
+  while (kalan > 0) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    if (d.getUTCDay() !== 0 && d.getUTCDay() !== 6) kalan--;
+  }
+  return d.toISOString().slice(0, 10);
+}
+
+const yerel = () => (aktifDil === "tr" ? "tr-TR" : "en-GB");
+
+function sayi(deger, basamak = 2) {
+  if (deger == null || !Number.isFinite(deger)) return "—";
+  return Number(deger).toLocaleString(yerel(), { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
+}
+
+function tutar(deger) { return sayi(deger, 0); }
+
+function yuzde(deger, basamak = 1) {
+  if (deger == null || !Number.isFinite(deger)) return "—";
+  return `${sayi(deger, basamak)}%`;
+}
+
+function imzali(deger, basamak = 1) {
+  if (deger == null || !Number.isFinite(deger)) return "—";
+  return (deger > 0 ? "+" : "") + sayi(deger, basamak);
+}
+
+function tarihYaz(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
+  return d.toLocaleDateString(yerel(), { day: "2-digit", month: "short", year: "numeric" });
+}
+
+function zamanYaz(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return d.toLocaleString(yerel(), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+function bugun() { return new Date().toISOString().slice(0, 10); }
+
+function simdi() { return new Date().toISOString(); }
+
+/* ================================================================== *
+ * 4. Başlangıç verisi
+ *
+ * Kokpit boş açılmaz: son altı dönem tutarlı örnek rakamlarla kurulur,
+ * böylece pano ve seyir grafiği ilk açılışta okunabilir. Örnek rakamlar
+ * zincirlidir — bir ayın kapanış envanteri, ertesi ayın açılışıdır.
+ * ================================================================== */
+
+const kopya = (x) => JSON.parse(JSON.stringify(x));
+
+/** Sabit tohumlu üreteç: örnek veri her açılışta aynı çıksın diye. */
+function uretec(anahtar) {
+  let s = 2166136261 >>> 0;
+  for (const harf of String(anahtar)) { s ^= harf.charCodeAt(0); s = Math.imul(s, 16777619) >>> 0; }
+  for (let i = 0; i < 6; i++) s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+  return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+function bosGiris() {
+  return { gelir: null, adet: null, acilis: null, alim: null, trGiris: null,
+           trCikis: null, kapanisEnv: null, kredi: null, deger: null, butce: null, not: "" };
+}
+
+/** Şablonun bu otele açılacak maddeleri. Kapsamı boş olan iş her oteldedir. */
+function sablonSuz(sablon, otelKodu) {
+  return sablon.filter((s) => s.aktif !== false && (!s.oteller || !s.oteller.length || s.oteller.includes(otelKodu)));
+}
+
+/** Otelin varsayılan sorumlusu; tanımsızsa ilk aktif kullanıcı. */
+function otelSorumlusu(otelKodu, kaynak) {
+  const kutu = kaynak || veri;
+  const otel = (kutu.oteller || []).find((o) => o.kod === otelKodu);
+  const kisiler = (kutu.kullanicilar || []).filter((k) => k.aktif !== false);
+  if (otel && otel.sorumlu && kisiler.some((k) => k.kod === otel.sorumlu)) return otel.sorumlu;
+  return kisiler.length ? kisiler[0].kod : null;
+}
+
+function gorevUret(donem, otelKodu, sablon, kaynak) {
+  const varsayilan = otelSorumlusu(otelKodu, kaynak);
+  return sablonSuz(sablon, otelKodu).map((s, i) => ({
+    id: `CLS-${otelKodu}-${donem.replace("-", "")}-${String(i + 1).padStart(4, "0")}`,
+    kod: s.kod, ad: kopya(s.ad), faz: s.faz, oncelik: s.oncelik, gun: s.gun,
+    sorumlu: s.sorumlu || varsayilan, durum: "bekliyor", not: "", aktif: true, engelli: false,
+    guncelleyen: null, guncelleme: null,
+  }));
+}
+
+function ornekDonemler() {
+  const donemler = {};
+  const kok = oncekiDonem(buDonem());
+  const olcek = { BOSPHORUS: 1, ISTANBUL: 0.72 };
+  const devir = {};
+
+  for (let i = 5; i >= 0; i--) {
+    const donem = donemKaydir(kok, -i);
+    for (const otel of OTELLER) {
+      const r = uretec(`${otel.kod}|${donem}`);
+      const k = olcek[otel.kod] || 1;
+      const kayit = {
+        otelKodu: otel.kod, donem, durum: i === 0 ? "acik" : "kapali",
+        degerler: {}, gorevler: gorevUret(donem, otel.kod, SABLON, { oteller: OTELLER, kullanicilar: KULLANICILAR }),
+        kapanis: {}, gunluk: [],
+      };
+
+      const gelirTabani = { FOOD: 4200000, BEER: 520000, WINE: 780000, LIQUOR: 640000,
+                            NAB: 310000, MINIBAR: 240000, SPA: 190000 };
+      const adetTabani  = { GUEST: 3600, CLEAN: 3600, STAFF: 5400 };
+
+      for (const hat of HATLAR) {
+        const g = bosGiris();
+        const sapma = (r() - 0.5) * 2 * (hat.tolerans || 2) * 0.85;
+
+        if (hat.tip === "oran") {
+          g.gelir = Math.round(gelirTabani[hat.kod] * k * (0.9 + r() * 0.2));
+          const oran = Math.max(4, hat.hedef + sapma);
+          const maliyet = Math.round((g.gelir * oran) / 100);
+          g.kapanisEnv = Math.round(maliyet * (0.22 + r() * 0.14));
+          g.acilis = devir[`${otel.kod}|${hat.kod}`] ?? Math.round(g.kapanisEnv * (0.92 + r() * 0.16));
+          g.trGiris = hat.grup === "fb" ? Math.round(maliyet * r() * 0.05) : 0;
+          g.trCikis = hat.grup === "fb" ? Math.round(maliyet * r() * 0.05) : 0;
+          g.kredi = hat.kod === "FOOD" ? Math.round(maliyet * (0.03 + r() * 0.02)) : 0;
+          g.alim = maliyet - g.acilis + g.kapanisEnv + g.kredi - g.trGiris + g.trCikis;
+          devir[`${otel.kod}|${hat.kod}`] = g.kapanisEnv;
+        } else if (hat.tip === "birim") {
+          g.adet = Math.round(adetTabani[hat.kod] * k * (0.92 + r() * 0.16));
+          const birim = Math.max(1, hat.hedef + sapma);
+          const maliyet = Math.round(g.adet * birim);
+          g.kapanisEnv = Math.round(maliyet * (0.18 + r() * 0.12));
+          g.acilis = devir[`${otel.kod}|${hat.kod}`] ?? Math.round(g.kapanisEnv * (0.9 + r() * 0.2));
+          g.trGiris = 0; g.trCikis = 0; g.kredi = 0;
+          g.alim = maliyet - g.acilis + g.kapanisEnv;
+          devir[`${otel.kod}|${hat.kod}`] = g.kapanisEnv;
+        } else {
+          const taban = hat.hedef + (hat.yon === "yuksek" ? -1 : 1) * Math.abs(sapma);
+          g.deger = hat.birim === PARA ? Math.round(taban * k * (0.92 + r() * 0.16))
+                                       : Math.round(Math.max(0, taban) * 10) / 10;
+        }
+        g.butce = hat.hedef;
+        kayit.degerler[hat.kod] = g;
+      }
+
+      if (i === 0) {
+        /* açık dönem: kesim ve sayım bitmiş, geri kalanı sürüyor */
+        for (const gorev of kayit.gorevler) {
+          if (gorev.faz === "kesim") gorev.durum = "tamam";
+          else if (gorev.faz === "sayim") gorev.durum = r() > 0.25 ? "tamam" : "devam";
+          else if (gorev.faz === "mutabakat") gorev.durum = r() > 0.6 ? "devam" : "bekliyor";
+          if (gorev.kod === "M5") { gorev.durum = "devam"; gorev.engelli = true; }
+          if (gorev.durum !== "bekliyor") { gorev.guncelleyen = gorev.sorumlu; gorev.guncelleme = simdi(); }
+        }
+        if (kayit.gorevler.some((x) => x.kod === "M5")) {
+          const m5 = kayit.gorevler.find((x) => x.kod === "M5");
+          m5.not = aktifDil === "tr" ? "İki iade faturası tedarikçide bekliyor."
+                                     : "Two credit notes still sitting with the supplier.";
+        }
+      } else {
+        for (const gorev of kayit.gorevler) {
+          gorev.durum = "tamam";
+          gorev.guncelleyen = gorev.sorumlu;
+          gorev.guncelleme = `${terminTarihi(donem, gorev.gun)}T09:00:00.000Z`;
+        }
+        kayit.kapanis = {
+          kapatan: "ferit", zaman: `${terminTarihi(donem, 7)}T15:30:00.000Z`,
+          notu: "", acan: null, acmaZamani: null, acmaNedeni: null,
+        };
+        kayit.gunluk = [{ zaman: kayit.kapanis.zaman, kullanici: "ferit", tur: "kapandi", metin: "" }];
+      }
+
+      donemler[`${otel.kod}|${donem}`] = kayit;
+    }
+  }
+  return donemler;
+}
+
+function tohumVeri() {
+  return {
+    sema: SEMA,
+    modul: "closing",
+    surum: "1.0",
+    paraBirimi: PARA,
+    kdvHaric: true,
+    guncelleme: simdi(),
+    oteller: kopya(OTELLER),
+    kullanicilar: kopya(KULLANICILAR),
+    hatlar: kopya(HATLAR),
+    sablon: kopya(SABLON),
+    donemler: ornekDonemler(),
+  };
+}
+
+/* ================================================================== *
+ * 5. Durum ve depolama
+ *
+ * Tek yazma kapısı: hiçbir çizim işlevi doğrudan localStorage'a ya da
+ * ağa dokunmaz; hepsi `degisti()` ve `kaydet()` üzerinden geçer.
+ * ================================================================== */
+
+const YEREL_ANAHTAR = "purchasing-suite.closing.v1";
+const UZAK_YOL = "data/closing/kokpit.json";
+const ARTIFACT_YOL = "data/kokpit.json";
+
+let veri = null;
+let kip = "yerel";              /* yerel | sunucu | artifact */
+let artifactApi = null;
+let kayitDurumu = "temiz";      /* temiz | bekliyor | kaydediliyor | tamam | hata */
+let sonKayit = null;
+let kayitZamanlayici = null;
+
+const durum = {
+  sekme: "pano",
+  otel: "BOSPHORUS",
+  donem: oncekiDonem(buDonem()),
+  kullanici: "ferit",
+  trendHat: "FOOD",
+  suzgec: { sorumlu: "*", oncelik: "*", durum: "*", faz: "*" },
+};
+
+function yerelOku() {
+  try {
+    const ham = localStorage.getItem(YEREL_ANAHTAR);
+    return ham ? JSON.parse(ham) : null;
+  } catch { return null; }
+}
+
+function yerelYaz() {
+  try { localStorage.setItem(YEREL_ANAHTAR, JSON.stringify(veri)); } catch { /* gizli sekme */ }
+}
+
+async function sunucuVarMi() {
+  try {
+    const y = await fetch("api/ping", { cache: "no-store" });
+    if (!y.ok) return false;
+    /* Gövdeye de bakılır: bilinmeyen yolu index.html ile karşılayan bir
+       barındırıcı sunucu sanılmamalı. */
+    const yanit = await y.json();
+    return !!yanit && yanit.durum === "hazir";
+  } catch { return false; }
+}
+
+async function uzaktanOku(yol) {
+  try {
+    const y = await fetch(kip === "sunucu" ? `api/file?path=${encodeURIComponent(yol)}` : yol, { cache: "no-store" });
+    if (!y.ok) return null;
+    return await y.json();
+  } catch { return null; }
+}
+
+/** İki kaydın hangisi yeni? Zaman damgası olmayan kayıp sayılır. */
+function yeniOlan(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return (a.guncelleme || "") >= (b.guncelleme || "") ? a : b;
+}
+
+/**
+ * İki kopyayı birleştirir. Ekipte herkes aynı dosyaya yazdığı için, geç
+ * kaydeden erken kaydedeni silmesin diye dönem kayıtları tek tek
+ * karşılaştırılır: her otel-dönem kutusunun yeni damgalısı kazanır.
+ * Master listeler (kullanıcı, otel, maliyet satırı, şablon) tek parçadır;
+ * onlarda dosya damgası yenisi kazanır.
+ */
+function birlestir(uzak, yerel) {
+  if (!gecerliVeri(uzak)) return yerel;
+  if (!gecerliVeri(yerel)) return uzak;
+
+  const uzakYeni = yeniOlan(uzak, yerel) === uzak;
+  const temel = kopya(uzakYeni ? uzak : yerel);
+  const eski = uzakYeni ? yerel : uzak;
+  temel.donemler = temel.donemler || {};
+
+  for (const [anahtar, kayit] of Object.entries(eski.donemler || {})) {
+    const mevcut = temel.donemler[anahtar];
+    if (!mevcut) { temel.donemler[anahtar] = kopya(kayit); continue; }
+    if ((kayit.guncelleme || "") > (mevcut.guncelleme || "")) temel.donemler[anahtar] = kopya(kayit);
+  }
+  return temel;
+}
+
+function gecerliVeri(x) {
+  return !!x && typeof x === "object" && x.modul === "closing" && !!x.donemler && !!x.hatlar;
+}
+
+/** Eski sürümden gelen dosyayı bu sürüme çevirir (CLAUDE.md 7.6). */
+function semaYukselt(x) {
+  if (!x) return x;
+  if (!x.sema) x.sema = SEMA;
+  if (!x.sablon) x.sablon = kopya(SABLON);
+  /* sema 3 -> 4: şablon işleri otel kapsamı taşıyabiliyor. Alanı olmayan
+     kayıt bütün otellere açılır, bu yüzden veri dönüştürmek gerekmez. */
+  for (const madde of x.sablon) if (madde.aktif === undefined) madde.aktif = true;
+
+  /* sema 4 -> 5: iş durumu üçe indi (başlamadı / sürüyor / tamam);
+     engellilik ayrı bir bayrak oldu ve otel varsayılan sorumlu taşıyor. */
+  if (x.sema < 5) {
+    for (const kayit of Object.values(x.donemler || {})) {
+      for (const gorev of kayit.gorevler || []) {
+        if (gorev.durum === "engelli") { gorev.durum = "devam"; gorev.engelli = true; }
+        if (gorev.engelli === undefined) gorev.engelli = false;
+      }
+    }
+    const ilkVarsayilan = { BOSPHORUS: "cihan", ISTANBUL: "fatih" };
+    for (const otel of x.oteller || []) {
+      if (otel.sorumlu) continue;
+      const aday = ilkVarsayilan[otel.kod];
+      otel.sorumlu = (x.kullanicilar || []).some((k) => k.kod === aday && k.aktif !== false)
+        ? aday
+        : ((x.kullanicilar || []).find((k) => k.aktif !== false) || {}).kod || null;
+    }
+  }
+  x.sema = SEMA;
+  for (const kayit of Object.values(x.donemler || {})) {
+    kayit.gunluk = kayit.gunluk || [];
+    kayit.kapanis = kayit.kapanis || {};
+    for (const gorev of kayit.gorevler || []) if (gorev.aktif === undefined) gorev.aktif = true;
+  }
+  return x;
+}
+
+async function depoBaslat() {
+  const yerelVeri = gecerliVeri(yerelOku()) ? yerelOku() : null;
+  let uzak = null;
+
+  if (await sunucuVarMi()) {
+    kip = "sunucu";
+    uzak = await uzaktanOku(UZAK_YOL);
+  } else {
+    uzak = await uzaktanOku(ARTIFACT_YOL);
+  }
+
+  const secilen = birlestir(gecerliVeri(uzak) ? uzak : null, yerelVeri);
+  veri = semaYukselt(secilen ? kopya(secilen) : tohumVeri());
+  if (!secilen) yerelYaz();
+
+  const ben = veri.kullanicilar.find((k) => k.kod === durum.kullanici) || veri.kullanicilar[0];
+  durum.kullanici = ben.kod;
+  durum.otel = ben.anaOtel || veri.oteller[0].kod;
+
+  /* Artifact yeteneği ilk çizimden sonra çözülür; geldiğinde paylaşımlı
+     kayıt açılır, gelmezse sayfa yerel kipte çalışmayı sürdürür. */
+  if (kip !== "sunucu" && window.claude && typeof window.claude.use === "function") {
+    window.claude.use("artifact").then((api) => {
+      if (!api) return;
+      artifactApi = api;
+      kip = "artifact";
+      ciz();
+    }).catch(() => {});
+  }
+}
+
+/** Her değişiklik buradan geçer: yerele yazar, uzağa kaydı planlar, çizer. */
+function degisti(yenidenCiz = true) {
+  veri.guncelleme = simdi();
+  yerelYaz();
+  kayitDurumu = "bekliyor";
+  clearTimeout(kayitZamanlayici);
+  kayitZamanlayici = setTimeout(() => kaydet(false), 6000);
+  if (yenidenCiz) ciz();
+}
+
+async function kaydet(elle = true) {
+  clearTimeout(kayitZamanlayici);
+  yerelYaz();
+
+  if (kip === "yerel") {
+    kayitDurumu = "tamam";
+    sonKayit = new Date();
+    if (elle) bildir(t("kayit.yerel"));
+    ciz();
+    return;
+  }
+
+  kayitDurumu = "kaydediliyor";
+  ciz();
+  try {
+    if (kip === "sunucu") {
+      const y = await fetch(`api/file?path=${encodeURIComponent(UZAK_YOL)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(veri, null, 1),
+      });
+      if (!y.ok) throw new Error(String(y.status));
+    } else if (artifactApi) {
+      await artifactApi.publish({ [ARTIFACT_YOL]: JSON.stringify(veri, null, 1) });
+    }
+    kayitDurumu = "tamam";
+    sonKayit = new Date();
+    if (elle) bildir(t("kayit.tamam", { saat: sonKayit.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" }) }));
+  } catch (e) {
+    /* çakışma rutindir: kazanan sürüm görünümü kendisi tazeler */
+    if (e && e.code === "conflict") {
+      /* Başkası önce kaydetti. Görünüm kazanan sürüme tazelenir; bizim
+         kopyamız yerelde durduğu için açılışta dönem bazında birleşir. */
+      kayitDurumu = "bekliyor";
+      bildir(t("kayit.cakisma"), true);
+      ciz();
+      return;
+    }
+    if (e && ["capability_disabled", "not_granted", "not_writer", "not_declared", "capability_removed"].includes(e.code)) {
+      kip = "yerel";
+      kayitDurumu = "tamam";
+      sonKayit = new Date();
+      bildir(t("kayit.yerel"));
+      ciz();
+      return;
+    }
+    console.warn("kaydedilemedi", e);
+    kayitDurumu = "hata";
+    if (elle) bildir(t("hata.kayit"), true);
+  }
+  ciz();
+}
+
+/* ================================================================== *
+ * 6. Hesap katmanı
+ * ================================================================== */
+
+function otelTanim(kod) { return veri.oteller.find((o) => o.kod === kod) || { kod, ad: kod }; }
+function hatTanim(kod) { return veri.hatlar.find((h) => h.kod === kod); }
+function kullaniciTanim(kod) { return veri.kullanicilar.find((k) => k.kod === kod); }
+function kullaniciAdi(kod) { const k = kullaniciTanim(kod); return k ? k.ad : (kod || "—"); }
+function benim() { return kullaniciTanim(durum.kullanici) || veri.kullanicilar[0]; }
+function adminMi() { return benim().rol === "admin"; }
+
+function donemAnahtar(otelKodu, donem) { return `${otelKodu}|${donem}`; }
+
+/** Dönem kaydını getirir; yoksa şablondan kurar. */
+function donemKaydi(otelKodu, donem, olustur = true) {
+  const anahtar = donemAnahtar(otelKodu, donem);
+  if (!veri.donemler[anahtar] && olustur) {
+    veri.donemler[anahtar] = {
+      otelKodu, donem, durum: "acik",
+      /* Açılış stoğu önceki dönemin kapanışıdır; dönem ilk kez açılırken
+         oradan gelir, sonradan değişirse acilisiTasi() günceller. */
+      degerler: Object.fromEntries(veri.hatlar.map((h) => {
+        const g = bosGiris();
+        const devir = oncekiKapanis(otelKodu, donem, h.kod);
+        if (devir != null) g.acilis = devir;
+        return [h.kod, g];
+      })),
+      gorevler: gorevUret(donem, otelKodu, veri.sablon),
+      kapanis: {}, gunluk: [],
+    };
+  }
+  return veri.donemler[anahtar] || null;
+}
+
+/** Önceki dönemin kapanış stoğu; o dönem hiç açılmadıysa null. */
+function oncekiKapanis(otelKodu, donem, hatKodu) {
+  const onceki = veri.donemler[donemAnahtar(otelKodu, oncekiDonem(donem))];
+  if (!onceki) return null;
+  const g = onceki.degerler[hatKodu];
+  return g && Number.isFinite(g.kapanisEnv) ? g.kapanisEnv : null;
+}
+
+/**
+ * Bir dönemin kapanış stoğunu ertesi dönemin açılışına yazar. Ertesi dönem
+ * henüz açılmadıysa iş yoktur: o kayıt kurulurken açılışını buradan alır.
+ * @returns {boolean} değer gerçekten değiştiyse true
+ */
+function acilisiTasi(otelKodu, donem, hatKodu, deger) {
+  const sonraki = veri.donemler[donemAnahtar(otelKodu, donemKaydir(donem, 1))];
+  if (!sonraki) return false;
+  if (!sonraki.degerler[hatKodu]) sonraki.degerler[hatKodu] = bosGiris();
+  const g = sonraki.degerler[hatKodu];
+  if (g.acilis === deger) return false;
+  g.acilis = deger;
+  damgala(sonraki);
+  return true;
+}
+
+function aktifKayit() { return donemKaydi(durum.otel, durum.donem); }
+function kapaliMi(kayit) { return (kayit || aktifKayit()).durum === "kapali"; }
+
+/**
+ * Dönem kaydına değişiklik damgası vurur. Ekip kipinde birleştirme buna
+ * bakar: aynı dosyanın iki kopyası karşılaştığında her dönem kaydının
+ * yenisi kazanır, tümü değil.
+ */
+function damgala(kayit) {
+  if (kayit) kayit.guncelleme = simdi();
+  return kayit;
+}
+
+function girdi(kayit, hatKodu) {
+  if (!kayit.degerler[hatKodu]) kayit.degerler[hatKodu] = bosGiris();
+  return kayit.degerler[hatKodu];
+}
+
+const s = (x) => (Number.isFinite(x) ? x : 0);
+
+/**
+ * Bir maliyet satırının sonucu.
+ * Maliyet = açılış + alım + transfer giriş − transfer çıkış − kapanış − krediler
+ */
+function hesapla(hat, g) {
+  if (!g) return { maliyet: null, sonuc: null, dolu: false };
+  if (hat.tip === "girdi") {
+    const dolu = Number.isFinite(g.deger);
+    return { maliyet: null, sonuc: dolu ? g.deger : null, dolu };
+  }
+  const dolu = [g.acilis, g.alim, g.kapanisEnv].some(Number.isFinite);
+  const maliyet = s(g.acilis) + s(g.alim) + s(g.trGiris) - s(g.trCikis) - s(g.kapanisEnv) - s(g.kredi);
+  if (hat.tip === "oran") {
+    const gecerli = dolu && Number.isFinite(g.gelir) && g.gelir > 0;
+    return { maliyet, sonuc: gecerli ? (maliyet / g.gelir) * 100 : null, dolu: gecerli };
+  }
+  const gecerli = dolu && Number.isFinite(g.adet) && g.adet > 0;
+  return { maliyet, sonuc: gecerli ? maliyet / g.adet : null, dolu: gecerli };
+}
+
+function hatSonuc(otelKodu, donem, hatKodu) {
+  const kayit = veri.donemler[donemAnahtar(otelKodu, donem)];
+  const hat = hatTanim(hatKodu);
+  if (!kayit || !hat) return { maliyet: null, sonuc: null, dolu: false };
+  return hesapla(hat, kayit.degerler[hatKodu]);
+}
+
+/** Hedef bandına göre durum: iyi | izle | kotu */
+function hatDurumu(hat, sonuc) {
+  if (!Number.isFinite(sonuc) || !Number.isFinite(hat.hedef)) return "yok";
+  const tol = hat.tolerans || 0;
+  if (hat.yon === "yuksek") {
+    if (sonuc >= hat.hedef) return "iyi";
+    return sonuc >= hat.hedef - tol ? "izle" : "kotu";
+  }
+  if (sonuc <= hat.hedef) return "iyi";
+  return sonuc <= hat.hedef + tol ? "izle" : "kotu";
+}
+
+/** Aylık değişim. Maliyet satırında artış kötüdür; yon:"yuksek" satırında iyi. */
+function aylikDegisim(otelKodu, donem, hatKodu) {
+  const simdiki = hatSonuc(otelKodu, donem, hatKodu).sonuc;
+  const evvel = hatSonuc(otelKodu, oncekiDonem(donem), hatKodu).sonuc;
+  if (!Number.isFinite(simdiki) || !Number.isFinite(evvel) || evvel === 0) return null;
+  const hat = hatTanim(hatKodu);
+  const fark = simdiki - evvel;
+  return { fark, oran: (fark / Math.abs(evvel)) * 100, iyiMi: hat.yon === "yuksek" ? fark > 0 : fark < 0 };
+}
+
+/** Birden çok satırı tek orana toplar (içecek toplamı, Y&İ toplamı). */
+function toplamOran(otelKodu, donem, kodlar) {
+  const kayit = veri.donemler[donemAnahtar(otelKodu, donem)];
+  if (!kayit) return { maliyet: null, gelir: null, sonuc: null };
+  let maliyet = 0, gelir = 0, dolu = false;
+  for (const kod of kodlar) {
+    const hat = hatTanim(kod);
+    if (!hat || hat.tip !== "oran") continue;
+    const g = kayit.degerler[kod];
+    const h = hesapla(hat, g);
+    if (!h.dolu) continue;
+    dolu = true;
+    maliyet += h.maliyet;
+    gelir += s(g.gelir);
+  }
+  return { maliyet, gelir, sonuc: dolu && gelir > 0 ? (maliyet / gelir) * 100 : null };
+}
+
+const ICECEK_KODLARI = ["BEER", "WINE", "LIQUOR", "NAB"];
+const FB_KODLARI = ["FOOD", ...ICECEK_KODLARI];
+
+function aktifHatlar() { return veri.hatlar.filter((h) => h.aktif !== false); }
+function aktifGorevler(kayit) { return (kayit.gorevler || []).filter((g) => g.aktif !== false); }
+
+function gorevOzeti(kayit) {
+  const liste = aktifGorevler(kayit);
+  const tamam = liste.filter((g) => g.durum === "tamam").length;
+  const kritikAcik = liste.filter((g) => g.oncelik === "kritik" && g.durum !== "tamam").length;
+  const engelli = liste.filter((g) => g.engelli && g.durum !== "tamam").length;
+  const gecikmis = liste.filter((g) => g.durum !== "tamam" && terminTarihi(kayit.donem, g.gun) < bugun()).length;
+  return { toplam: liste.length, tamam, kritikAcik, engelli, gecikmis,
+           oran: liste.length ? (tamam / liste.length) * 100 : 0 };
+}
+
+/** Dönem kapanmadan önce duran engeller. */
+function engeller(kayit) {
+  const liste = [];
+  const ozet = gorevOzeti(kayit);
+  if (ozet.kritikAcik) liste.push({ tur: "kritik", metin: t("kapanis.engelKritik", { n: ozet.kritikAcik }) });
+  const acik = ozet.toplam - ozet.tamam - ozet.kritikAcik;
+  if (acik > 0) liste.push({ tur: "gorev", metin: t("kapanis.engelGorev", { n: acik }) });
+  const eksik = aktifHatlar().filter((h) => !hesapla(h, kayit.degerler[h.kod]).dolu).length;
+  if (eksik) liste.push({ tur: "veri", metin: t("kapanis.engelVeri", { n: eksik }) });
+  const sapan = aktifHatlar().filter((h) => hatDurumu(h, hesapla(h, kayit.degerler[h.kod]).sonuc) === "kotu").length;
+  if (sapan) liste.push({ tur: "sapma", metin: t("kapanis.engelSapma", { n: sapan }) });
+  return liste;
+}
+
+function gunlukEkle(kayit, tur, degerler) {
+  damgala(kayit);
+  kayit.gunluk = kayit.gunluk || [];
+  kayit.gunluk.unshift({ zaman: simdi(), kullanici: durum.kullanici, tur, degerler: degerler || null });
+}
+
+function gunlukMetin(satir) {
+  return t(`gunluk.${satir.tur}`, satir.degerler || {});
+}
+
+/* ================================================================== *
+ * 7. Arayüz yardımcıları
+ * ================================================================== */
+
+function el(etiket, ozellik = {}, cocuklar = []) {
+  const d = document.createElement(etiket);
+  for (const [k, v] of Object.entries(ozellik)) {
+    if (v == null) continue;
+    /* aria-* her zaman yazılır: "true"/"false" değeri anlam taşır, boş dize
+       taşımaz — seçili sekme ve seçili düğme buna bakar. */
+    if (k.startsWith("aria-")) { d.setAttribute(k, String(v)); continue; }
+    if (v === false) continue;
+    if (k === "class") d.className = v;
+    else if (k === "text") d.textContent = v;
+    else if (k === "deger") d.value = v;
+    else if (k.startsWith("on")) d.addEventListener(k.slice(2).toLowerCase(), v);
+    else d.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of [].concat(cocuklar)) {
+    if (c == null || c === false) continue;
+    d.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return d;
+}
+
+function svgEl(etiket, ozellik = {}, cocuklar = []) {
+  const d = document.createElementNS("http://www.w3.org/2000/svg", etiket);
+  for (const [k, v] of Object.entries(ozellik)) if (v != null && v !== false) d.setAttribute(k, v);
+  for (const c of [].concat(cocuklar)) if (c) d.append(c);
+  return d;
+}
+
+function bildir(metin, kotu = false) {
+  document.querySelectorAll(".bildirim").forEach((x) => x.remove());
+  const d = el("div", { class: `bildirim${kotu ? " bildirim--kotu" : ""}`, text: metin });
+  document.body.append(d);
+  setTimeout(() => d.remove(), 2800);
+}
+
+function sec(deger, secenekler, degisti, ozellik = {}) {
+  const d = el("select", { ...ozellik, onchange: (e) => degisti(e.target.value) },
+    secenekler.map((o) => el("option", { value: o.deger, text: o.etiket, selected: String(o.deger) === String(deger) })));
+  return d;
+}
+
+/** Seçenek barı: açılır liste yerine yan yana duran, tek tıkla değişen düğmeler. */
+function secenekBar(deger, secenekler, degisti, secenek = {}) {
+  return el("div", { class: `secenek-bar${secenek.kucuk ? " secenek-bar--kucuk" : ""}`,
+    role: "group", "aria-label": secenek.etiket },
+    secenekler.map((o) => el("button", {
+      type: "button",
+      class: `secenek--${o.deger}`,
+      "aria-pressed": String(o.deger) === String(deger),
+      disabled: secenek.kilit,
+      title: o.ipucu || o.etiket,
+      text: o.etiket,
+      onclick: () => { if (String(o.deger) !== String(deger)) degisti(o.deger); },
+    })));
+}
+
+/**
+ * Yazılan sayıyı çözer. Hem "1.234.567,89" hem "1,234,567.89" hem düz
+ * "1234567.89" kabul edilir; hangi işaretin ondalık olduğuna seçili dile ve
+ * işaretlerin yerine bakarak karar verilir. Veriye her zaman nokta ondalıklı
+ * düz sayı yazılır (CLAUDE.md bölüm 6).
+ */
+function sayiCoz(metin) {
+  if (metin == null) return null;
+  /* Para birimi yapıştırması ("1.250,00 TL", "₺1.250") kabul edilir; geri
+     kalan harf kalıntısı sayı sayılmaz — "1e3" gibi bir yazım sessizce
+     başka bir sayıya dönüşmesin diye boş bırakılır. */
+  let s = String(metin).replace(/[\s\u00a0]/g, "").replace(/^[₺$€£]|TRY|TL|USD|EUR/gi, "");
+  if (/[^\d,.\-]/.test(s)) return null;
+  if (!s || s === "-") return null;
+
+  const ondalik = aktifDil === "tr" ? "," : ".";
+  const sonNokta = s.lastIndexOf("."), sonVirgul = s.lastIndexOf(",");
+
+  if (sonNokta > -1 && sonVirgul > -1) {
+    /* iki işaret birden varsa sondaki ondalıktır */
+    if (sonVirgul > sonNokta) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+  } else if (sonNokta > -1 || sonVirgul > -1) {
+    const isaret = sonNokta > -1 ? "." : ",";
+    const parca = s.split(isaret);
+    const ondalikMi = isaret === ondalik && parca.length === 2;
+    s = ondalikMi ? parca.join(".") : parca.join("");
+  }
+  const sayi = Number(s);
+  return Number.isFinite(sayi) ? sayi : null;
+}
+
+/** Kutuda görünen biçim: binlik ayraçlı, en çok `basamak` ondalık. */
+function sayiBicimle(deger, basamak = 2) {
+  if (!Number.isFinite(deger)) return "";
+  return deger.toLocaleString(yerel(), { minimumFractionDigits: 0, maximumFractionDigits: basamak });
+}
+
+/**
+ * Sayı kutusu. Okunurluk için binlik ayraçlı görünür; odaklanınca düz sayıya
+ * döner ki yazarken ayraçlarla uğraşılmasın.
+ */
+function sayiKutusu(deger, degisti, kilit, basamak = 2) {
+  const kutu = el("input", {
+    type: "text", class: "sayi-kutu", inputmode: "decimal", autocomplete: "off", spellcheck: "false",
+    deger: sayiBicimle(deger, basamak), disabled: kilit,
+    onfocus: (e) => {
+      e.target.value = Number.isFinite(deger)
+        ? String(deger).replace(".", aktifDil === "tr" ? "," : ".")
+        : "";
+      e.target.select();
+    },
+    onblur: (e) => { e.target.value = sayiBicimle(sayiCoz(e.target.value), basamak); },
+    onchange: (e) => {
+      /* Görünen basamağa yuvarlanır: dosyada ekranda yazmayan bir hane
+         kalmasın, kuruş farkı sonra rapora yansımasın. */
+      const cozulen = sayiCoz(e.target.value);
+      const kat = 10 ** basamak;
+      const sonuc = cozulen == null ? null : Math.round(cozulen * kat) / kat;
+      e.target.value = sayiBicimle(sonuc, basamak);
+      if (sonuc !== deger) degisti(sonuc);
+    },
+  });
+  return kutu;
+}
+
+/** Kayan pencere. alanlar: {ad, etiket, tip, secenekler, deger, zorunlu, ipucu} */
+function pencere(baslik, alanlar, kaydet, secenek = {}) {
+  const girisler = {};
+  const gov = el("div", { class: "pencere__gov" });
+
+  if (secenek.aciklama) gov.append(el("p", { class: "ipucu", text: secenek.aciklama }));
+  if (secenek.uyari) gov.append(secenek.uyari);
+
+  for (const a of alanlar) {
+    let giris;
+    if (a.tip === "select") {
+      giris = el("select", {}, a.secenekler.map((o) =>
+        el("option", { value: o.deger, text: o.etiket, selected: String(o.deger) === String(a.deger) })));
+    } else if (a.tip === "textarea") {
+      giris = el("textarea", { rows: a.satir || 3, deger: a.deger ?? "" });
+    } else if (a.tip === "checkbox") {
+      giris = el("input", { type: "checkbox", checked: !!a.deger, style: "width:17px;height:17px" });
+    } else {
+      giris = el("input", { type: a.tip || "text", deger: a.deger ?? "", step: a.adim });
+    }
+    girisler[a.ad] = giris;
+    gov.append(el("label", { class: "alan" }, [a.etiket, giris, a.ipucu ? el("span", { class: "ipucu", text: a.ipucu }) : null]));
+  }
+
+  const kapat = () => { perde.remove(); document.removeEventListener("keydown", esc); };
+  const esc = (e) => { if (e.key === "Escape") kapat(); };
+
+  const onayla = el("button", { class: "dugme dugme--ana", text: secenek.onayEtiket || t("ort.kaydet"), onclick: async () => {
+    const cikti = {};
+    for (const a of alanlar) {
+      const g = girisler[a.ad];
+      cikti[a.ad] = a.tip === "checkbox" ? g.checked : (a.tip === "number" ? (g.value === "" ? null : Number(g.value)) : g.value.trim());
+      if (a.zorunlu && !cikti[a.ad]) { g.focus(); bildir(t("ort.zorunlu"), true); return; }
+    }
+    onayla.disabled = true;
+    try { await kaydet(cikti); kapat(); }
+    catch (e) { console.error(e); onayla.disabled = false; bildir(t("hata.kayit"), true); }
+  }});
+
+  const perde = el("div", { class: "perde", onclick: (e) => { if (e.target === perde) kapat(); } }, [
+    el("div", { class: "pencere", role: "dialog", "aria-modal": "true" }, [
+      el("div", { class: "pencere__bas" }, [el("h2", { text: baslik }), el("div", { style: "flex:1" }),
+        el("button", { class: "dugme dugme--hayalet", text: "✕", "aria-label": t("ort.iptal"), onclick: kapat })]),
+      gov,
+      el("div", { class: "pencere__ayak" }, [
+        el("button", { class: "dugme", text: t("ort.iptal"), onclick: kapat }),
+        onayla,
+      ]),
+    ]),
+  ]);
+
+  document.addEventListener("keydown", esc);
+  document.body.append(perde);
+  const ilk = Object.values(girisler)[0];
+  if (ilk) ilk.focus();
+}
+
+function onayPenceresi(baslik, soru, onay) {
+  pencere(baslik, [], async () => onay(), { aciklama: soru, onayEtiket: baslik });
+}
+
+/* ================================================================== *
+ * 8. Grafikler
+ *
+ * İki seri vardır: Bosphorus ve Sultanahmet. Renk oteli izler, sırayı
+ * değil — süzgeç seri sayısını değiştirse de renkler yerinde kalır.
+ * ================================================================== */
+
+const SERI_RENK = { BOSPHORUS: "var(--seri-1)", ISTANBUL: "var(--seri-2)" };
+const DURUM_RENK = { iyi: "var(--iyi)", izle: "var(--uyari)", kotu: "var(--kritik)", yok: "var(--cizgi-koyu)" };
+
+function birimEtiketi(hat) {
+  if (hat.tip === "oran") return "%";
+  if (hat.tip === "girdi") return hat.birim || "";
+  return ad(hat.birimAd) || PARA;
+}
+
+function sonucYaz(hat, deger) {
+  if (!Number.isFinite(deger)) return "—";
+  if (hat.tip === "oran") return yuzde(deger);
+  if (hat.tip === "girdi") return hat.birim === "%" ? yuzde(deger) : tutar(deger);
+  return sayi(deger, 1);
+}
+
+/** Hedefe karşı yatay çubuk listesi. Renk durumu taşır, yazı da söyler. */
+function hedefGrafigi(kayit) {
+  const hatlar = aktifHatlar().filter((h) => h.grup !== "kpi");
+  const satirlar = hatlar.map((h) => {
+    const hesap = hesapla(h, kayit.degerler[h.kod]);
+    return { hat: h, sonuc: hesap.sonuc, durum: hatDurumu(h, hesap.sonuc) };
+  });
+  /* Satırların birimi farklı (% ve TRY/adet); ortak bir eksen yanıltırdı.
+     Bu yüzden çubuk mutlak değeri değil, kendi hedefinden sapmayı gösterir:
+     hedef ortadadır, sağa taşan satır hedefin üstündedir. */
+  const YARICAP = 46;     /* yarım genişlik */
+  const TAM_SAPMA = 0.2;  /* hedeften %20 sapma çubuğu uca dayar */
+  const gov = el("div", { style: "display:flex;flex-direction:column;gap:9px" });
+  for (const satir of satirlar) {
+    const oran = Number.isFinite(satir.sonuc) && satir.hat.hedef ? satir.sonuc / satir.hat.hedef : null;
+    const sapma = oran == null ? null : Math.max(-1, Math.min(1, (oran - 1) / TAM_SAPMA));
+    const genislik = sapma == null ? 0 : Math.abs(sapma) * YARICAP;
+    const basla = sapma == null ? 50 : (sapma < 0 ? 50 - genislik : 50);
+    gov.append(el("div", { style: "display:grid;grid-template-columns:150px 1fr 96px;gap:10px;align-items:center" }, [
+      el("span", { style: "font-size:12.5px", text: ad(satir.hat.ad) }),
+      el("div", { style: "position:relative;height:16px;background:var(--yuzey-3);border-radius:3px",
+        title: `${t("ort.hedef")} ${sonucYaz(satir.hat, satir.hat.hedef)}` }, [
+        sapma == null ? null : el("div", { style: `position:absolute;left:${basla}%;top:0;bottom:0;width:${genislik}%;background:${DURUM_RENK[satir.durum]};border-radius:2px;min-width:3px` }),
+        el("div", { style: "position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--murekkep-2)" }),
+      ]),
+      el("span", { class: "sayi", style: `font-size:12.5px;font-weight:600;text-align:right;color:${satir.durum === "kotu" ? "var(--kritik-yazi)" : "inherit"}`,
+        text: sonucYaz(satir.hat, satir.sonuc) }),
+    ]));
+  }
+  gov.append(el("div", { class: "gosterge", style: "margin-top:4px" }, [
+    el("span", {}, [el("i", { style: "background:var(--iyi)" }), t("pano.bantIyi")]),
+    el("span", {}, [el("i", { style: "background:var(--uyari)" }), t("pano.bantIzle")]),
+    el("span", {}, [el("i", { style: "background:var(--kritik)" }), t("pano.bantKotu")]),
+    el("span", {}, [el("i", { style: "background:var(--murekkep-2);width:2px;height:12px;border-radius:0" }), t("ort.hedef")]),
+  ]));
+  return gov;
+}
+
+/** Altı dönemlik seyir — iki otel, hedef çizgisi, imleç ipucu. */
+function seyirGrafigi(hatKodu) {
+  const hat = hatTanim(hatKodu);
+  const donemler = [];
+  for (let i = 5; i >= 0; i--) donemler.push(donemKaydir(durum.donem, -i));
+
+  const seriler = veri.oteller.filter((o) => o.aktif !== false).map((o) => ({
+    otel: o,
+    noktalar: donemler.map((d) => hatSonuc(o.kod, d, hatKodu).sonuc),
+  }));
+
+  const tumDegerler = seriler.flatMap((x) => x.noktalar).filter(Number.isFinite);
+  if (!tumDegerler.length) return el("div", { class: "bos" }, [el("strong", { text: t("ort.veriYok") })]);
+
+  if (Number.isFinite(hat.hedef)) tumDegerler.push(hat.hedef);
+  const enAz = Math.min(...tumDegerler), enCok = Math.max(...tumDegerler);
+  const pay = (enCok - enAz || Math.abs(enCok) * 0.2 || 1) * 0.25;
+  const alt = enAz - pay, ust = enCok + pay;
+
+  const G = 720, Y = 210, solBosluk = 46, sagBosluk = 14, ustBosluk = 12, altBosluk = 26;
+  const x = (i) => solBosluk + (i * (G - solBosluk - sagBosluk)) / (donemler.length - 1);
+  const yEksen = (v) => ustBosluk + ((ust - v) / (ust - alt)) * (Y - ustBosluk - altBosluk);
+
+  const svg = svgEl("svg", { class: "grafik", viewBox: `0 0 ${G} ${Y}`, role: "img",
+    "aria-label": `${ad(hat.ad)} — ${donemKisa(donemler[0])} → ${donemKisa(donemler[5])}` });
+
+  for (let i = 0; i <= 3; i++) {
+    const v = alt + ((ust - alt) * i) / 3;
+    svg.append(svgEl("line", { class: "izgara", x1: solBosluk, x2: G - sagBosluk, y1: yEksen(v), y2: yEksen(v) }));
+    svg.append(svgEl("text", { x: solBosluk - 8, y: yEksen(v) + 3.5, "text-anchor": "end" }, [document.createTextNode(sayi(v, hat.tip === "birim" ? 0 : 1))]));
+  }
+  donemler.forEach((d, i) => {
+    svg.append(svgEl("text", { x: x(i), y: Y - 8, "text-anchor": "middle" }, [document.createTextNode(donemKisa(d))]));
+  });
+
+  if (Number.isFinite(hat.hedef) && hat.hedef >= alt && hat.hedef <= ust) {
+    svg.append(svgEl("line", { class: "hedef", x1: solBosluk, x2: G - sagBosluk, y1: yEksen(hat.hedef), y2: yEksen(hat.hedef) }));
+  }
+
+  for (const seri of seriler) {
+    const renk = SERI_RENK[seri.otel.kod] || "var(--seri-1)";
+    const parcalar = [];
+    let acik = false;
+    seri.noktalar.forEach((v, i) => {
+      if (!Number.isFinite(v)) { acik = false; return; }
+      parcalar.push(`${acik ? "L" : "M"}${x(i)},${yEksen(v)}`);
+      acik = true;
+    });
+    if (parcalar.length) svg.append(svgEl("path", { d: parcalar.join(" "), fill: "none", stroke: renk, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    seri.noktalar.forEach((v, i) => {
+      if (!Number.isFinite(v)) return;
+      const son = i === seri.noktalar.length - 1;
+      svg.append(svgEl("circle", { cx: x(i), cy: yEksen(v), r: son ? 5 : 3.4, fill: renk, stroke: "var(--yuzey)", "stroke-width": 2 }));
+    });
+    const sonIndeks = [...seri.noktalar].reverse().findIndex(Number.isFinite);
+    if (sonIndeks !== -1) {
+      const i = seri.noktalar.length - 1 - sonIndeks;
+      const kaydir = seriler.indexOf(seri) === 0 ? -10 : 16;
+      svg.append(svgEl("text", { x: x(i) - 6, y: yEksen(seri.noktalar[i]) + kaydir, "text-anchor": "end", fill: renk,
+        style: "font-weight:600;font-size:10.5px" }, [document.createTextNode(ad(seri.otel.ad))]));
+    }
+  }
+
+  const ipucu = el("div", { style: "position:absolute;pointer-events:none;opacity:0;background:var(--yuzey);border:1px solid var(--cizgi-koyu);border-radius:6px;padding:7px 9px;font-size:12px;box-shadow:var(--golge);z-index:5;white-space:nowrap" });
+  const kap = el("div", { style: "position:relative" }, [svg, ipucu]);
+
+  donemler.forEach((d, i) => {
+    const alan = svgEl("rect", {
+      x: x(i) - (G - solBosluk - sagBosluk) / (donemler.length - 1) / 2, y: 0,
+      width: (G - solBosluk - sagBosluk) / (donemler.length - 1), height: Y - altBosluk + 6,
+      fill: "transparent",
+    });
+    alan.addEventListener("mouseenter", () => {
+      ipucu.replaceChildren(
+        el("div", { style: "font-weight:600;margin-bottom:3px", text: donemAdi(d) }),
+        ...seriler.map((seri) => el("div", { style: "display:flex;gap:6px;align-items:center" }, [
+          el("i", { style: `width:8px;height:8px;border-radius:2px;background:${SERI_RENK[seri.otel.kod]};display:block` }),
+          el("span", { text: ad(seri.otel.ad) }),
+          el("strong", { class: "sayi", style: "margin-left:auto", text: sonucYaz(hat, seri.noktalar[i]) }),
+        ]))
+      );
+      ipucu.style.opacity = "1";
+      ipucu.style.left = `${Math.min(84, (x(i) / G) * 100)}%`;
+      ipucu.style.top = "4px";
+    });
+    alan.addEventListener("mouseleave", () => { ipucu.style.opacity = "0"; });
+    svg.append(alan);
+  });
+
+  return kap;
+}
+
+/** Kapanış ilerlemesi halkası. */
+function ilerlemeHalkasi(oran, boy = 92) {
+  const r = (boy - 12) / 2, cevre = 2 * Math.PI * r;
+  const svg = svgEl("svg", { width: boy, height: boy, viewBox: `0 0 ${boy} ${boy}`, role: "img",
+    "aria-label": yuzde(oran, 0) });
+  svg.append(svgEl("circle", { cx: boy / 2, cy: boy / 2, r, fill: "none", stroke: "var(--yuzey-3)", "stroke-width": 8 }));
+  svg.append(svgEl("circle", { cx: boy / 2, cy: boy / 2, r, fill: "none",
+    stroke: oran >= 100 ? "var(--iyi)" : "var(--vurgu)", "stroke-width": 8, "stroke-linecap": "round",
+    "stroke-dasharray": `${(cevre * Math.min(oran, 100)) / 100} ${cevre}`,
+    transform: `rotate(-90 ${boy / 2} ${boy / 2})` }));
+  return el("div", { class: "halka", style: `width:${boy}px;height:${boy}px` }, [
+    svg, el("span", { class: "halka__yazi", text: `${Math.round(oran)}%` }),
+  ]);
+}
+
+/** Öncelik dağılımı: tek şerit, altında adlı sayaçlar. */
+function oncelikSeridi(gorevler) {
+  const acik = gorevler.filter((g) => g.durum !== "tamam");
+  const sayimlar = ONCELIKLER.map((o) => ({ o, n: acik.filter((g) => g.oncelik === o).length }));
+  const toplam = acik.length || 1;
+  const renk = { kritik: "var(--kritik)", yuksek: "var(--ciddi)", normal: "var(--seri-1)", dusuk: "var(--murekkep-3)" };
+
+  return el("div", { style: "display:flex;flex-direction:column;gap:9px" }, [
+    el("div", { class: "serit" }, sayimlar.filter((x) => x.n).map((x) =>
+      el("span", { style: `width:${(x.n / toplam) * 100}%;background:${renk[x.o]}` }))),
+    el("div", { style: "display:flex;gap:14px;flex-wrap:wrap" }, sayimlar.map((x) =>
+      el("span", { class: `oncelik oncelik--${x.o}` }, [
+        el("i", { class: "oncelik__im" }),
+        el("span", { style: "font-weight:400;color:var(--murekkep-2)", text: t(`oncelik.${x.o}`) }),
+        el("strong", { class: "sayi", text: String(x.n) }),
+      ]))),
+  ]);
+}
+
+/* ================================================================== *
+ * 9. Üst kumanda ve sekmeler
+ * ================================================================== */
+
+const SEKMELER = [
+  { kod: "pano", anahtar: "nav.pano" },
+  { kod: "deger", anahtar: "nav.deger" },
+  { kod: "gorev", anahtar: "nav.gorev" },
+  { kod: "kapanis", anahtar: "nav.kapanis" },
+  { kod: "kurulum", anahtar: "nav.kurulum" },
+];
+
+function kumandaCiz() {
+  const kayit = aktifKayit();
+
+  const otelSecici = el("div", { class: "segment", role: "group", "aria-label": t("ort.otel") },
+    veri.oteller.filter((o) => o.aktif !== false).map((o) =>
+      el("button", { text: ad(o.ad), "aria-pressed": durum.otel === o.kod,
+        onclick: () => { durum.otel = o.kod; ciz(); } })));
+
+  const donemSecici = el("div", { class: "donem" }, [
+    el("button", { text: "‹", "aria-label": t("ort.onceki"), onclick: () => { durum.donem = donemKaydir(durum.donem, -1); ciz(); } }),
+    el("span", { class: "donem__ad", text: donemAdi(durum.donem) }),
+    el("button", { text: "›", "aria-label": t("ort.donem"), onclick: () => { durum.donem = donemKaydir(durum.donem, 1); ciz(); } }),
+  ]);
+
+  const dilSecici = el("div", { class: "segment", role: "group", "aria-label": t("ort.dil") },
+    [["en", "EN"], ["tr", "TR"]].map(([kod, etiket]) =>
+      el("button", { text: etiket, "aria-pressed": aktifDil === kod, onclick: () => dilSec(kod) })));
+
+  const kayitEtiket = {
+    temiz: kip === "yerel" ? t("kayit.yerel") : (kip === "sunucu" ? t("kayit.sunucu") : t("kayit.paylasimli")),
+    bekliyor: t("kayit.bekliyor"),
+    kaydediliyor: t("kayit.kaydediliyor"),
+    tamam: sonKayit
+      ? t(kip === "yerel" ? "kayit.yerelSaat" : "kayit.tamam",
+          { saat: sonKayit.toLocaleTimeString(yerel(), { hour: "2-digit", minute: "2-digit" }) })
+      : t("ort.kaydet"),
+    hata: t("kayit.hata"),
+  }[kayitDurumu];
+
+  const kayitSinif = { temiz: "kayit--tamam", bekliyor: "kayit--bekliyor", kaydediliyor: "kayit--bekliyor",
+                       tamam: "kayit--tamam", hata: "kayit--bekliyor" }[kayitDurumu];
+  /* Yalnızca bu cihaza yazıldıysa yeşil değil mavi: paylaşıldı sanılmasın. */
+  const kayitKipSinif = kip === "yerel" && (kayitDurumu === "tamam" || kayitDurumu === "temiz") ? "kayit--yerel" : kayitSinif;
+
+  return el("header", { class: "kumanda" }, [
+    el("div", { class: "marka" }, [
+      el("div", { class: "marka__im", text: "CC" }),
+      el("div", { class: "marka__ad" }, [
+        el("h1", { text: t("app.ad") }),
+        el("div", { class: "marka__alt", text: t("app.alt") }),
+      ]),
+    ]),
+    otelSecici,
+    donemSecici,
+    el("span", { class: `rozet rozet--${kayit.durum}` }, [el("i", { class: "rozet__nokta" }), t(`durum.${kayit.durum}`)]),
+    el("div", { class: "kumanda__bosluk" }),
+    dilSecici,
+    sec(durum.kullanici, veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
+      (v) => { durum.kullanici = v; ciz(); }, { "aria-label": t("ort.kullanici") }),
+    el("span", { class: `kayit ${kayitKipSinif}`, title: t("kayit.otomatik") }, [el("i", { class: "kayit__nokta" }), kayitEtiket]),
+    el("button", { class: "dugme dugme--ana", text: t("ort.kaydet"),
+      disabled: kayitDurumu === "kaydediliyor", onclick: () => kaydet(true) }),
+  ]);
+}
+
+function sekmelerCiz() {
+  const kayit = aktifKayit();
+  const ozet = gorevOzeti(kayit);
+  const sayaclar = { gorev: `${ozet.tamam}/${ozet.toplam}` };
+
+  return el("nav", { class: "sekmeler", role: "tablist" }, SEKMELER.map((sekme) =>
+    el("button", { role: "tab", "aria-selected": durum.sekme === sekme.kod,
+      onclick: () => { durum.sekme = sekme.kod; ciz(); window.scrollTo({ top: 0 }); } }, [
+      t(sekme.anahtar),
+      sayaclar[sekme.kod] ? el("span", { class: "sayac mono", text: sayaclar[sekme.kod] }) : null,
+    ])));
+}
+
+function dilSec(kod) {
+  aktifDil = kod;
+  document.documentElement.lang = kod;
+  ciz();
+}
+
+/* ================================================================== *
+ * 10. Panorama
+ * ================================================================== */
+
+function deltaCiz(degisim, basamak = 1) {
+  if (!degisim) return el("span", { class: "delta delta--duz", text: "—" });
+  const sinif = Math.abs(degisim.fark) < 0.05 ? "duz" : (degisim.iyiMi ? "iyi" : "kotu");
+  const ok = Math.abs(degisim.fark) < 0.05 ? "→" : (degisim.fark > 0 ? "▲" : "▼");
+  return el("span", { class: `delta delta--${sinif}`, text: `${ok} ${imzali(degisim.fark, basamak)}` });
+}
+
+function kutuCiz(secenek) {
+  return el("div", { class: "kutu" }, [
+    el("div", { class: "kutu__ust" }, [el("span", { class: "kutu__ad", text: secenek.ad })]),
+    el("div", { class: "kutu__deger" }, [secenek.deger, secenek.birim ? el("small", { text: secenek.birim }) : null]),
+    el("div", { class: "kutu__alt" }, [...(secenek.alt || []), secenek.rozet || null]),
+  ]);
+}
+
+function hatKutusu(hatKodu, baslikAnahtar) {
+  const hat = hatTanim(hatKodu);
+  if (!hat) return null;
+  const hesap = hatSonuc(durum.otel, durum.donem, hatKodu);
+  const hDurum = hatDurumu(hat, hesap.sonuc);
+  const degisim = aylikDegisim(durum.otel, durum.donem, hatKodu);
+  const g = aktifKayit().degerler[hatKodu] || {};
+
+  return kutuCiz({
+    ad: baslikAnahtar ? t(baslikAnahtar) : ad(hat.ad),
+    deger: Number.isFinite(hesap.sonuc) ? sayi(hesap.sonuc, hat.tip === "birim" ? 0 : 1) : "—",
+    birim: birimEtiketi(hat),
+    rozet: el("span", { class: `rozet ${hDurum === "iyi" ? "rozet--kapali" : hDurum === "izle" ? "rozet--inceleme" : hDurum === "kotu" ? "rozet--kritik" : "rozet--sessiz"}`,
+      text: `${t("ort.hedef")} ${sonucYaz(hat, hat.hedef)}` }),
+    alt: [
+      deltaCiz(degisim, hat.tip === "birim" ? 0 : 1),
+      el("span", { text: t("ort.onceki") }),
+      Number.isFinite(g.butce) && Number.isFinite(hesap.sonuc)
+        ? el("span", { class: "sayi", text: `${sonucYaz(hat, g.butce)} ${t("pano.sapmaButce")}` }) : null,
+    ],
+  });
+}
+
+function panoCiz() {
+  const kayit = aktifKayit();
+  const ozet = gorevOzeti(kayit);
+  const fb = toplamOran(durum.otel, durum.donem, FB_KODLARI);
+  const fbOnce = toplamOran(durum.otel, oncekiDonem(durum.donem), FB_KODLARI);
+  const icecek = toplamOran(durum.otel, durum.donem, ICECEK_KODLARI);
+  const icecekOnce = toplamOran(durum.otel, oncekiDonem(durum.donem), ICECEK_KODLARI);
+
+  const fbDegisim = Number.isFinite(fb.sonuc) && Number.isFinite(fbOnce.sonuc)
+    ? { fark: fb.sonuc - fbOnce.sonuc, iyiMi: fb.sonuc < fbOnce.sonuc } : null;
+  const icecekDegisim = Number.isFinite(icecek.sonuc) && Number.isFinite(icecekOnce.sonuc)
+    ? { fark: icecek.sonuc - icecekOnce.sonuc, iyiMi: icecek.sonuc < icecekOnce.sonuc } : null;
+
+  const eksik = aktifHatlar().filter((h) => !hesapla(h, kayit.degerler[h.kod]).dolu).length;
+
+  const kutular = el("div", { class: "izgara-3" }, [
+    el("div", { class: "kutu" }, [
+      el("div", { class: "kutu__ust" }, [el("span", { class: "kutu__ad", text: t("pano.ilerleme") })]),
+      el("div", { style: "display:flex;align-items:center;gap:14px" }, [
+        ilerlemeHalkasi(ozet.oran, 84),
+        el("div", { style: "display:flex;flex-direction:column;gap:3px" }, [
+          el("span", { style: "font-size:12.5px", text: t("pano.gorevTamam", { tamam: ozet.tamam, toplam: ozet.toplam }) }),
+          ozet.kritikAcik ? el("span", { class: "delta delta--kotu", text: t("pano.acikKritik", { n: ozet.kritikAcik }) })
+                          : el("span", { class: "delta delta--iyi", text: t("kapanis.engelYok") }),
+          ozet.gecikmis ? el("span", { class: "delta delta--kotu", text: t("pano.gecikmis", { n: ozet.gecikmis }) }) : null,
+        ]),
+      ]),
+    ]),
+    kutuCiz({
+      ad: t("pano.fbMaliyet"),
+      deger: Number.isFinite(fb.sonuc) ? sayi(fb.sonuc, 1) : "—", birim: "%",
+      alt: [deltaCiz(fbDegisim), el("span", { text: t("ort.onceki") })],
+    }),
+    hatKutusu("FOOD", "pano.gidaMaliyet"),
+    kutuCiz({
+      ad: t("pano.icecekMaliyet"),
+      deger: Number.isFinite(icecek.sonuc) ? sayi(icecek.sonuc, 1) : "—", birim: "%",
+      alt: [deltaCiz(icecekDegisim), el("span", { text: t("ort.onceki") })],
+    }),
+    hatKutusu("MINIBAR"),
+    hatKutusu("STAFF"),
+    hatKutusu("SPA"),
+    hatKutusu("SOZLESME"),
+  ]);
+
+  /* ---- dikkat isteyenler ---- */
+  const uyarilar = [];
+  for (const hat of aktifHatlar()) {
+    const hesap = hesapla(hat, kayit.degerler[hat.kod]);
+    if (hatDurumu(hat, hesap.sonuc) === "kotu") {
+      uyarilar.push({ tur: "hat", metin: `${ad(hat.ad)} — ${sonucYaz(hat, hesap.sonuc)} (${t("ort.hedef")} ${sonucYaz(hat, hat.hedef)})` });
+    }
+  }
+  for (const gorev of aktifGorevler(kayit)) {
+    if (gorev.engelli && gorev.durum !== "tamam") uyarilar.push({ tur: "engel", metin: `${ad(gorev.ad)} — ${kullaniciAdi(gorev.sorumlu)}` });
+    else if (gorev.durum !== "tamam" && terminTarihi(kayit.donem, gorev.gun) < bugun())
+      uyarilar.push({ tur: "gecikme", metin: `${ad(gorev.ad)} — ${tarihYaz(terminTarihi(kayit.donem, gorev.gun))}` });
+  }
+  if (eksik) uyarilar.push({ tur: "veri", metin: t("pano.eksikVeri", { n: eksik }) });
+
+  const uyariKart = kartCiz(t("pano.uyariBaslik"), t("pano.uyariAlt"),
+    uyarilar.length
+      ? el("div", {}, uyarilar.slice(0, 12).map((u) =>
+          el("div", { style: "display:flex;gap:9px;align-items:baseline;padding:6px 0;border-top:1px solid var(--izgara)" }, [
+            el("span", { class: `rozet ${u.tur === "hat" || u.tur === "engel" ? "rozet--kritik" : "rozet--inceleme"}`,
+              text: u.tur === "hat" ? t("ort.sapma") : u.tur === "engel" ? t("gorevDurum.engelli") : u.tur === "gecikme" ? t("pano.gecikmisEtiket") : t("ort.veriYok") }),
+            el("span", { style: "font-size:12.5px", text: u.metin }),
+          ])))
+      : el("div", { class: "bos" }, [el("strong", { text: t("pano.hepsiIyi") })]));
+
+  /* ---- otel karşılaştırması ---- */
+  const karsilastirma = el("div", { class: "tablo-kap" }, [
+    el("table", { class: "veri" }, [
+      el("thead", {}, [el("tr", {}, [
+        el("th", { text: t("deger.hat") }),
+        ...veri.oteller.filter((o) => o.aktif !== false).map((o) => el("th", { class: "num", text: ad(o.ad) })),
+        el("th", { class: "num", text: t("pano.fark") }),
+      ])]),
+      el("tbody", {}, aktifHatlar().filter((h) => h.grup !== "kpi").map((hat) => {
+        const degerler = veri.oteller.filter((o) => o.aktif !== false)
+          .map((o) => hatSonuc(o.kod, durum.donem, hat.kod).sonuc);
+        const dolu = degerler.filter(Number.isFinite);
+        const fark = dolu.length > 1 ? Math.max(...dolu) - Math.min(...dolu) : null;
+        return el("tr", {}, [
+          el("td", { class: "ad", text: ad(hat.ad) }),
+          ...degerler.map((v) => el("td", { class: "num", text: sonucYaz(hat, v) })),
+          el("td", { class: "num" }, [
+            Number.isFinite(fark)
+              ? el("span", { class: `rozet ${fark > (hat.tolerans || 0) ? "rozet--inceleme" : "rozet--sessiz"}`,
+                  text: sonucYaz(hat, fark) })
+              : "—",
+          ]),
+        ]);
+      })),
+    ]),
+  ]);
+
+  /* ---- sorumlu yükü ---- */
+  const acikIsler = aktifGorevler(kayit).filter((g) => g.durum !== "tamam");
+  const yuk = veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({
+    kisi: k,
+    n: acikIsler.filter((g) => g.sorumlu === k.kod).length,
+    kritik: acikIsler.filter((g) => g.sorumlu === k.kod && g.oncelik === "kritik").length,
+  })).sort((a, b) => b.n - a.n);
+  const enYuklu = Math.max(...yuk.map((x) => x.n), 1);
+
+  const yukGov = el("div", { style: "display:flex;flex-direction:column;gap:10px" },
+    yuk.map((x) => el("div", { style: "display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center" }, [
+      el("span", { style: "font-size:12.5px", text: x.kisi.ad }),
+      el("div", { style: "height:14px;background:var(--yuzey-3);border-radius:3px;overflow:hidden;display:flex;gap:2px" }, [
+        x.kritik ? el("span", { style: `width:${(x.kritik / enYuklu) * 100}%;background:var(--kritik);display:block` }) : null,
+        el("span", { style: `width:${((x.n - x.kritik) / enYuklu) * 100}%;background:var(--seri-1);display:block` }),
+      ]),
+      el("span", { class: "sayi", style: "text-align:right;font-size:12.5px;font-weight:600", text: String(x.n) }),
+    ])));
+
+  const trendSecici = sec(durum.trendHat, aktifHatlar().map((h) => ({ deger: h.kod, etiket: ad(h.ad) })),
+    (v) => { durum.trendHat = v; ciz(); }, { "aria-label": t("pano.trendSec") });
+
+  return el("div", { class: "govde" }, [
+    kutular,
+    el("div", { class: "izgara-2" }, [
+      kartCiz(t("pano.hatDurum"), t("pano.hatDurumAlt"), hedefGrafigi(kayit)),
+      kartCiz(t("pano.trend"), t("pano.trendAlt"), seyirGrafigi(durum.trendHat), [trendSecici]),
+    ]),
+    el("div", { class: "izgara-2" }, [
+      uyariKart,
+      kartCiz(t("pano.otelKarsilastir"), t("pano.otelKarsilastirAlt"), karsilastirma, [], true),
+    ]),
+    el("div", { class: "izgara-2" }, [
+      kartCiz(t("pano.sorumlu"), t("pano.sorumluAlt"), yukGov),
+      kartCiz(t("pano.oncelikDagilim"), "", oncelikSeridi(aktifGorevler(kayit))),
+    ]),
+    disaAktarSeridi(),
+  ]);
+}
+
+function kartCiz(baslik, aciklama, govde, aksiyonlar = [], duz = false) {
+  return el("section", { class: "kart" }, [
+    el("div", { class: "kart__bas" }, [
+      el("h2", { text: baslik }),
+      aciklama ? el("p", { text: aciklama }) : null,
+      el("div", { style: "flex:1" }),
+      ...aksiyonlar,
+    ]),
+    el("div", { class: duz ? "kart__gov kart__gov--duz" : "kart__gov" }, [govde]),
+  ]);
+}
+
+/* ================================================================== *
+ * 11. Kapanış değerleri
+ * ================================================================== */
+
+const gunlukluHat = new Set();     /* aynı satır için günlüğü bir kez yazar */
+const gunlukluDevir = new Set();   /* aynı satırın devrini bir kez yazar */
+
+function degerYaz(kayit, hatKodu, alan, deger) {
+  damgala(kayit);
+  const g = girdi(kayit, hatKodu);
+  g[alan] = deger;
+  g.guncelleyen = durum.kullanici;
+  g.guncelleme = simdi();
+  const damga = `${kayit.otelKodu}|${kayit.donem}|${hatKodu}`;
+  if (!gunlukluHat.has(damga)) {
+    gunlukluHat.add(damga);
+    gunlukEkle(kayit, "degerGirildi", { ad: ad(hatTanim(hatKodu).ad) });
+  }
+
+  /* Ay sonu stoğu ertesi ayın açılışıdır: değişince oraya da yazılır. */
+  if (alan === "kapanisEnv" && acilisiTasi(kayit.otelKodu, kayit.donem, hatKodu, deger) && !gunlukluDevir.has(damga)) {
+    gunlukluDevir.add(damga);
+    gunlukEkle(kayit, "acilisTasindi", {
+      ad: ad(hatTanim(hatKodu).ad), donem: donemAdi(donemKaydir(kayit.donem, 1)),
+    });
+  }
+  degisti();
+}
+
+const DEGER_SUTUNLARI = [
+  { alan: "gelir",      anahtar: "deger.gelir",      tip: "oran" },
+  { alan: "adet",       anahtar: "deger.adet",       tip: "birim" },
+  { alan: "acilis",     anahtar: "deger.acilis" },
+  { alan: "alim",       anahtar: "deger.alim" },
+  { alan: "trGiris",    anahtar: "deger.trGiris" },
+  { alan: "trCikis",    anahtar: "deger.trCikis" },
+  { alan: "kapanisEnv", anahtar: "deger.kapanisEnv" },
+  { alan: "kredi",      anahtar: "deger.kredi" },
+];
+
+function degerCiz() {
+  const kayit = aktifKayit();
+  const kilit = kapaliMi(kayit);
+
+  const bas = el("tr", {}, [
+    el("th", { text: t("deger.hat") }),
+    ...DEGER_SUTUNLARI.map((sut) => el("th", { class: "num", text: t(sut.anahtar),
+      title: sut.alan === "kredi" ? t("deger.krediIpucu") : null })),
+    el("th", { class: "num", text: t("deger.maliyet") }),
+    el("th", { class: "num", text: t("deger.sonuc") }),
+    el("th", { class: "num", text: t("ort.butce") }),
+    el("th", { class: "num", text: t("ort.degisim") }),
+    el("th", { text: t("ort.not") }),
+  ]);
+
+  const govde = el("tbody");
+
+  for (const grup of GRUPLAR) {
+    const hatlar = aktifHatlar().filter((h) => h.grup === grup.kod);
+    if (!hatlar.length) continue;
+    govde.append(el("tr", { class: "grup" }, [el("td", { colspan: DEGER_SUTUNLARI.length + 6, text: t(grup.anahtar) })]));
+
+    for (const hat of hatlar) {
+      const g = girdi(kayit, hat.kod);
+      const hesap = hesapla(hat, g);
+      const hDurum = hatDurumu(hat, hesap.sonuc);
+      const degisim = aylikDegisim(durum.otel, durum.donem, hat.kod);
+
+      const hucreler = [el("td", { class: "ad" }, [
+        ad(hat.ad),
+        hat.olcut ? el("span", { class: "ipucu", style: "display:block", title: t(hat.olcut),
+          text: t("deger.bant", { alt: sonucYaz(hat, hat.hedef - (hat.tolerans || 0)), ust: sonucYaz(hat, hat.hedef + (hat.tolerans || 0)) }) }) : null,
+      ])];
+
+      if (hat.tip === "girdi") {
+        hucreler.push(el("td", { class: "num", colspan: DEGER_SUTUNLARI.length }, [
+          el("div", { style: "display:flex;gap:8px;align-items:center;justify-content:flex-end" }, [
+            el("span", { class: "kutu__ad", text: t("deger.girdiDeger") }),
+            sayiKutusu(g.deger, (v) => degerYaz(kayit, hat.kod, "deger", v), kilit, 2),
+            el("span", { class: "ipucu", text: hat.birim || "" }),
+          ]),
+        ]));
+        hucreler.push(el("td", { class: "num", text: "—" }));
+      } else {
+        for (const sut of DEGER_SUTUNLARI) {
+          const uygun = !sut.tip || sut.tip === hat.tip;
+          hucreler.push(el("td", { class: "num" }, [
+            uygun ? sayiKutusu(g[sut.alan], (v) => degerYaz(kayit, hat.kod, sut.alan, v), kilit, sut.alan === "adet" ? 0 : 2)
+                  : el("span", { class: "ipucu", text: "—" }),
+            sut.alan === "acilis" && uygun ? devirIsareti(kayit, hat, g) : null,
+          ]));
+        }
+        hucreler.push(el("td", { class: "num sonuc", text: tutar(hesap.maliyet) }));
+      }
+
+      hucreler.push(el("td", { class: "num sonuc" }, [
+        el("span", { style: hDurum === "kotu" ? "color:var(--kritik-yazi)" : hDurum === "izle" ? "color:var(--uyari-yazi)" : "",
+          text: sonucYaz(hat, hesap.sonuc) }),
+      ]));
+      hucreler.push(el("td", { class: "num" }, [sayiKutusu(g.butce, (v) => degerYaz(kayit, hat.kod, "butce", v), kilit, 2)]));
+      hucreler.push(el("td", { class: "num" }, [deltaCiz(degisim, hat.tip === "birim" ? 0 : 1)]));
+      hucreler.push(el("td", {}, [
+        el("button", { class: "dugme dugme--hayalet dugme--kucuk", title: g.not || t("ort.not"),
+          text: g.not ? "✎ " + (g.not.length > 18 ? g.not.slice(0, 18) + "…" : g.not) : "＋",
+          onclick: () => pencere(`${ad(hat.ad)} — ${t("ort.not")}`,
+            [{ ad: "not", etiket: t("ort.not"), tip: "textarea", deger: g.not }],
+            (c) => { g.not = c.not; degisti(); }) }),
+      ]));
+
+      govde.append(el("tr", { class: kilit ? "kilit" : "" }, hucreler));
+    }
+
+    if (grup.kod === "fb") {
+      for (const [anahtar, kodlar] of [["deger.toplamIcecek", ICECEK_KODLARI], ["deger.toplamFB", FB_KODLARI]]) {
+        const toplam = toplamOran(durum.otel, durum.donem, kodlar);
+        const evvel = toplamOran(durum.otel, oncekiDonem(durum.donem), kodlar);
+        const degisim = Number.isFinite(toplam.sonuc) && Number.isFinite(evvel.sonuc)
+          ? { fark: toplam.sonuc - evvel.sonuc, iyiMi: toplam.sonuc < evvel.sonuc } : null;
+        govde.append(el("tr", { class: "toplam" }, [
+          el("td", { text: t(anahtar) }),
+          el("td", { class: "num", text: tutar(toplam.gelir) }),
+          el("td", { class: "num", colspan: DEGER_SUTUNLARI.length - 2 }),
+          el("td", { class: "num" }),
+          el("td", { class: "num", text: tutar(toplam.maliyet) }),
+          el("td", { class: "num", text: Number.isFinite(toplam.sonuc) ? yuzde(toplam.sonuc) : "—" }),
+          el("td", { class: "num" }),
+          el("td", { class: "num" }, [deltaCiz(degisim)]),
+          el("td", {}),
+        ]));
+      }
+    }
+  }
+
+  const tablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [el("thead", {}, [bas]), govde])]);
+
+  const ayak = el("div", { class: "kart__ayak" }, [
+    el("span", { class: "ipucu", text: t("deger.hesapNot") }),
+    el("span", { style: "flex:1" }),
+    el("span", { class: "ipucu", text: t("deger.kdvNot") }),
+  ]);
+
+  const kart = el("section", { class: "kart" }, [
+    el("div", { class: "kart__bas" }, [
+      el("h2", { text: t("deger.baslik") }),
+      el("p", { text: t("deger.alt") }),
+      el("div", { style: "flex:1" }),
+      kilit ? el("span", { class: "rozet rozet--kapali", text: t("ort.kapali") }) : null,
+    ]),
+    el("div", { class: "kart__gov kart__gov--duz" }, [tablo]),
+    ayak,
+  ]);
+
+  return el("div", { class: "govde" }, [kart, olcutKarti(), disaAktarSeridi()]);
+}
+
+/** Açılış hücresinin yanındaki devir işareti: nereden geldiğini söyler. */
+function devirIsareti(kayit, hat, g) {
+  const devir = oncekiKapanis(kayit.otelKodu, kayit.donem, hat.kod);
+  const oncekiAd = donemAdi(oncekiDonem(kayit.donem));
+  if (devir == null) {
+    return el("span", { class: "devir devir--yok", title: t("deger.acilisIlk"), text: "○" });
+  }
+  const uyum = Number.isFinite(g.acilis) && Math.abs(g.acilis - devir) < 0.005;
+  return el("span", {
+    class: `devir${uyum ? "" : " devir--fark"}`,
+    title: uyum ? t("deger.acilisBagli", { donem: oncekiAd })
+                : t("deger.acilisFark", { donem: oncekiAd, deger: tutar(devir) }),
+    text: uyum ? "⇄" : "≠",
+  });
+}
+
+function olcutKarti() {
+  const hatlar = aktifHatlar().filter((h) => h.olcut);
+  const gorulen = new Set();
+  const liste = el("div", { style: "display:flex;flex-direction:column;gap:8px" });
+  for (const hat of hatlar) {
+    if (gorulen.has(hat.olcut)) continue;
+    gorulen.add(hat.olcut);
+    const kaynak = OLCUT_KAYNAK.find((k) => k.anahtar === hat.olcut);
+    liste.append(el("div", { style: "display:flex;gap:9px;align-items:baseline" }, [
+      el("span", { class: "rozet rozet--sessiz", text: t("deger.olcut") }),
+      el("span", { style: "font-size:12.5px" }, [
+        t(hat.olcut),
+        kaynak ? el("span", { class: "kaynak" }, [" — ", el("a", { href: kaynak.url, target: "_blank", rel: "noreferrer noopener", text: kaynak.kaynak })]) : null,
+      ]),
+    ]));
+  }
+  return kartCiz(t("kurulum.olcutler"), "", liste);
+}
+
+/* ================================================================== *
+ * 12. Süreç takibi
+ * ================================================================== */
+
+/** Bu iş şablonda tek otele işaretlenmiş mi? */
+function otelIsiMi(kod) {
+  const madde = (veri.sablon || []).find((s) => s.kod === kod);
+  return !!(madde && madde.oteller && madde.oteller.length && madde.oteller.length < veri.oteller.length);
+}
+
+function gorevYaz(kayit, gorev, alan, deger, gunlukTur, gunlukDeger) {
+  damgala(kayit);
+  gorev[alan] = deger;
+  gorev.guncelleyen = durum.kullanici;
+  gorev.guncelleme = simdi();
+  if (gunlukTur) gunlukEkle(kayit, gunlukTur, gunlukDeger);
+  degisti();
+}
+
+function gorevCiz() {
+  const kayit = aktifKayit();
+  const kilit = kapaliMi(kayit);
+  const suz = durum.suzgec;
+
+  const gorevler = aktifGorevler(kayit).filter((g) =>
+    (suz.faz === "*" || g.faz === suz.faz) &&
+    (suz.sorumlu === "*" || g.sorumlu === suz.sorumlu) &&
+    (suz.oncelik === "*" || g.oncelik === suz.oncelik) &&
+    (suz.durum === "*" ? true : suz.durum === "engelli" ? !!g.engelli : g.durum === suz.durum));
+
+  const suzgecler = el("div", { class: "satir", style: "gap:10px" }, [
+    sec(suz.sorumlu, [{ deger: "*", etiket: `${t("gorev.suzSorumlu")}: ${t("gorev.suzHepsi")}` },
+      ...veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad }))],
+      (v) => { suz.sorumlu = v; ciz(); }),
+    sec(suz.oncelik, [{ deger: "*", etiket: `${t("gorev.suzOncelik")}: ${t("gorev.suzHepsi")}` },
+      ...ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) }))],
+      (v) => { suz.oncelik = v; ciz(); }),
+    sec(suz.durum, [{ deger: "*", etiket: `${t("gorev.suzDurum")}: ${t("gorev.suzHepsi")}` },
+      ...GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) })),
+      { deger: "engelli", etiket: t("gorev.suzEngelli") }],
+      (v) => { suz.durum = v; ciz(); }),
+  ]);
+
+  const govde = el("div");
+
+  for (const faz of FAZLAR) {
+    const fazGorevleri = gorevler.filter((g) => g.faz === faz);
+    if (!fazGorevleri.length) continue;
+    const tamam = fazGorevleri.filter((g) => g.durum === "tamam").length;
+
+    const blok = el("div", { class: "faz" }, [
+      el("div", { class: "faz__bas" }, [
+        el("span", { class: "faz__ad", text: t(`faz.${faz}`) }),
+        el("span", { class: "faz__gun", text: `${tamam}/${fazGorevleri.length}` }),
+        el("div", { style: "flex:1" }),
+        el("div", { class: "serit", style: "width:110px" }, [
+          el("span", { style: `width:${(tamam / fazGorevleri.length) * 100}%;background:var(--iyi)` }),
+        ]),
+      ]),
+    ]);
+
+    for (const gorev of fazGorevleri) {
+      const termin = terminTarihi(kayit.donem, gorev.gun);
+      const gecikmis = gorev.durum !== "tamam" && termin < bugun();
+      const sinif = ["gorev",
+        gorev.durum === "tamam" ? "gorev--tamam" : "",
+        gorev.engelli && gorev.durum !== "tamam" ? "gorev--engelli" : gecikmis ? "gorev--gecikmis" : ""].filter(Boolean).join(" ");
+
+      blok.append(el("div", { class: sinif }, [
+        el("div", { class: "gorev__ad" }, [
+          el("span", { class: "gorev__baslik" }, [
+            ad(gorev.ad),
+            /* iş adının yanında parantez içinde önceliği: basılı listede de okunur */
+            el("span", { class: "gorev__rating", text: ` (${t(`oncelik.${gorev.oncelik}`)})` }),
+          ]),
+          otelIsiMi(gorev.kod)
+            ? el("span", { class: "rozet rozet--sessiz", style: "margin-left:7px;font-size:10.5px;padding:1px 7px",
+                text: t("gorev.otelIsi", { otel: ad(otelTanim(kayit.otelKodu).ad) }) })
+            : null,
+          gorev.engelli
+            ? el("button", { class: "rozet rozet--kritik gorev__engel", title: t("gorev.engelliIsaret"),
+                text: t("gorevDurum.engelli"), disabled: kilit,
+                onclick: () => gorevYaz(kayit, gorev, "engelli", false, "engelKalkti", { ad: ad(gorev.ad) }) })
+            : null,
+          gorev.not ? el("small", { text: gorev.not }) : null,
+          gorev.guncelleme ? el("small", { text: t("gorev.guncelleyen", { kisi: kullaniciAdi(gorev.guncelleyen), tarih: zamanYaz(gorev.guncelleme) }) }) : null,
+        ]),
+        sec(gorev.sorumlu, veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
+          (v) => gorevYaz(kayit, gorev, "sorumlu", v, "gorevAtandi", { ad: ad(gorev.ad), kisi: kullaniciAdi(v) }),
+          { disabled: kilit, "aria-label": t("gorev.sorumlu") }),
+        secenekBar(gorev.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
+          (v) => gorevYaz(kayit, gorev, "oncelik", v, "oncelikDegisti", { ad: ad(gorev.ad), deger: t(`oncelik.${v}`) }),
+          { kilit, etiket: t("gorev.oncelik") }),
+        secenekBar(gorev.durum, GOREV_DURUMLARI.map((d) => ({ deger: d, etiket: t(`gorevDurum.${d}`) })),
+          (v) => gorevYaz(kayit, gorev, "durum", v, "gorevDurum", { ad: ad(gorev.ad), deger: t(`gorevDurum.${v}`) }),
+          { kilit, etiket: t("gorev.durum") }),
+        el("span", { class: "faz__gun", title: `${t("gorev.gunIpucu")} ${tarihYaz(termin)}`,
+          style: gecikmis ? "color:var(--kritik-yazi);font-weight:600" : "",
+          text: t("gorev.gunKisa", { n: gorev.gun }) }),
+        el("button", { class: "dugme dugme--hayalet dugme--kucuk", text: "⋯", "aria-label": t("ort.duzenle"),
+          disabled: kilit, onclick: () => gorevPenceresi(kayit, gorev) }),
+      ]));
+    }
+    govde.append(blok);
+  }
+
+  if (!gorevler.length) govde.append(el("div", { class: "bos" }, [el("strong", { text: t("gorev.hicYok") })]));
+
+  const kart = el("section", { class: "kart" }, [
+    el("div", { class: "kart__bas" }, [
+      el("h2", { text: t("gorev.baslik") }),
+      el("p", { text: t("gorev.alt") }),
+      el("div", { style: "flex:1" }),
+      el("button", { class: "dugme", text: t("gorev.sifirla"), disabled: kilit,
+        onclick: () => onayPenceresi(t("gorev.sifirla"), t("gorev.sifirlaSor"), () => sablonYenile(kayit)) }),
+      el("button", { class: "dugme dugme--ana", text: t("gorev.ekle"), disabled: kilit,
+        onclick: () => gorevPenceresi(kayit, null) }),
+    ]),
+    el("div", { class: "kart__gov" }, [ilerlemeCiz(kayit)]),
+    el("div", { class: "kart__gov" }, [suzgecler]),
+    el("div", { class: "kart__gov kart__gov--duz" }, [govde]),
+  ]);
+
+  return el("div", { class: "govde" }, [kart, disaAktarSeridi()]);
+}
+
+/**
+ * Süreç ilerlemesi: tek şerit, aşamalara işlerin sayısınca bölünmüş.
+ * Aşama düğmesi listeyi o aşamaya süzer, ikinci tık süzgeci kaldırır.
+ */
+function ilerlemeCiz(kayit) {
+  const liste = aktifGorevler(kayit);
+  const ozet = gorevOzeti(kayit);
+  const serit = el("div", { class: "ilerleme__serit" });
+  const dugmeler = el("div", { class: "ilerleme__fazlar" });
+
+  for (const faz of FAZLAR) {
+    const fazIsleri = liste.filter((g) => g.faz === faz);
+    if (!fazIsleri.length) continue;
+    const tamam = fazIsleri.filter((g) => g.durum === "tamam").length;
+    const oran = (tamam / fazIsleri.length) * 100;
+    const secili = durum.suzgec.faz === faz;
+
+    serit.append(el("div", { class: "ilerleme__dilim", style: `flex:${fazIsleri.length}`,
+      title: `${t(`faz.${faz}`)} — ${tamam}/${fazIsleri.length}` }, [
+      el("span", { class: `ilerleme__dolu${oran < 100 ? " ilerleme__dolu--acik" : ""}`, style: `width:${oran}%` }),
+    ]));
+
+    dugmeler.append(el("button", { class: "ilerleme__faz", style: `flex:${fazIsleri.length}`, "aria-pressed": secili,
+      title: secili ? t("gorev.fazSuzKapat") : t("gorev.fazSuz"),
+      onclick: () => { durum.suzgec.faz = secili ? "*" : faz; ciz(); } }, [
+      el("b", { text: t(`faz.${faz}`) }),
+      el("span", { text: `${tamam}/${fazIsleri.length}` }),
+    ]));
+  }
+
+  return el("div", { class: "ilerleme" }, [
+    el("div", { class: "ilerleme__ust" }, [
+      el("span", { class: "ilerleme__oran", text: `${Math.round(ozet.oran)}%` }),
+      el("span", { text: t("gorev.ilerleme", { tamam: ozet.tamam, toplam: ozet.toplam }) }),
+      el("div", { style: "flex:1" }),
+      ozet.kritikAcik ? el("span", { class: "rozet rozet--kritik", text: t("pano.acikKritik", { n: ozet.kritikAcik }) }) : null,
+      ozet.gecikmis ? el("span", { class: "rozet rozet--inceleme", text: t("pano.gecikmis", { n: ozet.gecikmis }) }) : null,
+      ozet.engelli ? el("span", { class: "rozet rozet--sessiz", text: `${t("gorevDurum.engelli")} ${ozet.engelli}` }) : null,
+    ]),
+    serit,
+    dugmeler,
+  ]);
+}
+
+function gorevPenceresi(kayit, gorev) {
+  const yeni = !gorev;
+  pencere(yeni ? t("gorev.yeni") : t("gorev.duzenle"), [
+    { ad: "en", etiket: t("gorev.adiEn"), deger: gorev ? (gorev.ad.en || "") : "", zorunlu: true },
+    { ad: "tr", etiket: t("gorev.adiTr"), deger: gorev ? (gorev.ad.tr || "") : "" },
+    { ad: "faz", etiket: t("gorev.faz"), tip: "select", deger: gorev ? gorev.faz : "kesim",
+      secenekler: FAZLAR.map((f) => ({ deger: f, etiket: t(`faz.${f}`) })) },
+    { ad: "sorumlu", etiket: t("gorev.sorumlu"), tip: "select", deger: gorev ? gorev.sorumlu : durum.kullanici,
+      secenekler: veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })) },
+    { ad: "oncelik", etiket: t("gorev.oncelik"), tip: "select", deger: gorev ? gorev.oncelik : "normal",
+      secenekler: ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })) },
+    { ad: "gun", etiket: t("gorev.gun"), tip: "number", deger: gorev ? gorev.gun : 3, ipucu: t("gorev.gunIpucu") },
+    { ad: "not", etiket: t("gorev.notu"), tip: "textarea", deger: gorev ? gorev.not : "" },
+    { ad: "engelli", etiket: t("gorev.engelliAlan"), tip: "checkbox", deger: gorev ? !!gorev.engelli : false },
+  ], (c) => {
+    const etiket = { en: c.en, tr: c.tr || c.en };
+    if (yeni) {
+      const sira = (kayit.gorevler || []).length + 1;
+      kayit.gorevler.push({
+        id: `CLS-${kayit.otelKodu}-${kayit.donem.replace("-", "")}-${String(sira).padStart(4, "0")}`,
+        kod: `X${sira}`, ad: etiket, faz: c.faz, oncelik: c.oncelik, gun: Number(c.gun) || 0,
+        sorumlu: c.sorumlu, durum: "bekliyor", not: c.not, aktif: true, engelli: !!c.engelli,
+        guncelleyen: durum.kullanici, guncelleme: simdi(),
+      });
+      gunlukEkle(kayit, "gorevEklendi", { ad: c.en });
+    } else {
+      if (!!c.engelli !== !!gorev.engelli) {
+        gunlukEkle(kayit, c.engelli ? "engellendi" : "engelKalkti", { ad: ad(gorev.ad) });
+      }
+      Object.assign(gorev, { ad: etiket, faz: c.faz, oncelik: c.oncelik, gun: Number(c.gun) || 0,
+        sorumlu: c.sorumlu, not: c.not, engelli: !!c.engelli,
+        guncelleyen: durum.kullanici, guncelleme: simdi() });
+    }
+    degisti();
+  }, {
+    uyari: gorev ? el("div", { class: "satir" }, [
+      el("button", { class: "dugme dugme--tehlike dugme--kucuk", text: t("ort.sil"), onclick: () => {
+        onayPenceresi(t("ort.sil"), t("gorev.silSor"), () => {
+          gorev.aktif = false;  /* silme yok, pasifleştirme var */
+          gunlukEkle(kayit, "gorevSilindi", { ad: ad(gorev.ad) });
+          degisti();
+        });
+      }}),
+    ]) : null,
+  });
+}
+
+/** Şablonu yeniden uygular; aynı kodlu işlerin durumu ve notu korunur. */
+function sablonYenile(kayit) {
+  damgala(kayit);
+  const eski = new Map((kayit.gorevler || []).map((g) => [g.kod, g]));
+  kayit.gorevler = gorevUret(kayit.donem, kayit.otelKodu, veri.sablon).map((yeni) => {
+    const onceki = eski.get(yeni.kod);
+    return onceki ? { ...yeni, durum: onceki.durum, not: onceki.not, sorumlu: onceki.sorumlu,
+                      oncelik: onceki.oncelik, guncelleyen: onceki.guncelleyen, guncelleme: onceki.guncelleme } : yeni;
+  });
+  /* Listeden düşen iş silinmez: şablonda kalmadıysa ya da bu otelin kapsamı
+     dışına çıktıysa pasifleşir, kendi eklediğimiz işler olduğu gibi kalır. */
+  const yeniKodlar = new Set(kayit.gorevler.map((g) => g.kod));
+  for (const [kod, g] of eski) {
+    if (yeniKodlar.has(kod)) continue;
+    kayit.gorevler.push(veri.sablon.some((x) => x.kod === kod) ? { ...g, aktif: false } : g);
+  }
+  gunlukEkle(kayit, "sablonSifir");
+  degisti();
+}
+
+/* ================================================================== *
+ * 13. Ay kontrolü — kapatma, yeniden açma, günlük
+ * ================================================================== */
+
+function durumDegistir(kayit, yeniDurum, tur) {
+  kayit.durum = yeniDurum;
+  gunlukEkle(kayit, tur);
+  degisti();
+}
+
+function ayiKapat(kayit) {
+  if (!adminMi()) { bildir(t("kapanis.yetkiYok"), true); return; }
+  const engel = engeller(kayit);
+  const alanlar = [{ ad: "notu", etiket: t("kapanis.notu"), tip: "textarea", deger: kayit.kapanis?.notu || "",
+                     ipucu: t("kapanis.notuIpucu") }];
+  if (engel.length) alanlar.push({ ad: "gerekce", etiket: t("kapanis.zorla"), tip: "textarea",
+                                   zorunlu: true, ipucu: t("kapanis.zorlaIpucu") });
+
+  pencere(t("kapanis.kapat"), alanlar, (c) => {
+    kayit.durum = "kapali";
+    kayit.kapanis = { ...(kayit.kapanis || {}), kapatan: durum.kullanici, zaman: simdi(),
+                      notu: c.notu, gerekce: c.gerekce || null, acan: null, acmaZamani: null, acmaNedeni: null };
+    gunlukEkle(kayit, "kapandi");
+
+    /* Kapanışta bütün satırların ay sonu stoğu ertesi aya devreder. */
+    let devreden = 0;
+    for (const hat of aktifHatlar()) {
+      const g = kayit.degerler[hat.kod];
+      if (!g || !Number.isFinite(g.kapanisEnv)) continue;
+      if (acilisiTasi(kayit.otelKodu, kayit.donem, hat.kod, g.kapanisEnv)) devreden++;
+    }
+    if (devreden) {
+      gunlukEkle(kayit, "acilisTasindiHepsi", { n: devreden, donem: donemAdi(donemKaydir(kayit.donem, 1)) });
+    }
+    degisti();
+    bildir(t("kapanis.kapatildi"));
+  }, {
+    onayEtiket: engel.length ? t("kapanis.zorla") : t("kapanis.kapat"),
+    aciklama: engel.length ? "" : t("kapanis.engelYok"),
+    uyari: engel.length ? el("div", { class: "uyari-kutu" }, [
+      el("strong", { text: t("kapanis.engel") }),
+      el("ul", {}, engel.map((x) => el("li", { text: x.metin }))),
+    ]) : null,
+  });
+}
+
+function ayiAc(kayit) {
+  if (!adminMi()) { bildir(t("kapanis.yetkiYok"), true); return; }
+  pencere(t("kapanis.ac"), [
+    { ad: "neden", etiket: t("kapanis.acmaNedeni"), tip: "textarea", zorunlu: true },
+  ], (c) => {
+    kayit.durum = "acik";
+    kayit.kapanis = { ...(kayit.kapanis || {}), acan: durum.kullanici, acmaZamani: simdi(), acmaNedeni: c.neden };
+    gunlukEkle(kayit, "acildi");
+    degisti();
+    bildir(t("kapanis.acildi"));
+  }, { onayEtiket: t("kapanis.ac") });
+}
+
+function kapanisCiz() {
+  const kayit = aktifKayit();
+  const engel = engeller(kayit);
+  const ozet = gorevOzeti(kayit);
+  const kapanis = kayit.kapanis || {};
+
+  const dugmeler = el("div", { class: "satir" }, []);
+  if (kayit.durum === "acik") {
+    dugmeler.append(el("button", { class: "dugme", text: t("kapanis.incelemeyeAl"),
+      onclick: () => durumDegistir(kayit, "inceleme", "inceleme") }));
+    dugmeler.append(el("button", { class: "dugme dugme--ana", text: t("kapanis.kapat"),
+      disabled: !adminMi(), onclick: () => ayiKapat(kayit) }));
+  } else if (kayit.durum === "inceleme") {
+    dugmeler.append(el("button", { class: "dugme", text: t("kapanis.geriAcik"),
+      onclick: () => durumDegistir(kayit, "acik", "geriAcik") }));
+    dugmeler.append(el("button", { class: "dugme dugme--ana", text: t("kapanis.kapat"),
+      disabled: !adminMi(), onclick: () => ayiKapat(kayit) }));
+  } else {
+    dugmeler.append(el("button", { class: "dugme dugme--tehlike", text: t("kapanis.ac"),
+      disabled: !adminMi(), onclick: () => ayiAc(kayit) }));
+  }
+  if (!adminMi()) dugmeler.append(el("span", { class: "ipucu", text: t("kapanis.yetkiYok") }));
+
+  const durumKarti = kartCiz(t("kapanis.durum"), t("kapanis.alt"),
+    el("div", { style: "display:flex;flex-direction:column;gap:14px" }, [
+      el("div", { class: "satir", style: "gap:16px" }, [
+        el("span", { class: `rozet rozet--${kayit.durum}`, style: "font-size:13px;padding:6px 14px" },
+          [el("i", { class: "rozet__nokta" }), t(`durum.${kayit.durum}`)]),
+        el("span", { style: "font-size:13px" }, [`${ad(otelTanim(kayit.otelKodu).ad)} · ${donemAdi(kayit.donem)}`]),
+        el("div", { style: "flex:1" }),
+        ilerlemeHalkasi(ozet.oran, 62),
+      ]),
+      kapanis.zaman && kayit.durum === "kapali"
+        ? el("p", { class: "ipucu", text: t("kapanis.kapatanKisi", { kisi: kullaniciAdi(kapanis.kapatan), tarih: zamanYaz(kapanis.zaman) }) }) : null,
+      kapanis.acmaZamani && kayit.durum !== "kapali"
+        ? el("p", { class: "ipucu", text: t("kapanis.acanKisi", { kisi: kullaniciAdi(kapanis.acan), tarih: zamanYaz(kapanis.acmaZamani) }) }) : null,
+      kapanis.acmaNedeni && kayit.durum !== "kapali"
+        ? el("div", { class: "uyari-kutu", text: kapanis.acmaNedeni }) : null,
+      engel.length
+        ? el("div", { class: "uyari-kutu" }, [el("strong", { text: t("kapanis.engel") }),
+            el("ul", {}, engel.map((x) => el("li", { text: x.metin })))])
+        : el("p", { style: "color:var(--iyi-yazi);font-weight:500", text: t("kapanis.engelYok") }),
+      dugmeler,
+    ]));
+
+  const imzaKarti = kartCiz(t("kapanis.imza"), t("kapanis.imzaAlt"),
+    el("div", { style: "display:flex;flex-direction:column;gap:10px" }, [
+      el("label", { class: "alan" }, [
+        t("kapanis.notu"),
+        el("textarea", { rows: 3, deger: kapanis.notu || "", disabled: kayit.durum === "kapali",
+          onchange: (e) => { kayit.kapanis = { ...(kayit.kapanis || {}), notu: e.target.value }; degisti(false); } }),
+      ]),
+      kapanis.gerekce ? el("div", { class: "uyari-kutu" }, [el("strong", { text: t("kapanis.zorla") }), " ", kapanis.gerekce]) : null,
+      el("div", { class: "satir", style: "gap:20px" }, [
+        el("span", { class: "ipucu", text: `${t("ort.kullanici")}: ${benim().ad} · ${t(adminMi() ? "ort.admin" : "ort.uye")}` }),
+        el("span", { class: "ipucu", text: `${t("ort.para")} · ${t("deger.kdvNot")}` }),
+      ]),
+    ]));
+
+  const gunlukGov = el("div", {}, (kayit.gunluk || []).length
+    ? kayit.gunluk.slice(0, 60).map((satir) => el("div", { class: "gunluk-satir" }, [
+        el("time", { datetime: satir.zaman, text: zamanYaz(satir.zaman) }),
+        el("span", { style: "font-weight:500", text: kullaniciAdi(satir.kullanici) }),
+        el("span", { text: gunlukMetin(satir) }),
+      ]))
+    : [el("div", { class: "bos" }, [el("strong", { text: t("ort.veriYok") })])]);
+
+  return el("div", { class: "govde" }, [
+    el("div", { class: "izgara-2" }, [durumKarti, imzaKarti]),
+    disaAktarSeridi(),
+    kartCiz(t("kapanis.gunluk"), t("kapanis.gunlukAlt"), gunlukGov, [], true),
+  ]);
+}
+
+/* ================================================================== *
+ * 14. Kurulum
+ * ================================================================== */
+
+function kurulumCiz() {
+  /* --- kullanıcılar --- */
+  const kullaniciTablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [
+    el("thead", {}, [el("tr", {}, [
+      el("th", { text: t("kurulum.adSoyad") }), el("th", { text: t("kurulum.kod") }),
+      el("th", { text: t("ort.rol") }), el("th", { text: t("kurulum.anaOtel") }), el("th", { text: t("kurulum.aktif") }),
+    ])]),
+    el("tbody", {}, veri.kullanicilar.map((k) => el("tr", {}, [
+      el("td", {}, [el("input", { class: "genis", deger: k.ad, onchange: (e) => { k.ad = e.target.value; degisti(); } })]),
+      el("td", { class: "mono", text: k.kod }),
+      el("td", {}, [sec(k.rol, [{ deger: "admin", etiket: t("ort.admin") }, { deger: "kullanici", etiket: t("ort.uye") }],
+        (v) => { k.rol = v; degisti(); })]),
+      el("td", {}, [sec(k.anaOtel, veri.oteller.map((o) => ({ deger: o.kod, etiket: ad(o.ad) })),
+        (v) => { k.anaOtel = v; degisti(); })]),
+      el("td", {}, [el("input", { type: "checkbox", checked: k.aktif !== false,
+        onchange: (e) => { k.aktif = e.target.checked; degisti(); } })]),
+    ]))),
+  ])]);
+
+  const kullaniciKarti = kartCiz(t("kurulum.kullanicilar"), t("kurulum.kullanicilarAlt"), kullaniciTablo, [
+    el("button", { class: "dugme", text: t("kurulum.kullaniciEkle"), onclick: () => pencere(t("kurulum.kullaniciEkle"), [
+      { ad: "ad", etiket: t("kurulum.adSoyad"), zorunlu: true },
+      { ad: "kod", etiket: t("kurulum.kod"), zorunlu: true },
+      { ad: "rol", etiket: t("ort.rol"), tip: "select", deger: "kullanici",
+        secenekler: [{ deger: "kullanici", etiket: t("ort.uye") }, { deger: "admin", etiket: t("ort.admin") }] },
+      { ad: "anaOtel", etiket: t("kurulum.anaOtel"), tip: "select", deger: veri.oteller[0].kod,
+        secenekler: veri.oteller.map((o) => ({ deger: o.kod, etiket: ad(o.ad) })) },
+    ], (c) => {
+      const kod = c.kod.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || `k${veri.kullanicilar.length + 1}`;
+      if (veri.kullanicilar.some((k) => k.kod === kod)) { bildir(t("ort.zorunlu"), true); return; }
+      veri.kullanicilar.push({ kod, ad: c.ad, rol: c.rol, anaOtel: c.anaOtel, aktif: true });
+      gunlukEkle(aktifKayit(), "kullaniciEklendi", { ad: c.ad });
+      degisti();
+    }) }),
+  ], true);
+
+  /* --- oteller --- */
+  const otelTablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [
+    el("thead", {}, [el("tr", {}, [
+      el("th", { text: t("kurulum.kod") }), el("th", { text: `${t("kurulum.otelAd")} (EN)` }),
+      el("th", { text: `${t("kurulum.otelAd")} (TR)` }), el("th", { text: t("kurulum.otelSorumlusu") }),
+      el("th", { text: t("kurulum.aktif") }),
+    ])]),
+    el("tbody", {}, veri.oteller.map((o) => el("tr", {}, [
+      el("td", { class: "mono", text: o.kod }),
+      el("td", {}, [el("input", { class: "genis", deger: o.ad.en, onchange: (e) => { o.ad.en = e.target.value; degisti(); } })]),
+      el("td", {}, [el("input", { class: "genis", deger: o.ad.tr, onchange: (e) => { o.ad.tr = e.target.value; degisti(); } })]),
+      el("td", {}, [sec(o.sorumlu || "", veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad })),
+        (v) => { o.sorumlu = v; degisti(); })]),
+      el("td", {}, [el("input", { type: "checkbox", checked: o.aktif !== false,
+        onchange: (e) => { o.aktif = e.target.checked; degisti(); } })]),
+    ]))),
+  ])]);
+
+  /* --- maliyet satırları --- */
+  const hatTablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [
+    el("thead", {}, [el("tr", {}, [
+      el("th", { text: t("kurulum.kod") }), el("th", { text: "EN" }), el("th", { text: "TR" }),
+      el("th", { text: t("kurulum.hatTip") }), el("th", { class: "num", text: t("ort.hedef") }),
+      el("th", { class: "num", text: t("kurulum.tolerans") }), el("th", { text: t("kurulum.aktif") }),
+    ])]),
+    el("tbody", {}, veri.hatlar.map((h) => el("tr", {}, [
+      el("td", { class: "mono", text: h.kod }),
+      el("td", {}, [el("input", { class: "genis", deger: h.ad.en, onchange: (e) => { h.ad.en = e.target.value; degisti(); } })]),
+      el("td", {}, [el("input", { class: "genis", deger: h.ad.tr, onchange: (e) => { h.ad.tr = e.target.value; degisti(); } })]),
+      el("td", { class: "ipucu", text: t(h.tip === "oran" ? "kurulum.tipOran" : h.tip === "birim" ? "kurulum.tipBirim" : "kurulum.tipGirdi") }),
+      el("td", { class: "num" }, [sayiKutusu(h.hedef, (v) => { h.hedef = v; degisti(); }, false, 2)]),
+      el("td", { class: "num" }, [sayiKutusu(h.tolerans, (v) => { h.tolerans = v; degisti(); }, false, 2)]),
+      el("td", {}, [el("input", { type: "checkbox", checked: h.aktif !== false, onchange: (e) => {
+        h.aktif = e.target.checked;
+        gunlukEkle(aktifKayit(), e.target.checked ? "hatEklendi" : "hatPasif", { ad: ad(h.ad) });
+        degisti();
+      } })]),
+    ]))),
+  ])]);
+
+  const hatKarti = kartCiz(t("kurulum.hatlar"), t("kurulum.hatlarAlt"), hatTablo, [
+    el("button", { class: "dugme", text: t("kurulum.hatEkle"), onclick: () => pencere(t("kurulum.hatEkle"), [
+      { ad: "en", etiket: "EN", zorunlu: true },
+      { ad: "tr", etiket: "TR" },
+      { ad: "kod", etiket: t("kurulum.kod"), zorunlu: true },
+      { ad: "grup", etiket: t("deger.hat"), tip: "select", deger: "diger",
+        secenekler: GRUPLAR.map((g) => ({ deger: g.kod, etiket: t(g.anahtar) })) },
+      { ad: "tip", etiket: t("kurulum.hatTip"), tip: "select", deger: "oran", secenekler: [
+        { deger: "oran", etiket: t("kurulum.tipOran") }, { deger: "birim", etiket: t("kurulum.tipBirim") },
+        { deger: "girdi", etiket: t("kurulum.tipGirdi") }] },
+      { ad: "hedef", etiket: t("ort.hedef"), tip: "number", deger: 30 },
+      { ad: "tolerans", etiket: t("kurulum.tolerans"), tip: "number", deger: 3 },
+    ], (c) => {
+      const kod = c.kod.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      if (!kod || veri.hatlar.some((h) => h.kod === kod)) { bildir(t("ort.zorunlu"), true); return; }
+      veri.hatlar.push({ kod, ad: { en: c.en, tr: c.tr || c.en }, grup: c.grup, tip: c.tip,
+        hedef: Number(c.hedef), tolerans: Number(c.tolerans), yon: "dusuk", aktif: true,
+        birim: c.tip === "girdi" ? "%" : undefined });
+      gunlukEkle(aktifKayit(), "hatEklendi", { ad: c.en });
+      degisti();
+    }) }),
+  ], true);
+
+  /* --- süreç şablonu --- */
+  const otelSecenekleri = [{ deger: "*", etiket: t("kurulum.tumOteller") },
+    ...veri.oteller.filter((o) => o.aktif !== false).map((o) => ({ deger: o.kod, etiket: ad(o.ad) }))];
+
+  const kapsamOku = (madde) => (madde.oteller && madde.oteller.length === 1 ? madde.oteller[0] : "*");
+  const kapsamYaz = (madde, deger) => {
+    if (deger === "*") delete madde.oteller;
+    else madde.oteller = [deger];
+    gunlukEkle(aktifKayit(), "sablonDegisti", { ad: ad(madde.ad) });
+    degisti();
+  };
+
+  const sablonTablo = el("div", { class: "tablo-kap" }, [el("table", { class: "veri" }, [
+    el("thead", {}, [el("tr", {}, [
+      el("th", { text: t("gorev.faz") }), el("th", { style: "min-width:300px", text: t("gorev.ad") }),
+      el("th", { text: t("gorev.sorumlu") }), el("th", { style: "min-width:190px", text: t("gorev.oncelik") }),
+      el("th", { class: "num", text: t("gorev.gun") }),
+      el("th", { style: "min-width:190px", text: t("kurulum.otelKapsami") }),
+      el("th", { text: t("kurulum.aktif") }),
+    ])]),
+    el("tbody", {}, veri.sablon.map((madde) => el("tr", {}, [
+      el("td", {}, [sec(madde.faz, FAZLAR.map((f) => ({ deger: f, etiket: t(`faz.${f}`) })),
+        (v) => { madde.faz = v; degisti(); })]),
+      el("td", { class: "ad" }, [
+        el("input", { class: "genis", deger: ad(madde.ad),
+          onchange: (e) => { madde.ad[aktifDil] = e.target.value; degisti(); } }),
+      ]),
+      el("td", {}, [sec(madde.sorumlu || "", [{ deger: "", etiket: t("gorev.otelSorumlusu") },
+        ...veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad }))],
+        (v) => { madde.sorumlu = v || null; degisti(); })]),
+      el("td", {}, [secenekBar(madde.oncelik, ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })),
+        (v) => { madde.oncelik = v; degisti(); }, { kucuk: true, etiket: t("gorev.oncelik") })]),
+      el("td", { class: "num" }, [sayiKutusu(madde.gun, (v) => { madde.gun = v ?? 0; degisti(); }, false, 0)]),
+      el("td", {}, [secenekBar(kapsamOku(madde), otelSecenekleri, (v) => kapsamYaz(madde, v),
+        { kucuk: true, etiket: t("kurulum.otelKapsami") })]),
+      el("td", {}, [el("input", { type: "checkbox", checked: madde.aktif !== false,
+        onchange: (e) => {
+          madde.aktif = e.target.checked;   /* silme yok: pasifleşir, kayıt kalır */
+          gunlukEkle(aktifKayit(), "sablonDegisti", { ad: ad(madde.ad) });
+          degisti();
+        } })]),
+    ]))),
+  ])]);
+
+  const sablonKarti = el("section", { class: "kart" }, [
+    el("div", { class: "kart__bas" }, [
+      el("h2", { text: t("kurulum.sablon") }),
+      el("p", { text: t("kurulum.sablonAlt") }),
+      el("div", { style: "flex:1" }),
+      el("button", { class: "dugme", text: t("kurulum.sablonEkle"), onclick: () => pencere(t("kurulum.sablonEkle"), [
+        { ad: "en", etiket: t("gorev.adiEn"), zorunlu: true },
+        { ad: "tr", etiket: t("gorev.adiTr") },
+        { ad: "faz", etiket: t("gorev.faz"), tip: "select", deger: "sayim",
+          secenekler: FAZLAR.map((f) => ({ deger: f, etiket: t(`faz.${f}`) })) },
+        { ad: "sorumlu", etiket: t("gorev.sorumlu"), tip: "select", deger: "",
+          secenekler: [{ deger: "", etiket: t("gorev.otelSorumlusu") },
+            ...veri.kullanicilar.filter((k) => k.aktif !== false).map((k) => ({ deger: k.kod, etiket: k.ad }))] },
+        { ad: "oncelik", etiket: t("gorev.oncelik"), tip: "select", deger: "normal",
+          secenekler: ONCELIKLER.map((o) => ({ deger: o, etiket: t(`oncelik.${o}`) })) },
+        { ad: "gun", etiket: t("gorev.gun"), tip: "number", deger: 3, ipucu: t("gorev.gunIpucu") },
+        { ad: "otel", etiket: t("kurulum.otelKapsami"), tip: "select", deger: "*", secenekler: otelSecenekleri },
+      ], (c) => {
+        const kod = `T${veri.sablon.length + 1}`;
+        const madde = { kod, ad: { en: c.en, tr: c.tr || c.en }, faz: c.faz, oncelik: c.oncelik,
+          gun: Number(c.gun) || 0, sorumlu: c.sorumlu || null, aktif: true };
+        if (c.otel !== "*") madde.oteller = [c.otel];
+        veri.sablon.push(madde);
+        gunlukEkle(aktifKayit(), "sablonDegisti", { ad: c.en });
+        degisti();
+      }) }),
+    ]),
+    el("div", { class: "kart__gov kart__gov--duz" }, [sablonTablo]),
+    el("div", { class: "kart__ayak" }, [el("span", { class: "ipucu", text: t("kurulum.sablonNot") })]),
+  ]);
+
+  /* --- veri dosyası --- */
+  const dosyaGirisi = el("input", { type: "file", accept: "application/json,.json", style: "display:none",
+    onchange: (e) => {
+      const dosya = e.target.files[0];
+      if (!dosya) return;
+      const okuyucu = new FileReader();
+      okuyucu.onload = () => {
+        try {
+          const gelen = JSON.parse(okuyucu.result);
+          if (!gecerliVeri(gelen)) throw new Error("sema");
+          veri = semaYukselt(gelen);
+          durum.kullanici = veri.kullanicilar[0].kod;
+          degisti();
+          bildir(t("kurulum.iceTamam"));
+        } catch { bildir(t("kurulum.iceHata"), true); }
+      };
+      okuyucu.readAsText(dosya);
+    }});
+
+  const veriKarti = kartCiz(t("kurulum.veri"), t("kurulum.veriAlt"),
+    el("div", { style: "display:flex;flex-direction:column;gap:12px" }, [
+      el("div", { class: "satir" }, [
+        el("button", { class: "dugme", text: t("kurulum.disaJson"), onclick: jsonDisaAktar }),
+        el("button", { class: "dugme", text: t("kurulum.iceJson"), onclick: () => dosyaGirisi.click() }),
+        el("button", { class: "dugme dugme--tehlike", text: t("kurulum.sifirla"),
+          onclick: () => onayPenceresi(t("kurulum.sifirla"), t("kurulum.sifirlaSor"), () => {
+            veri = tohumVeri(); durum.kullanici = veri.kullanicilar[0].kod; degisti();
+          }) }),
+        dosyaGirisi,
+      ]),
+      el("p", { class: "ipucu", text: t("kurulum.iceUyari") }),
+      el("p", { class: "ipucu", text: `${UZAK_YOL} · ${kip} · sema ${veri.sema}` }),
+    ]));
+
+  return el("div", { class: "govde" }, [
+    kullaniciKarti,
+    el("div", { class: "izgara-2" }, [
+      kartCiz(t("kurulum.oteller"), t("kurulum.otellerAlt"), otelTablo, [], true),
+      veriKarti,
+    ]),
+    sablonKarti,
+    hatKarti,
+    olcutKarti(),
+  ]);
+}
+
+/* ================================================================== *
+ * 15. Dışa aktarma
+ *
+ * Üç biçim: PDF paketi (imza için), Excel çalışma kitabı (çalışmak için),
+ * JSON (yedek ve taşıma için). Artifact görünümünde indirme izni ayrıdır;
+ * Excel'e izin verilmezse aynı içerik CSV olarak sunulur.
+ * ================================================================== */
+
+async function indirmeApi() {
+  try {
+    if (window.claude && typeof window.claude.use === "function") return await window.claude.use("downloads");
+  } catch { /* yetenek yok */ }
+  return null;
+}
+
+/** Dosyayı kullanıcıya verir. Artifact görünümünde izin penceresi çıkar. */
+async function dosyaVer(dosyaAd, icerik, mimTip) {
+  const api = await indirmeApi();
+  if (api) {
+    await api.save({ filename: dosyaAd, data: icerik });
+    return;
+  }
+  const paket = icerik instanceof Blob ? icerik : new Blob([icerik], { type: mimTip || "application/octet-stream" });
+  const url = URL.createObjectURL(paket);
+  const a = el("a", { href: url, download: dosyaAd });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function dosyaAdi(uzanti) {
+  return `kapanis-${durum.otel}-${durum.donem}.${uzanti}`;
+}
+
+async function guvenliVer(uret, uzanti, yedekUret, yedekUzanti) {
+  try {
+    await dosyaVer(dosyaAdi(uzanti), await uret(), null);
+    bildir(t("disa.hazir"));
+  } catch (e) {
+    const kod = e && e.code;
+    if (kod === "declined") { bildir(t("disa.redd"), true); return; }
+    if ((kod === "rejected_extension" || kod === "extension_not_enabled") && yedekUret) {
+      try {
+        await dosyaVer(dosyaAdi(yedekUzanti), await yedekUret(), "text/csv;charset=utf-8");
+        bildir(t("disa.csvYedek"));
+        return;
+      } catch { /* yedek de olmadı */ }
+    }
+    console.warn("disa aktarilamadi", e);
+    bildir(t("disa.hata"), true);
+  }
+}
+
+/* ---------- dışa aktarılacak satırlar ---------- */
+
+function disaSatirlari() {
+  const kayit = aktifKayit();
+  const otel = ad(otelTanim(kayit.otelKodu).ad);
+  const ozet = gorevOzeti(kayit);
+  const fb = toplamOran(durum.otel, durum.donem, FB_KODLARI);
+  const icecek = toplamOran(durum.otel, durum.donem, ICECEK_KODLARI);
+
+  const genel = [
+    [t("ort.otel"), otel],
+    [t("ort.donem"), donemAdi(kayit.donem)],
+    [t("kapanis.durum"), t(`durum.${kayit.durum}`)],
+    [t("pano.ilerleme"), `${Math.round(ozet.oran)}% (${ozet.tamam}/${ozet.toplam})`],
+    [t("oncelik.kritik"), String(ozet.kritikAcik)],
+    [t("pano.fbMaliyet"), Number.isFinite(fb.sonuc) ? yuzde(fb.sonuc) : "-"],
+    [t("pano.icecekMaliyet"), Number.isFinite(icecek.sonuc) ? yuzde(icecek.sonuc) : "-"],
+    [t("ort.kullanici"), benim().ad],
+    [t("kapanis.notu"), (kayit.kapanis && kayit.kapanis.notu) || "-"],
+    [t("ort.para"), `${PARA} - ${t("deger.kdvNot")}`],
+  ];
+
+  const hatBaslik = [t("deger.hat"), t("deger.gelir"), t("deger.adet"), t("deger.acilis"), t("deger.alim"),
+    t("deger.trGiris"), t("deger.trCikis"), t("deger.kapanisEnv"), t("deger.kredi"),
+    t("deger.maliyet"), t("deger.sonuc"), t("ort.hedef"), t("ort.butce"), t("ort.degisim"), t("ort.not")];
+
+  const hatSatirlar = aktifHatlar().map((hat) => {
+    const g = girdi(kayit, hat.kod);
+    const hesap = hesapla(hat, g);
+    const degisim = aylikDegisim(kayit.otelKodu, kayit.donem, hat.kod);
+    return [ad(hat.ad), g.gelir, g.adet, g.acilis, g.alim, g.trGiris, g.trCikis, g.kapanisEnv, g.kredi,
+      hat.tip === "girdi" ? null : hesap.maliyet,
+      Number.isFinite(hesap.sonuc) ? Number(hesap.sonuc.toFixed(2)) : null,
+      hat.hedef, g.butce, degisim ? Number(degisim.fark.toFixed(2)) : null, g.not || ""];
+  });
+
+  const gorevBaslik = [t("gorev.faz"), t("gorev.ad"), t("gorev.sorumlu"), t("gorev.oncelik"),
+    t("gorev.durum"), t("gorev.gun"), t("ort.not")];
+
+  const gorevSatirlar = aktifGorevler(kayit)
+    .slice()
+    .sort((a, b) => FAZLAR.indexOf(a.faz) - FAZLAR.indexOf(b.faz) || a.gun - b.gun)
+    .map((g) => [t(`faz.${g.faz}`), `${ad(g.ad)} (${t(`oncelik.${g.oncelik}`)})`, kullaniciAdi(g.sorumlu),
+      t(`oncelik.${g.oncelik}`),
+      g.engelli && g.durum !== "tamam" ? `${t(`gorevDurum.${g.durum}`)} · ${t("gorevDurum.engelli")}` : t(`gorevDurum.${g.durum}`),
+      tarihYaz(terminTarihi(kayit.donem, g.gun)), g.not || ""]);
+
+  const donemler = [];
+  for (let i = 5; i >= 0; i--) donemler.push(donemKaydir(kayit.donem, -i));
+  const seyirBaslik = [t("deger.hat"), ...donemler.map(donemKisa)];
+  const seyirSatirlar = aktifHatlar().map((hat) => [ad(hat.ad),
+    ...donemler.map((d) => {
+      const v = hatSonuc(kayit.otelKodu, d, hat.kod).sonuc;
+      return Number.isFinite(v) ? Number(v.toFixed(2)) : null;
+    })]);
+
+  const gunlukBaslik = [t("ort.donem"), t("ort.kullanici"), t("kapanis.gunluk")];
+  const gunlukSatirlar = (kayit.gunluk || []).map((x) => [zamanYaz(x.zaman), kullaniciAdi(x.kullanici), gunlukMetin(x)]);
+
+  return { kayit, otel, genel, hatBaslik, hatSatirlar, gorevBaslik, gorevSatirlar,
+           seyirBaslik, seyirSatirlar, gunlukBaslik, gunlukSatirlar };
+}
+
+/* ---------- CSV ---------- */
+
+const BOM = String.fromCharCode(0xfeff);
+
+function csvMetni() {
+  const d = disaSatirlari();
+  const kacir = (v) => {
+    const metin = v == null ? "" : String(v);
+    return /[",;\n]/.test(metin) ? `"${metin.replaceAll('"', '""')}"` : metin;
+  };
+  const bloklar = [
+    [[t("app.ad"), `${d.otel} - ${donemAdi(d.kayit.donem)}`]],
+    d.genel,
+    [[]],
+    [d.hatBaslik, ...d.hatSatirlar],
+    [[]],
+    [d.gorevBaslik, ...d.gorevSatirlar],
+    [[]],
+    [d.seyirBaslik, ...d.seyirSatirlar],
+  ];
+  /* Baştaki bayt sırası imi Excel'in UTF-8 anlaması içindir */
+  return BOM + bloklar.flat().map((satir) => satir.map(kacir).join(";")).join("\r\n");
+}
+
+/* ---------- XLSX ---------- */
+
+const CRC_TABLO = (() => {
+  const tablo = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    tablo[i] = c >>> 0;
+  }
+  return tablo;
+})();
+
+function crc32(bayt) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bayt.length; i++) c = CRC_TABLO[(c ^ bayt[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/** Sıkıştırmasız zip — xlsx bir zip kutusudur, dış kitaplık gerekmez. */
+function zipYap(dosyalar) {
+  const kodla = new TextEncoder();
+  const parcalar = [], merkez = [];
+  let konum = 0;
+
+  const u16 = (n) => [n & 0xff, (n >>> 8) & 0xff];
+  const u32 = (n) => [n & 0xff, (n >>> 8) & 0xff, (n >>> 16) & 0xff, (n >>> 24) & 0xff];
+
+  for (const dosya of dosyalar) {
+    const adBayt = kodla.encode(dosya.ad);
+    const govde = typeof dosya.veri === "string" ? kodla.encode(dosya.veri) : dosya.veri;
+    const kontrol = crc32(govde);
+    const yerelBas = new Uint8Array([
+      0x50, 0x4b, 0x03, 0x04, ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0),
+      ...u32(kontrol), ...u32(govde.length), ...u32(govde.length),
+      ...u16(adBayt.length), ...u16(0),
+    ]);
+    parcalar.push(yerelBas, adBayt, govde);
+    merkez.push({ ad: adBayt, kontrol, boy: govde.length, konum });
+    konum += yerelBas.length + adBayt.length + govde.length;
+  }
+
+  const merkezBasi = konum;
+  for (const m of merkez) {
+    const bas = new Uint8Array([
+      0x50, 0x4b, 0x01, 0x02, ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0),
+      ...u32(m.kontrol), ...u32(m.boy), ...u32(m.boy),
+      ...u16(m.ad.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(m.konum),
+    ]);
+    parcalar.push(bas, m.ad);
+    konum += bas.length + m.ad.length;
+  }
+
+  parcalar.push(new Uint8Array([
+    0x50, 0x4b, 0x05, 0x06, ...u16(0), ...u16(0), ...u16(merkez.length), ...u16(merkez.length),
+    ...u32(konum - merkezBasi), ...u32(merkezBasi), ...u16(0),
+  ]));
+
+  return new Blob(parcalar, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+/* XML'e giremeyen denetim damgaları */
+const XML_YASAK = new RegExp("[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]", "g");
+
+const xmlKacir = (v) => String(v)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+  .replace(XML_YASAK, "");
+
+function sutunHarfi(i) {
+  let harf = "", n = i + 1;
+  while (n > 0) { const kalan = (n - 1) % 26; harf = String.fromCharCode(65 + kalan) + harf; n = Math.floor((n - 1) / 26); }
+  return harf;
+}
+
+function sayfaXml(satirlar) {
+  const govde = satirlar.map((satir, r) => {
+    const hucreler = satir.map((deger, c) => {
+      const ref = `${sutunHarfi(c)}${r + 1}`;
+      if (deger == null || deger === "") return "";
+      if (typeof deger === "number" && Number.isFinite(deger)) return `<c r="${ref}"${r === 0 ? ' s="1"' : ""}><v>${deger}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"${r === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${xmlKacir(deger)}</t></is></c>`;
+    }).join("");
+    return `<row r="${r + 1}">${hucreler}</row>`;
+  }).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${govde}</sheetData></worksheet>`;
+}
+
+function xlsxYap(sayfalar) {
+  const dosyalar = [];
+  dosyalar.push({ ad: "[Content_Types].xml", veri: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+${sayfalar.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("\n")}
+</Types>` });
+
+  dosyalar.push({ ad: "_rels/.rels", veri: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>` });
+
+  dosyalar.push({ ad: "xl/workbook.xml", veri: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets>${sayfalar.map((sayfa, i) => `<sheet name="${xmlKacir(sayfa.ad.slice(0, 28))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets>
+</workbook>` });
+
+  dosyalar.push({ ad: "xl/_rels/workbook.xml.rels", veri: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+${sayfalar.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("\n")}
+<Relationship Id="rId${sayfalar.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>` });
+
+  dosyalar.push({ ad: "xl/styles.xml", veri: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>
+<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>
+<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>` });
+
+  sayfalar.forEach((sayfa, i) => dosyalar.push({ ad: `xl/worksheets/sheet${i + 1}.xml`, veri: sayfaXml(sayfa.satirlar) }));
+  return zipYap(dosyalar);
+}
+
+function xlsxBlob() {
+  const d = disaSatirlari();
+  return xlsxYap([
+    { ad: t("disa.pano"), satirlar: [[t("app.ad"), `${d.otel} - ${donemAdi(d.kayit.donem)}`], [], ...d.genel] },
+    { ad: t("nav.deger"), satirlar: [d.hatBaslik, ...d.hatSatirlar] },
+    { ad: t("disa.gorevListesi"), satirlar: [d.gorevBaslik, ...d.gorevSatirlar] },
+    { ad: t("pano.trend"), satirlar: [d.seyirBaslik, ...d.seyirSatirlar] },
+    { ad: t("kapanis.gunluk"), satirlar: [d.gunlukBaslik, ...d.gunlukSatirlar] },
+  ]);
+}
+
+/* ---------- PDF ----------
+ * Gömülü yazı tipi yoktur: standart Helvetica, WinAnsi kodlaması ve
+ * Türkçe harfler için Differences tablosu kullanılır. Böylece dosya
+ * birkaç kilobayt kalır ve dış kitaplık gerekmez.
+ */
+
+const PDF_TR = { "Ğ": 0x8a, "ğ": 0x9a, "Ş": 0x8e, "ş": 0x9e,
+                 "İ": 0x8f, "ı": 0x9d };
+const PDF_YEDEK = { "—": "-", "–": "-", "−": "-", "‑": "-", "‘": "'", "’": "'",
+                    "“": '"', "”": '"', "…": "...", "₺": "TRY", "✓": "+", "→": "->",
+                    "▲": "+", "▼": "-" };
+
+function pdfKacir(metin) {
+  let cikti = "";
+  for (const harf of String(metin == null ? "" : metin)) {
+    if (PDF_YEDEK[harf]) { cikti += pdfKacir(PDF_YEDEK[harf]); continue; }
+    const tr = PDF_TR[harf];
+    const kod = tr != null ? tr : harf.codePointAt(0);
+    if (harf === "(" || harf === ")" || harf === "\\") cikti += "\\" + harf;
+    else if (kod >= 32 && kod < 127) cikti += harf;
+    else if (kod <= 255) cikti += "\\" + kod.toString(8).padStart(3, "0");
+    else cikti += "?";
+  }
+  return cikti;
+}
+
+const PDF_G = 842, PDF_Y = 595, PDF_KENAR = 38;
+
+function pdfBelge(ciz) {
+  const sayfalar = [];
+  let akis = "", y = 0;
+
+  function sayfaAc() { akis = ""; y = PDF_Y - PDF_KENAR; }
+  function sayfaKapa() { if (akis) sayfalar.push(akis); akis = ""; }
+
+  const api = {
+    get y() { return y; },
+    set y(v) { y = v; },
+    yer(gereken) {
+      if (y - gereken < PDF_KENAR + 16) { sayfaKapa(); sayfaAc(); return true; }
+      return false;
+    },
+    metin(x, s, secenek = {}) {
+      const boy = secenek.boy || 9;
+      const renk = secenek.renk || "0 0 0";
+      akis += `BT /${secenek.kalin ? "F2" : "F1"} ${boy} Tf ${renk} rg 1 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Tm (${pdfKacir(s)}) Tj ET\n`;
+    },
+    sagMetin(sag, s, secenek = {}) {
+      const boy = secenek.boy || 9;
+      const genislik = String(s).length * boy * (secenek.kalin ? 0.53 : 0.5);
+      api.metin(sag - genislik, s, secenek);
+    },
+    cizgi(x1, x2, kalinlik = 0.5, renk = "0.78 0.8 0.83") {
+      akis += `${renk} RG ${kalinlik} w ${x1.toFixed(1)} ${y.toFixed(1)} m ${x2.toFixed(1)} ${y.toFixed(1)} l S\n`;
+    },
+    kutu(x, genislik, yukseklik, renk = "0.94 0.95 0.96") {
+      akis += `${renk} rg ${x.toFixed(1)} ${(y - yukseklik + 3).toFixed(1)} ${genislik.toFixed(1)} ${yukseklik.toFixed(1)} re f\n`;
+    },
+    yeniSayfa() { sayfaKapa(); sayfaAc(); },
+  };
+
+  sayfaAc();
+  ciz(api);
+  sayfaKapa();
+
+  /* ---- nesneleri kur ---- */
+  const nesneler = [];
+  const ekle = (govde) => { nesneler.push(govde); return nesneler.length; };
+
+  const katalog = ekle("");                  /* 1 */
+  const sayfaAgaci = ekle("");                /* 2 */
+  const kodlama = ekle(`<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [138 /Gbreve 143 /Idotaccent 154 /gbreve 157 /dotlessi 142 /Scedilla 158 /scedilla] >>`);
+  const f1 = ekle(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding ${kodlama} 0 R >>`);
+  const f2 = ekle(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding ${kodlama} 0 R >>`);
+
+  const sayfaNolari = [];
+  sayfalar.forEach((icerik, i) => {
+    const altBilgi = `BT /F1 7.5 Tf 0.55 0.57 0.6 rg 1 0 0 1 ${PDF_KENAR} ${PDF_KENAR - 12} Tm (${pdfKacir(`${t("app.ad")} · ${i + 1}/${sayfalar.length}`)}) Tj ET\n`;
+    const govde = icerik + altBilgi;
+    const akisNo = ekle(`<< /Length ${govde.length} >>\nstream\n${govde}endstream`);
+    const sayfaNo = ekle(`<< /Type /Page /Parent ${sayfaAgaci} 0 R /MediaBox [0 0 ${PDF_G} ${PDF_Y}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${akisNo} 0 R >>`);
+    sayfaNolari.push(sayfaNo);
+  });
+
+  nesneler[katalog - 1] = `<< /Type /Catalog /Pages ${sayfaAgaci} 0 R >>`;
+  nesneler[sayfaAgaci - 1] = `<< /Type /Pages /Kids [${sayfaNolari.map((n) => `${n} 0 R`).join(" ")}] /Count ${sayfaNolari.length} >>`;
+
+  let dosya = "%PDF-1.4\n";
+  const konumlar = [];
+  nesneler.forEach((govde, i) => {
+    konumlar.push(dosya.length);
+    dosya += `${i + 1} 0 obj\n${govde}\nendobj\n`;
+  });
+  const xref = dosya.length;
+  dosya += `xref\n0 ${nesneler.length + 1}\n0000000000 65535 f \n`;
+  for (const k of konumlar) dosya += `${String(k).padStart(10, "0")} 00000 n \n`;
+  dosya += `trailer\n<< /Size ${nesneler.length + 1} /Root ${katalog} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+
+  const bayt = new Uint8Array(dosya.length);
+  for (let i = 0; i < dosya.length; i++) bayt[i] = dosya.charCodeAt(i) & 0xff;
+  return new Blob([bayt], { type: "application/pdf" });
+}
+
+function pdfTablo(api, basliklar, satirlar, genislikler, sagaYasla = []) {
+  const sol = PDF_KENAR, toplamGenislik = PDF_G - 2 * PDF_KENAR;
+  const kolonX = [];
+  let x = sol;
+  for (const oran of genislikler) { kolonX.push(x); x += oran * toplamGenislik; }
+
+  const basligiYaz = () => {
+    api.kutu(sol, toplamGenislik, 14);
+    basliklar.forEach((baslik, i) => {
+      const genislik = genislikler[i] * toplamGenislik;
+      if (sagaYasla[i]) api.sagMetin(kolonX[i] + genislik - 4, baslik, { boy: 7.5, kalin: true, renk: "0.28 0.3 0.34" });
+      else api.metin(kolonX[i] + 3, baslik, { boy: 7.5, kalin: true, renk: "0.28 0.3 0.34" });
+    });
+    api.y -= 13;
+  };
+
+  basligiYaz();
+
+  for (const satir of satirlar) {
+    if (api.yer(16)) basligiYaz();
+    satir.forEach((deger, i) => {
+      const genislik = genislikler[i] * toplamGenislik;
+      const boy = 8.2;
+      let metin = deger == null ? "-" : (typeof deger === "number" ? sayi(deger, Number.isInteger(deger) ? 0 : 1) : String(deger));
+      const enFazla = Math.floor((genislik - 6) / (boy * 0.5));
+      if (metin.length > enFazla) metin = metin.slice(0, Math.max(1, enFazla - 1)) + ".";
+      if (sagaYasla[i]) api.sagMetin(kolonX[i] + genislik - 4, metin, { boy });
+      else api.metin(kolonX[i] + 3, metin, { boy });
+    });
+    api.y -= 4;
+    api.cizgi(sol, sol + toplamGenislik, 0.4, "0.88 0.9 0.92");
+    api.y -= 11;
+  }
+  api.y -= 8;
+}
+
+function pdfBlob() {
+  const d = disaSatirlari();
+  const sol = PDF_KENAR, sag = PDF_G - PDF_KENAR;
+
+  return pdfBelge((api) => {
+    /* başlık bandı */
+    api.metin(sol, t("app.ad"), { boy: 17, kalin: true });
+    api.sagMetin(sag, `${d.otel}  ·  ${donemAdi(d.kayit.donem)}`, { boy: 12, kalin: true });
+    api.y -= 7;
+    api.cizgi(sol, sag, 1, "0.08 0.28 0.42");
+    api.y -= 16;
+
+    api.metin(sol, `${t("kapanis.durum")}: ${t(`durum.${d.kayit.durum}`)}`, { boy: 9.5, kalin: true });
+    api.sagMetin(sag, `${t("ort.kullanici")}: ${benim().ad}  ·  ${tarihYaz(bugun())}`, { boy: 9, renk: "0.35 0.37 0.4" });
+    api.y -= 16;
+
+    /* özet çiftleri, iki sütun */
+    const yarim = Math.ceil(d.genel.length / 2);
+    const basY = api.y;
+    d.genel.forEach((cift, i) => {
+      const sutun = i < yarim ? 0 : 1;
+      api.y = basY - (i % yarim) * 13;
+      const x = sol + sutun * ((sag - sol) / 2);
+      api.metin(x, cift[0], { boy: 8.5, renk: "0.4 0.42 0.45" });
+      api.metin(x + 150, String(cift[1]), { boy: 8.5, kalin: true });
+    });
+    api.y = basY - yarim * 13 - 10;
+
+    api.metin(sol, t("deger.baslik"), { boy: 11, kalin: true });
+    api.y -= 12;
+    api.metin(sol, t("deger.hesapNot"), { boy: 7.5, renk: "0.45 0.47 0.5" });
+    api.y -= 13;
+    pdfTablo(api, d.hatBaslik, d.hatSatirlar,
+      [0.13, 0.075, 0.055, 0.06, 0.06, 0.055, 0.055, 0.06, 0.05, 0.07, 0.055, 0.045, 0.045, 0.05, 0.075],
+      [false, true, true, true, true, true, true, true, true, true, true, true, true, true, false]);
+
+    api.yer(120);
+    api.metin(sol, t("gorev.baslik"), { boy: 11, kalin: true });
+    api.y -= 14;
+    pdfTablo(api, d.gorevBaslik, d.gorevSatirlar,
+      [0.12, 0.36, 0.1, 0.09, 0.1, 0.11, 0.12], [false, false, false, false, false, false, false]);
+
+    api.yer(120);
+    api.metin(sol, t("pano.trend"), { boy: 11, kalin: true });
+    api.y -= 14;
+    pdfTablo(api, d.seyirBaslik, d.seyirSatirlar,
+      [0.22, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13], [false, true, true, true, true, true, true]);
+
+    if (d.gunlukSatirlar.length) {
+      api.yer(120);
+      api.metin(sol, t("kapanis.gunluk"), { boy: 11, kalin: true });
+      api.y -= 14;
+      pdfTablo(api, d.gunlukBaslik, d.gunlukSatirlar.slice(0, 40), [0.18, 0.14, 0.68], [false, false, false]);
+    }
+
+    /* imza satırı */
+    api.yer(70);
+    api.y -= 10;
+    api.metin(sol, t("kapanis.imza"), { boy: 10, kalin: true });
+    api.y -= 30;
+    const genislik = (sag - sol - 40) / 3;
+    [t("ort.admin"), t("gorev.sorumlu"), t("kapanis.durum")].forEach((etiket, i) => {
+      const x = sol + i * (genislik + 20);
+      api.cizgi(x, x + genislik, 0.6, "0.5 0.52 0.55");
+      api.y -= 11;
+      api.metin(x, etiket, { boy: 7.5, renk: "0.45 0.47 0.5" });
+      api.y += 11;
+    });
+    api.y -= 24;
+    api.metin(sol, `${t("ort.para")} · ${t("deger.kdvNot")}`, { boy: 7.5, renk: "0.5 0.52 0.55" });
+  });
+}
+
+function jsonDisaAktar() {
+  guvenliVer(async () => JSON.stringify(veri, null, 2), "json");
+}
+
+function disaAktarSeridi() {
+  return kartCiz(t("disa.baslik"), "",
+    el("div", { class: "satir" }, [
+      el("button", { class: "dugme dugme--ana", text: t("disa.pdf"), onclick: () => guvenliVer(async () => pdfBlob(), "pdf", async () => csvMetni(), "csv") }),
+      el("button", { class: "dugme", text: t("disa.xlsx"), onclick: () => guvenliVer(async () => xlsxBlob(), "xlsx", async () => csvMetni(), "csv") }),
+      el("button", { class: "dugme", text: t("disa.csv"), onclick: () => guvenliVer(async () => csvMetni(), "csv") }),
+      el("button", { class: "dugme", text: t("disa.json"), onclick: jsonDisaAktar }),
+      el("span", { class: "ipucu", text: `${t("disa.pano")} · ${t("nav.deger")} · ${t("disa.gorevListesi")} · ${t("pano.trend")} · ${t("kapanis.gunluk")}` }),
+    ]));
+}
+
+/* ================================================================== *
+ * 16. Çizim ve açılış
+ * ================================================================== */
+
+const GORUNUMLER = { pano: panoCiz, deger: degerCiz, gorev: gorevCiz, kapanis: kapanisCiz, kurulum: kurulumCiz };
+
+function ciz() {
+  const kok = document.getElementById("uygulama");
+  const kaydirma = window.scrollY;
+  kok.replaceChildren(kumandaCiz(), sekmelerCiz(), (GORUNUMLER[durum.sekme] || panoCiz)());
+  window.scrollTo({ top: kaydirma });
+}
+
+window.addEventListener("beforeunload", (e) => {
+  if (kayitDurumu === "bekliyor") { e.preventDefault(); e.returnValue = ""; }
+});
+
+depoBaslat().then(() => {
+  document.documentElement.lang = aktifDil;
+  ciz();
+}).catch((e) => {
+  console.error(e);
+  veri = tohumVeri();
+  ciz();
+});
+
+})();
+</script>
+</body>
+</html>
