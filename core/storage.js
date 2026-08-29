@@ -20,7 +20,7 @@
 
 import { kullaniciKodu } from "./auth.js";
 
-const SEMA = 2;
+const SEMA = 3;
 
 /* Sema 2'de otel kodları HTL-01/HTL-02 yerine okunur kodlara geçti.
    Eşleme yalnızca göç içindir: yeni kayıt hiçbir zaman eski kodla yazılmaz.
@@ -592,10 +592,75 @@ function semaYukselt(zarf) {
     zarf.sema = 2;
   }
 
+  /* sema 2 -> 3: ledger kaydı `gecerlilikTarihi` alanı kazandı (7.2).
+     Alanın yokluğu "açık uçlu" demektir; dönüşüm yalnızca alanı görünür
+     kılar, hiçbir kaydın anlamı değişmez. Eski dosya elle düzenlenmez —
+     kullanıcı o dönemi bir daha kaydettiğinde alan dosyaya yazılmış olur. */
+  if (zarf.sema < 3) {
+    if (zarf.modul === "ledger") {
+      for (const kayit of zarf.kayitlar || []) {
+        if (kayit.gecerlilikTarihi === undefined) kayit.gecerlilikTarihi = null;
+      }
+    }
+    zarf.sema = 3;
+  }
+
   if (zarf.sema > SEMA) {
     console.warn(`Dosya bu sürümden yeni (sema ${zarf.sema}); salt okunur sayılmalı.`);
   }
   return zarf;
+}
+
+/**
+ * Bir kaydın dosyalar arası benzersiz anahtarı.
+ *
+ * `id` tek başına yetmez: idUret() sırayı yalnızca kullanıcının kendi zarfı
+ * içinde saydığı için aynı gün aynı otelde yazan iki kullanıcı aynı id'yi
+ * üretir. Dosya sahibiyle birleşince anahtar benzersizleşir. Kayıtları
+ * kullanıcı sınırı ötesinde eşleştiren her kod bunu kullanmalıdır.
+ *
+ * Not: bu, 7.4'teki ID kuralının bilinen bir kusurunu çevreler, düzeltmez.
+ * ID biçiminin kendisi ancak açık talimatla değiştirilir.
+ */
+export function kayitAnahtari(kayit) {
+  return `${kayit._kullanici ?? ""}|${kayit.id ?? ""}`;
+}
+
+/**
+ * Verilen fiyat kayıtlarından yalnızca o gün geçerli olanları döndürür.
+ *
+ * İki eleme yapılır:
+ *   1. Süresi dolmuş — `gecerlilikTarihi` referans tarihten önce.
+ *   2. Aşılmış — aynı (otel + ürün + tedarikçi) üçlüsünde daha yeni tarihli
+ *      bir kayıt var.
+ *
+ * Aşılma bilgisi SAKLANMAZ, hesaplanır. Saklansaydı yeni fiyatı giren
+ * kullanıcının eski kaydı damgalaması gerekirdi; o kayıt başka kullanıcının
+ * dosyasında olabilir ve `yaz()` bunu reddeder (CLAUDE.md bölüm 2.2).
+ * Bu yüzden kayıt yalnızca *kendi* geçerliliğini beyan eder.
+ *
+ * @param {object[]} kayitlar
+ * @param {string} [referansTarih] ISO gün; öntanımlı bugün
+ * @returns {object[]} her üçlüden en çok bir kayıt
+ */
+export function guncelKayitlar(kayitlar, referansTarih) {
+  const gun = referansTarih || new Date().toISOString().slice(0, 10);
+
+  /* Sıralama okuma sırasına bırakılmaz: aynı tarihte iki kayıt varsa
+     anahtar karara bağlar, böylece sonuç dosya sırasından bağımsız olur. */
+  const dahaYeni = (a, b) =>
+    (a.tarih || "") !== (b.tarih || "")
+      ? (a.tarih || "") > (b.tarih || "")
+      : kayitAnahtari(a) > kayitAnahtari(b);
+
+  const enYeni = new Map();
+  for (const k of kayitlar) {
+    if (k.gecerlilikTarihi && k.gecerlilikTarihi < gun) continue;
+    const anahtar = `${k.otelKodu}|${k.urunKodu}|${k.tedarikciKodu}`;
+    const mevcut = enYeni.get(anahtar);
+    if (!mevcut || dahaYeni(k, mevcut)) enYeni.set(anahtar, k);
+  }
+  return [...enYeni.values()];
 }
 
 /* ------------------------------------------------------------------ *

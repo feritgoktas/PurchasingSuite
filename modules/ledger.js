@@ -22,6 +22,7 @@ const durum = {
   otel: "*",
   kategori: "*",
   gorunum: "aylik", // haftalik | aylik | ceyreklik
+  yalnizGuncel: false,
 };
 
 let kap = null;
@@ -40,8 +41,19 @@ async function yenile() {
   const secenek = { otelKodu: durum.otel === "*" ? "*" : durum.otel };
 
   const kayitlarPaket = await S.okuDonemler(modul, donemler, secenek);
-  const kayitlar = donemler.flatMap((d) => kayitlarPaket[d].map((k) => ({ ...k, _donem: d })));
+  const tumu = donemler.flatMap((d) => kayitlarPaket[d].map((k) => ({ ...k, _donem: d })));
   const oncekiler = await S.oku(modul, oncekiDonem(donemler[0]), secenek);
+
+  /* Geçerlilik, bakılan döneme göre değerlendirilir: geçmiş bir dönemde
+     o dönemin son günü, güncel dönemde bugün esas alınır. Aksi hâlde
+     mart ayına ağustosta bakınca her fiyat "süresi dolmuş" görünürdü. */
+  const referans = referansGunu(donemler);
+  /* Eşleştirme id ile değil kayitAnahtari ile yapılır — id kullanıcılar
+     arasında çakışabiliyor (storage.kayitAnahtari açıklamasına bakınız). */
+  const guncelAnahtarlar = new Set(S.guncelKayitlar(tumu, referans).map(S.kayitAnahtari));
+  const kayitlar = durum.yalnizGuncel
+    ? tumu.filter((k) => guncelAnahtarlar.has(S.kayitAnahtari(k)))
+    : tumu;
 
   const urunler = await S.master("urunler");
   const tedarikciler = await S.master("tedarikciler");
@@ -52,12 +64,22 @@ async function yenile() {
   if (durum.gorunum === "haftalik") {
     kap.append(haftalikCiz(kayitlar, urunler, tedarikciler));
   } else {
-    kap.append(ozetTabloCiz(kayitlar, oncekiler, urunler, tedarikciler, oteller));
+    kap.append(ozetTabloCiz(kayitlar, oncekiler, urunler, tedarikciler, oteller, {
+      guncelAnahtarlar, referans,
+    }));
   }
 
   if (durum.otel === "*") {
     kap.append(otelKarsilastirCiz(kayitlar, urunler, oteller));
   }
+}
+
+/** Bakılan dönemlerin sonu ile bugünden hangisi önceyse o. */
+function referansGunu(donemler) {
+  const bugun = new Date().toISOString().slice(0, 10);
+  const [yil, ay] = donemler[donemler.length - 1].split("-").map(Number);
+  const sonGun = new Date(Date.UTC(yil, ay, 0)).toISOString().slice(0, 10);
+  return sonGun < bugun ? sonGun : bugun;
 }
 
 /* ------------------------------------------------------------------ *
@@ -112,6 +134,14 @@ async function araclarCiz() {
       gorunumDugmesi("haftalik", t("ledger.weekly")),
       gorunumDugmesi("aylik", t("ledger.monthly")),
       gorunumDugmesi("ceyreklik", t("ledger.quarterly")),
+    ]),
+    el("div", { class: "seg" }, [
+      el("button", {
+        "aria-pressed": String(durum.yalnizGuncel),
+        text: t("ledger.onlyCurrent"),
+        title: t("ledger.onlyCurrentHint"),
+        onclick: () => { durum.yalnizGuncel = !durum.yalnizGuncel; yenile(); },
+      }),
     ]),
     el("div", { class: "spacer", style: "margin-left:auto" }),
     el("button", { class: "btn", text: t("common.exportCsv"), onclick: disaAktar }),
@@ -187,7 +217,7 @@ function kutu(deger, etiket) {
  * Ana tablo — ürün bazında karşılaştırma
  * ------------------------------------------------------------------ */
 
-function ozetTabloCiz(hamKayitlar, oncekiler, urunler, tedarikciler, oteller) {
+function ozetTabloCiz(hamKayitlar, oncekiler, urunler, tedarikciler, oteller, gecerlilik) {
   const kayitlar = filtrele(hamKayitlar, urunler);
   const grup = urunGrupla(kayitlar);
   const oncekiGrup = urunGrupla(oncekiler);
@@ -246,7 +276,7 @@ function ozetTabloCiz(hamKayitlar, oncekiler, urunler, tedarikciler, oteller) {
   const govde = tablo(sutunlar, satirlar, {
     bosBaslik: t("ledger.emptyTitle"),
     bosMetin: t("ledger.emptyHint"),
-    altSatir: (s) => detayCiz(s, tedarikciler, oteller),
+    altSatir: (s) => detayCiz(s, tedarikciler, oteller, gecerlilik),
   });
 
   return panel(
@@ -256,7 +286,22 @@ function ozetTabloCiz(hamKayitlar, oncekiler, urunler, tedarikciler, oteller) {
   );
 }
 
-function detayCiz(satir, tedarikciler, oteller) {
+/**
+ * Kaydın geçerlilik durumu. Üç hâl vardır ve ikisi türetilmiştir:
+ * süresi kendi beyanıyla dolmuş, daha yenisi geldiği için aşılmış, ya da
+ * hâlâ geçerli. Aşılma saklanmaz — bkz. storage.guncelKayitlar().
+ */
+function durumRozeti(kayit, gecerlilik) {
+  if (kayit.gecerlilikTarihi && kayit.gecerlilikTarihi < gecerlilik.referans) {
+    return el("span", { class: "tag tag--warn", text: t("ledger.state.expired") });
+  }
+  if (!gecerlilik.guncelAnahtarlar.has(S.kayitAnahtari(kayit))) {
+    return el("span", { class: "tag tag--off", text: t("ledger.state.superseded") });
+  }
+  return el("span", { class: "tag tag--flat", text: t("ledger.state.current") });
+}
+
+function detayCiz(satir, tedarikciler, oteller, gecerlilik) {
   const tedBul = (kod) => tedarikciler.find((x) => x.kod === kod);
   const otelBul = (kod) => oteller.find((x) => x.kod === kod);
 
@@ -272,6 +317,13 @@ function detayCiz(satir, tedarikciler, oteller) {
     } },
     { baslik: t("ledger.unitPrice"), sinif: "num", hucre: (k) => para(k.birimFiyat, k.paraBirimi) },
     { baslik: t("common.vat"), sinif: "num cell-dim", hucre: (k) => `${k.kdvOrani ?? 0}%` },
+    { baslik: t("ledger.state"), hucre: (k) =>
+      el("div", {}, [
+        durumRozeti(k, gecerlilik),
+        k.gecerlilikTarihi
+          ? el("div", { class: "cell-code", text: tarih(k.gecerlilikTarihi) })
+          : el("div", { class: "cell-code", text: t("ledger.openEnded") }),
+      ]) },
     { baslik: t("common.note"), sinif: "cell-dim", hucre: (k) => k.not || "—" },
     { baslik: t("common.enteredBy"), sinif: "cell-dim", hucre: (k) =>
       el("div", {}, [
@@ -402,6 +454,10 @@ async function formAc(mevcut = null) {
         secenekler: ["TRY", "EUR", "USD"].map((c) => ({ deger: c, etiket: c })) },
       { ad: "kdvOrani", etiket: t("common.vat"), tip: "number", adim: "1", min: "0",
         deger: mevcut?.kdvOrani ?? 1 },
+      /* Boş bırakılabilir: açık uçlu fiyat demektir. Kayıt yalnızca kendi
+         geçerliliğini beyan eder, başka kaydı geçersiz kılmaz (bölüm 7.2). */
+      { ad: "gecerlilikTarihi", etiket: t("ledger.validUntil"), tip: "date",
+        deger: mevcut?.gecerlilikTarihi || "" },
       { ad: "not", etiket: t("common.note"), tip: "textarea", deger: mevcut?.not },
     ],
     async (degerler) => {
@@ -409,6 +465,7 @@ async function formAc(mevcut = null) {
       const kayit = {
         ...(mevcut ? { id: mevcut.id } : {}),
         ...degerler,
+        gecerlilikTarihi: degerler.gecerlilikTarihi || null,
         birim: urun?.birim ?? "",
       };
       const donem = kayit.tarih.slice(0, 7);
@@ -436,12 +493,13 @@ async function disaAktar() {
   csvIndir(
     `ledger-${durum.donem}.csv`,
     ["id", "tarih", "otel", "urunKodu", "urun", "tedarikciKodu", "tedarikci",
-     "birim", "birimFiyat", "paraBirimi", "kdv", "not", "giren"],
+     "birim", "birimFiyat", "paraBirimi", "kdv", "gecerlilikTarihi", "not", "giren"],
     kayitlar.map((k) => [
       k.id, k.tarih, k.otelKodu, k.urunKodu,
       cevirAd(urunler.find((u) => u.kod === k.urunKodu)?.ad),
       k.tedarikciKodu, tedarikciler.find((x) => x.kod === k.tedarikciKodu)?.unvan ?? "",
-      k.birim, k.birimFiyat, k.paraBirimi, k.kdvOrani, k.not, k._kullanici,
+      k.birim, k.birimFiyat, k.paraBirimi, k.kdvOrani, k.gecerlilikTarihi ?? "",
+      k.not, k._kullanici,
     ])
   );
 }

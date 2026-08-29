@@ -144,7 +144,7 @@ Tüm modüllerde aynıdır. Yalnızca `kayitlar` içeriği modüle göre değiş
 
 ```json
 {
-  "sema": 2,
+  "sema": 3,
   "modul": "ledger",
   "otelKodu": "BOSPHORUS",
   "donem": "2026-08",
@@ -167,9 +167,17 @@ Tüm modüllerde aynıdır. Yalnızca `kayitlar` içeriği modüle göre değiş
   "birimFiyat": 42.50,
   "paraBirimi": "TRY",
   "kdvOrani": 1,
+  "gecerlilikTarihi": null,
   "not": ""
 }
 ```
+
+`gecerlilikTarihi` kaydın **kendi** geçerliliğini beyan eder; `null` ise açık
+uçludur. Bir kaydın başka bir kaydı geçersiz kıldığı bilgisi **saklanmaz,
+türetilir**: aynı otel + ürün + tedarikçi üçlüsünde en yeni tarihli kayıt
+geçerlidir. Saklansaydı yeni fiyatı giren kullanıcının eski kaydı damgalaması
+gerekirdi; o kayıt başkasının dosyasında olabilir ve bölüm 2.2 buna izin
+vermez. Türetme `core/storage.js` içindeki `guncelKayitlar()` fonksiyonundadır.
 
 ### 7.3 RFQ kaydı
 
@@ -212,6 +220,11 @@ dosya, kullanıcı o dönemi bir daha kaydettiğinde yeni kodla yazılmış olur
 `oku()` ayrıca eski kod klasörlerini de yoklar, böylece göç öncesi kayıtlar
 görünmez olmaz. Kayıt ID'leri eski kodu taşımaya devam eder — ID değişmez.
 
+**sema 2 → 3.** Ledger kaydı `gecerlilikTarihi` alanı kazandı (7.2). Alanın
+yokluğu zaten "açık uçlu" anlamına geldiği için dönüşüm hiçbir kaydın anlamını
+değiştirmez; `semaYukselt()` alanı yalnızca görünür kılar. Dosya, kullanıcı o
+dönemi bir daha kaydettiğinde yeni alanla yazılmış olur.
+
 ### 7.7 Kurulum kaydı
 
 Arayüzden düzenlenen otel ve kategori listeleri buraya yazılır. `config/`
@@ -220,7 +233,7 @@ o kazanır.
 
 ```json
 {
-  "sema": 2,
+  "sema": 3,
   "modul": "kurulum",
   "guncelleme": "2026-08-11T10:22:00+03:00",
   "oteller": [
